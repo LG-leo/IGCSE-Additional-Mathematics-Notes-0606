@@ -112,7 +112,14 @@ step-by-step worked solutions and the traps that cost marks in the exam.
 
 ??? question "公式显示不出来怎么办？"
     本站使用 MathJax 渲染公式，需要浏览器允许 JavaScript。若在 GitHub 网页或本地编辑器里看到原始 `$...$` 源码，
-    那是正常的——请使用本站（Pages）在线阅读，或在 VS Code 中安装 Markdown 数学插件。
+    那是正常的——请使用本站（Pages）在线阅读，或按下面两步在本地渲染：
+
+    1. 下载 **Visual Studio Code**：[Windows x64（User Installer）](https://code.visualstudio.com/thank-you?dv=win64user&build=stable) ·
+       [macOS（Universal .dmg）](https://code.visualstudio.com/thank-you?dv=osx&build=stable) ·
+       [其他平台](https://code.visualstudio.com/Download)。直链（始终指向最新稳定版）：
+       [Windows `.exe`](https://update.code.visualstudio.com/latest/win32-x64-user/stable) ·
+       [macOS `.zip`](https://update.code.visualstudio.com/latest/darwin/stable)。
+    2. 安装扩展 **Markdown All in One**，然后用 VS Code 打开笔记文件夹，公式即可正常显示。
 
 ??? question "发现有错误 / 想补充内容？"
     欢迎在 [GitHub 仓库](https://github.com/LG-leo/IGCSE-Additional-Mathematics-Notes-0606/issues) 提 issue 或 PR。

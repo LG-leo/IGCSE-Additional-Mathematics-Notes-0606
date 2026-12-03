@@ -32,8 +32,8 @@ You are free to **share** and **adapt** for **non-commercial purposes**, with at
 
 ## ✨ Features
 
-- > **Syllabus order**: comprehensive it.
-- > **time efficency**: from 200~300 H learning -> 70~100 hours! (previa: IGCSE 0580 Math OR Pre-AP algebra 1&2
+- > **Syllabus order**: follows the official Cambridge 0606 syllabus in order (Topics 1–14) — nothing skipped, nothing buried.
+- > **Time efficiency**: 200–300 hours of study → 70–100 hours. (Prerequisite: IGCSE 0580 Mathematics, or Pre‑AP Algebra 1 & 2.)
 - > **Question type + step‑by‑step**: Each type broken down into “recognise → steps → traps”.
 - > **Free & open source**: No paywalls, no registration — just learning.
 
@@ -48,7 +48,7 @@ You are free to **share** and **adapt** for **non-commercial purposes**, with at
 
 ## 📖 Why this note exists
 
-> **Honest opinion:** The official Cambridge IGCSE Additional Mathematics (3rd edition) textbook is, frankly, poorly structured. Whole book are missing more than 50% of the contents + no order — with skipped steps, scrambled order, and unclear explanations.
+> **Honest opinion:** The official Cambridge IGCSE Additional Mathematics (3rd edition) textbook is, frankly, poorly structured: more than 50% of the syllabus is missing, the sequencing does not follow the syllabus, and the steps are skipped with unclear explanations.
 
 I'm also a student. I couldn't understand the coursebook either — so I used AI and my own understanding to rebuild it from scratch.
 
@@ -75,7 +75,9 @@ I'm also a student. I couldn't understand the coursebook either — so I used AI
 
 To view the formulas properly:
 
-1. Download **Visual Studio Code**
+1. Download **Visual Studio Code** — [**Windows x64 (User Installer)**](https://code.visualstudio.com/thank-you?dv=win64user&build=stable) · [**macOS (Universal .dmg)**](https://code.visualstudio.com/thank-you?dv=osx&build=stable)
+   - Other builds (Windows Arm64 / macOS Apple silicon / Intel / Linux): [code.visualstudio.com/download](https://code.visualstudio.com/Download)
+   - Direct installer (always latest stable): [Windows `.exe`](https://update.code.visualstudio.com/latest/win32-x64-user/stable) · [macOS `.zip`](https://update.code.visualstudio.com/latest/darwin/stable)
 2. Install the extension **Markdown All in One**
 3. Open the note folder in VS Code — formulas will render correctly
 
