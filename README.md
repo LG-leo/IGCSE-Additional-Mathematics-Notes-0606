@@ -1,6 +1,6 @@
 # 📚 IGCSE Additional Mathematics (0606) — Complete Notes
 
-> A **patch** for the official Cambridge textbook: reorganized by syllabus Topics 1–14, filling in missing steps, question types, and common pitfalls.
+> A **standalone** set of notes organised by the official 0606 syllabus Topics 1–14 — every derivation, worked example and common pitfall written from scratch, not copied from or adapted from any coursebook.
 >
 > 🌐 **Read online (formulas rendered with MathJax):** https://lg-leo.github.io/IGCSE-Additional-Mathematics-Notes-0606/
 >
@@ -63,7 +63,7 @@ I'm also a student. I couldn't understand the coursebook either — so I used AI
 
 ## 🚀 How to use
 
-1. Use together with the **Cambridge IGCSE Additional Mathematics 3rd edition** textbook (Sue Pemberton; CUP).
+1. The notes are self-contained — no textbook needed. If you happen to own the **Cambridge IGCSE Additional Mathematics 3rd edition** (Sue Pemberton; CUP), it makes a useful cross-check, nothing more.
 2. Follow the file tree in order.
 3. If you know Git: `git clone` + regular `git pull`; otherwise click **Download ZIP**.
 
@@ -128,10 +128,10 @@ If you find these notes useful:
 
 ## ⚠️ Disclaimer
 
-- These are beginner’s notes written by a student, not a teacher.
-- If there is a conflict between the textbook and these notes, **the textbook takes precedence**.
-- Prerequisite: You need a copy of **Cambridge IGCSE Additional Mathematics 3rd edition** (Sue Pemberton; CUP).
-- Some content is adapted from the original textbook for **educational, non‑commercial purposes**. This note does **not** replace the original textbook.
+- These notes are written by a student, not by a teacher and not by Cambridge.
+- **All chapter content is written from scratch.** No text is copied from — or adapted from — a published coursebook. The notes are organised against the official 0606 syllabus topics (2025–2027 and 2028–2030): the topic names and assessment structure are Cambridge's, while the explanations, derivations, worked examples and pitfall warnings are my own.
+- **No textbook purchase is required.** If anything here conflicts with the official syllabus or the coursebook, the official Cambridge material takes precedence.
+- These notes do **not** replace the syllabus document or the coursebook.
 
 ---
 
