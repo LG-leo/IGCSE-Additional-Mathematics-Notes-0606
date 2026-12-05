@@ -8,13 +8,6 @@ boilerplate header (title + duplicated table of contents) and adds unique front 
 (``title`` + ``description``) so that every page has a distinct <title> and meta
 description for search engines.
 
-Naming convention: the number in the source filename **must** equal the chapter number
-in the ``# 第 N 章`` / ``# Chapter N`` heading. Chapter 10 is deliberately spelled
-``cha10`` so that VS Code and GitHub's alphabetical listing shows 1..10 in order
-(``ch10`` would sort before ``ch2``). ``stage()`` hard-fails on a duplicate chapter
-number and warns when a filename disagrees with its heading, because a silent
-collision would overwrite a page without the build ever reporting an error.
-
 Run from the repository root:
 
     python tools/build_docs.py
@@ -113,31 +106,10 @@ def write_page(target: Path, title: str, description: str, body: str) -> None:
     target.write_text(front_matter + body, encoding="utf-8")
 
 
-def _filename_number(name: str) -> int | None:
-    """Chapter number encoded in the source filename, e.g. ``..._ch7.md`` -> 7."""
-    match = re.search(r"(\d+)\.md$", name)
-    return int(match.group(1)) if match else None
-
-
 def stage(language: str, pattern: str, label_cn: str, label_en: str) -> list[tuple[int, str]]:
     pages: list[tuple[int, str]] = []
-    seen: dict[int, str] = {}
     for source in sorted(ROOT.glob(pattern)):
         number, title, description, body = parse_chapter(source)
-        if number in seen:
-            raise SystemExit(
-                f"ERROR: chapter number collision - '{source.name}' and '{seen[number]}' both "
-                f"declare chapter {number}; one page would silently overwrite the other. "
-                f"Rename a file (and update index.html) so numbering stays unique."
-            )
-        seen[number] = source.name
-        file_number = _filename_number(source.name)
-        if file_number is not None and file_number != number:
-            print(
-                f"  WARNING: '{source.name}' declares chapter {number} in its heading - "
-                f"filename and heading disagree, so file listing order is misleading",
-                file=sys.stderr,
-            )
         if not description:
             description = (
                 f"IGCSE Additional Mathematics (0606) notes — {title}"

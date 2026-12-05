@@ -30,2174 +30,2653 @@ Each chapter follows the structure: **Concept Definition → Formula Derivation 
 
 ---
 
-# Chapter 5: Functions (Linear, Cubic, Exponential, Logarithmic)
+# Chapter 7: Differentiation (Derivatives)
 
 ## Syllabus Mapping
 
-This chapter covers all content from **Topic 1: Functions** and **Topic 6: Logarithmic and Exponential Functions** of the IGCSE 0606 Additional Mathematics (2028–2030) syllabus.
+This chapter covers the following entries from **Unit 14: Calculus** of the **Cambridge IGCSE Additional Mathematics (0606) 2028–2030 syllabus**:
 
-| Syllabus Ref | Corresponding Section |
-|---------|---------|
-| **1.1** Understand functions (including vertical line test), domain, range, one-one (horizontal line test), many-one, inverse functions, composite functions; explain whether a relation is a function | §4.1, §4.4 |
-| **1.2** Find the domain and range of functions (including inverse and composite functions); understand domain restrictions for the existence of inverse/composite functions; understand $\text{Domain}(gf) \subseteq \text{Domain}(f)$, $\text{Range}(gf) \subseteq \text{Range}(g)$ | §4.1, §4.4 |
-| **1.3** Recognise and use function notation: $f(x)$, $f:x \mapsto$, $f^{-1}(x)$, $fg(x)$, $f^2(x)$ ($f^2$ not used for trigonometric functions) | §4.1 |
-| **1.4** Understand the relationship between $y=f(x)$ and $y=|f(x)|$, where $f(x)$ can be linear, quadratic, cubic or trigonometric (of the form $a\sin bx+c$, $a\cos bx+c$, $a\tan bx+c$) | §4.5 |
-| **1.5** Explain in words why a given function does not have an inverse | §4.4 |
-| **1.6** Find the inverse of a one-one function (e.g., inverse of $f(x)=e^{2x}$ is $\frac12\ln x$) | §4.4 |
-| **1.7** Construct and use composite functions, understanding that $fg$ is generally not equal to $gf$ | §4.4 |
-| **1.8** Sketch the relationship between a function and its inverse being symmetrical about $y=x$ | §4.4 |
-| **6.1** Know and use the properties and graphs of logarithmic and exponential functions (including $\ln x$ and $e^x$, asymptotes) | §4.3 |
-| **6.2** Know and use the laws of logarithms (including the change of base formula) | §4.3 |
-| **6.3** Solve equations of the form $a^x = b$ | §4.3 |
+| Syllabus Ref | Content | Section |
+|---------|------|---------|
+| 14.1 | Understand the concept of a derivative (informal understanding of limits; differentiation from first principles is not required) | 5.1 |
+| 14.2 | Use notation $f'(x), f''(x), \frac{dy}{dx}, \frac{d^2y}{dx^2}, \delta x, \delta x \to 0$ | 5.1 |
+| 14.3 | Know and use derivatives of standard functions: $x^n$ (any rational $n$), $\sin x$, $\cos x$, $\tan x$, $e^x$, $\ln x$ (including constant multiples, sums/differences, composite functions) | 5.3, 5.4 |
+| 14.4 | Product rule and quotient rule | 5.2 |
+| 14.5 | Find tangents and normals | 5.5 |
+| 14.6 | Find stationary points (points of inflexion not required) | 5.6 |
+| 14.7 | Connected rates of change, small increments and approximations | 5.7 |
+| 14.8 | Practical maxima and minima problems | 5.8 |
+| 14.9 | Use first and second derivative tests to distinguish between maxima and minima | 5.6 |
 
-> **Learning path**: §4.1 (Conceptual foundations) → §4.2 (Linear and cubic) → §4.3 (Exponential and logarithmic) → §4.4 (Inverse and composite) → §4.5 (Absolute value graphs) → Practice problems
-
----
-
-## 5.1 Fundamental Concepts of Functions
-
-### 5.1.1 What is a Function?
-
-A function is a special type of relation: it maps **each** input value $x$ in the **domain** to **exactly one** output value $y = f(x)$. We say $y$ is the **image** of $x$.
-
-$$
-f: D \to \mathbb{R}, \quad x \mapsto f(x)
-$$
-
-where $D$ is the domain, and the **range (image set)** is the set of all possible output values $f(x)$.
-
-**Required condition for a function**: For every $x$ in the domain, there must be one and only one corresponding $y$. This is the **vertical line test** — any vertical line intersects the graph of a function at most once.
-
-**How to explain whether a relation is a function** (Syllabus 1.1):
-
-For each value of $x$ in the domain, the relation gives exactly one value of $y$.
-
-- $y = x^2$ **is** a function: each $x$ corresponds to exactly one $y$.
-- $x = y^2$ **is not** a function: e.g., when $x=4$, $y$ can be $2$ or $-2$, one $x$ corresponds to two $y$'s.
-- $y = \pm\sqrt{x}$ **is not** a function: each positive $x$ corresponds to two $y$ values.
-
-### 5.1.2 One–One (Injective) and Many–One Functions
-
-- **One–one function (injective)**: Different $x$ values in the domain correspond to different $y$ values. That is: if $x_1 \neq x_2$, then $f(x_1) \neq f(x_2)$. Test method — **horizontal line test**: any horizontal line intersects the graph at most once.
-
-- **Many–one function**: Different $x$ values can correspond to the same $y$ value. For example $f(x) = x^2$, $f(2) = f(-2) = 4$. The horizontal line $y=4$ intersects the graph at two points.
-
-> ⚠️ **Only one–one functions have inverses**. This is because the inverse function needs to uniquely map each output value back to an input value — if the original function is many–one, the inverse would be one–many, which violates the definition of a function.
-
-### 5.1.3 Function Notation
-
-Function notation used in IGCSE 0606 includes:
-
-- **$f(x)$**: The most common notation, e.g., $f(x) = 2e^x$
-- **$f: x \mapsto$**: Mapping notation, e.g., $f: x \mapsto \lg x$, meaning "$f$ maps $x$ to $\lg x$"
-- **$f^{-1}(x)$**: Inverse function notation
-- **$fg(x)$**: Composite function notation, $fg(x) = f(g(x))$
-- **$f^2(x)$**: Denotes $f(f(x))$, i.e., $f$ composed with itself
-
-> ⚠️ **Important**: The notation $f^2(x)$ **does not apply to trigonometric functions**. For example, $\sin^2 x$ means $(\sin x)^2$, not $\sin(\sin x)$.
-
-### 5.1.4 Finding Domain and Range
-
-Restrictions to consider when finding the domain:
-
-1. **Denominator not zero**: $f(x) = \dfrac{1}{g(x)} \Rightarrow g(x) \neq 0$
-2. **Even root radicand non-negative**: $f(x) = \sqrt{g(x)} \Rightarrow g(x) \geq 0$
-3. **Logarithm argument positive**: $f(x) = \log_a(g(x)) \Rightarrow g(x) > 0$
-
-**Methods for finding range**:
-
-**Method 1 — Completing the square** (for quadratic functions):
-Write $f(x) = ax^2 + bx + c$ in the form $a(x-h)^2 + k$.
-- If $a > 0$, minimum is $k$, range is $[k, \infty)$
-- If $a < 0$, maximum is $k$, range is $(-\infty, k]$
-
-**Method 2 — Observation** (for monotonic functions):
-If the function is strictly increasing or decreasing on its domain, the range is the interval between the function values at the endpoints.
-
-**Method 3 — Inverse function method**:
-If the function has an inverse, the range of the original function equals the domain of the inverse.
+**Core requirements**:
+- Angles in trigonometric functions **must always be in radians**.
+- Differentiation from first principles is **not required**.
+- Points of inflexion are **not required**.
+- The second derivative test requires a complete justification of the conclusion.
 
 ---
 
-### Worked Examples 4.1 (Domain and Range)
+## Introduction
 
-**Example 1** (Basic — root and denominator): Find the domain of $f(x) = \sqrt{x-2} + \dfrac{1}{x-3}$.
+Differentiation is one of the two core operations of calculus. Its task is to quantify **change** — specifically, to quantify the **instantaneous rate of change** of a function at any given point.
+
+Imagine you are driving along a winding road. The reading on your speedometer is the **instantaneous velocity** — it tells you how fast the car is changing at that exact moment. What differentiation does is calculate this kind of "instantaneous speed" for any function. Geometrically, the derivative gives the **slope of the tangent line** to the curve at a given point — that is, how "steep" the curve is at that point.
+
+Why study differentiation? Because almost everything in nature is changing: the motion of objects, the growth of populations, the rise and fall of temperatures, the fluctuations of profit. Differentiation gives us a precise mathematical tool to describe these changes. Once you master differentiation, subsequent topics like integration (finding accumulated quantities), optimisation (finding the best solution), and kinematics analysis will all fall into place.
+
+This chapter starts from the basic concept of the derivative, then covers the product rule and the quotient rule, basic differentiation formulas, the chain rule, and then applies these tools to tangents and normals, determining extreme values, connected rates of change, and practical maxima and minima problems. Each topic is accompanied by numerous worked examples and practice problems to ensure thorough understanding.
+
+---
+
+## 7.1 The Concept of the Derivative and Notation
+
+### 7.1.1 From Average Rate of Change to Instantaneous Rate of Change
+
+Rate of change is a concept we are very familiar with. For example, if a car travels 120 kilometres in 2 hours, its **average speed** is:
+
+$$
+\text{Average speed} = \frac{120}{2} = 60 \text{ km/h}
+$$
+
+But this average speed hides the details — the car may be fast at some moments and slow at others. If we want to know the speed **at a precise moment**, we need the instantaneous rate of change.
+
+Let $y = f(x)$. Consider a small interval from $x$ to $x + \delta x$ (where $\delta x$ is read as "delta x", representing a small change in $x$). Over this interval, the average rate of change of the function is:
+
+$$
+\frac{\text{Change in function value}}{\text{Change in independent variable}} = \frac{f(x + \delta x) - f(x)}{\delta x}
+$$
+
+As $\delta x$ approaches $0$, this average rate of change approaches a limiting value — this is the **derivative** of the function at point $x$:
+
+$$
+\boxed{f'(x) = \lim_{\delta x \to 0} \frac{f(x + \delta x) - f(x)}{\delta x}}
+$$
+
+Here $\lim_{\delta x \to 0}$ means "as $\delta x$ tends to $0$". Whether this limit exists (i.e., whether the derivative exists) depends on whether the function is "smooth" at that point.
+
+### 7.1.2 Geometric Meaning of the Derivative
+
+Geometrically, the derivative $f'(a)$ is the **slope of the tangent line** to the curve $y = f(x)$ at the point $(a, f(a))$.
+
+- If $f'(a) > 0$, the curve is **increasing** at that point (the tangent slopes upward to the right).
+- If $f'(a) < 0$, the curve is **decreasing** at that point (the tangent slopes downward to the right).
+- If $f'(a) = 0$, the curve is **horizontal** at that point (could be a maximum, a minimum, or a saddle point).
+
+### 7.1.3 Notation
+
+There are several notations for derivatives commonly seen in exams:
+
+| Notation | Name | Example |
+|-----|------|------|
+| $f'(x)$ | Lagrange notation | $f'(x) = 2x$ |
+| $\frac{dy}{dx}$ | Leibniz notation | $\frac{dy}{dx} = 2x$ |
+| $\frac{d}{dx}f(x)$ | Operator notation | $\frac{d}{dx}(x^2) = 2x$ |
+| $f''(x)$, $\frac{d^2y}{dx^2}$ | Second derivative | Derivative of the derivative |
+
+> ⚠️ **Important understanding**: The notation $\frac{dy}{dx}$ is not a fraction, but a single symbol representing the result of the operation "differentiate with respect to $x$". However, in small increment approximations, we can treat it as a "ratio" ($\delta y \approx \frac{dy}{dx} \cdot \delta x$), which is very effective for linear approximations.
+
+### 7.1.4 Intuitive Understanding of Limits
+
+In the process of differentiation, we often encounter the indeterminate form $\frac{0}{0}$. The usual method is to **factorise and cancel** before substituting.
+
+**Example**: Evaluate $\lim_{x \to 2} \frac{x^2 - 4}{x - 2}$.
+
+When $x = 2$, both numerator and denominator are $0$, but we can do this:
+
+$$
+\lim_{x \to 2} \frac{x^2 - 4}{x - 2} = \lim_{x \to 2} \frac{(x-2)(x+2)}{x-2} = \lim_{x \to 2} (x+2) = 4
+$$
+
+Note: $x$ approaches $2$ but never equals $2$, so cancelling $x-2$ is valid.
+
+---
+
+### Worked Example 5.1A (Intuitive Understanding of the Derivative Concept)
+
+> Given $f(x) = x^2$, use the limit definition to find $f'(2)$.
 
 **Solution**:
 
-**Step 1** (root condition): $x-2 \geq 0 \Rightarrow x \geq 2$.
+$$
+f'(2) = \lim_{\delta x \to 0} \frac{f(2 + \delta x) - f(2)}{\delta x}
+= \lim_{\delta x \to 0} \frac{(2 + \delta x)^2 - 4}{\delta x}
+$$
 
-**Step 2** (denominator condition): $x-3 \neq 0 \Rightarrow x \neq 3$.
+Expanding $(2 + \delta x)^2 = 4 + 4\delta x + (\delta x)^2$ and substituting:
 
-**Step 3** (intersection): Domain is $[2, 3) \cup (3, \infty)$.
+$$
+f'(2) = \lim_{\delta x \to 0} \frac{4 + 4\delta x + (\delta x)^2 - 4}{\delta x}
+= \lim_{\delta x \to 0} \frac{4\delta x + (\delta x)^2}{\delta x}
+= \lim_{\delta x \to 0} (4 + \delta x)
+$$
+
+As $\delta x \to 0$, $4 + \delta x \to 4$, so $f'(2) = 4$.
+
+**Geometric meaning**: The slope of the tangent line to the parabola $y = x^2$ at the point $(2, 4)$ is $4$.
 
 ---
 
-**Example 2** (Composite — separating constant to find range): Function $f(x) = \dfrac{2x+1}{x-1}$, $x \neq 1$.
+### Worked Example 5.1B (Comparing Average and Instantaneous Rates of Change)
 
-(i) Find the range;
-(ii) Determine whether $f$ is one–one.
+> An object in free fall has displacement $s(t) = 5t^2$ ($s$ in metres, $t$ in seconds).
+> (a) Find the average velocity from $t = 2$ to $t = 2.1$.
+> (b) Find the instantaneous velocity at $t = 2$.
 
 **Solution**:
 
-(i) **Separate the constant**: Rewrite the numerator in terms of the denominator.
+(a) Average velocity:
 
 $$
-f(x) = \frac{2x+1}{x-1} = \frac{2(x-1) + 3}{x-1}
+\text{Average velocity} = \frac{s(2.1) - s(2)}{0.1} = \frac{5(4.41) - 5(4)}{0.1}
+= \frac{22.05 - 20}{0.1} = \frac{2.05}{0.1} = 20.5 \text{ m/s}
 $$
 
-The idea: the denominator is $x-1$, we want $x-1$ in the numerator to simplify. Write $2x$ as $2(x-1) + 2$, plus the $1$ from the original numerator, giving $2(x-1) + 3$.
-
-Continuing:
+(b) Instantaneous velocity. First find the derivative in general:
 
 $$
-f(x) = \frac{2(x-1)}{x-1} + \frac{3}{x-1} = 2 + \frac{3}{x-1}
+s'(t) = \lim_{\delta t \to 0} \frac{5(t + \delta t)^2 - 5t^2}{\delta t}
+= \lim_{\delta t \to 0} \frac{5(t^2 + 2t\delta t + (\delta t)^2) - 5t^2}{\delta t}
 $$
 
-Since $\dfrac{3}{x-1} \neq 0$ for all $x \neq 1$, $f(x)$ can never equal $2$.
-
-**Range is $\mathbb{R} \setminus \{2\}$**.
-
-(ii) Check one–one: Suppose $f(a) = f(b)$:
-
 $$
-2 + \frac{3}{a-1} = 2 + \frac{3}{b-1}
+= \lim_{\delta t \to 0} \frac{10t\delta t + 5(\delta t)^2}{\delta t}
+= \lim_{\delta t \to 0} (10t + 5\delta t) = 10t
 $$
 
-Subtract 2 from both sides:
+Substituting $t = 2$: $s'(2) = 10 \times 2 = 20$ m/s.
 
-$$
-\frac{3}{a-1} = \frac{3}{b-1}
-$$
-
-Take reciprocals: $a-1 = b-1 \Rightarrow a = b$.
-
-Therefore $f$ is one–one. Geometrically, $y = 2 + \dfrac{3}{x-1}$ is a reciprocal function after translation; each horizontal line (except $y=2$) intersects exactly once.
+Note: The average velocity $20.5$ m/s is very close to the instantaneous velocity $20$ m/s — the smaller the interval, the closer they become.
 
 ---
 
-**Example 3** (Semi-circular range): Given $f(x) = \sqrt{4 - x^2}$.
+### Worked Example 5.1C (Relationship Between Derivative Value and Tangent Slope)
 
-(i) Find the domain and range;
-(ii) Determine whether $f$ has an inverse.
+> What is the slope of the tangent to the curve $y = \frac{1}{x}$ at the point $(2, \frac{1}{2})$? Is the curve rising or falling at that point?
 
 **Solution**:
 
-(i) **Domain**: $4 - x^2 \geq 0 \Rightarrow x^2 \leq 4 \Rightarrow -2 \leq x \leq 2$. Domain is $[-2, 2]$.
+$$
+f'(x) = \lim_{\delta x \to 0} \frac{\frac{1}{x + \delta x} - \frac{1}{x}}{\delta x}
+= \lim_{\delta x \to 0} \frac{\frac{x - (x + \delta x)}{x(x + \delta x)}}{\delta x}
+= \lim_{\delta x \to 0} \frac{-\delta x}{x(x + \delta x)\delta x}
+$$
 
-**Range**: Let $y = \sqrt{4 - x^2}$, then $y \geq 0$ and $y^2 = 4 - x^2$, i.e., $x^2 + y^2 = 4$ ($y \geq 0$).
+$$
+= \lim_{\delta x \to 0} \frac{-1}{x(x + \delta x)} = -\frac{1}{x^2}
+$$
 
-This is the **upper semicircle** with centre at the origin and radius $2$. The minimum $y$ occurs at $x = \pm 2$, $y = 0$; the maximum occurs at $x = 0$, $y = 2$. Therefore the range is $[0, 2]$.
+Substituting $x = 2$: $f'(2) = -\frac{1}{4}$.
 
-(ii) $f$ is not one–one because e.g., $f(-1) = f(1) = \sqrt{3}$. The horizontal line $y = \sqrt{3}$ intersects the upper semicircle at $(\pm 1, \sqrt{3})$, two points. Therefore $f$ has no inverse.
-
-> However, if we restrict the domain to $x \in [0, 2]$, $f$ becomes one–one, and its inverse is $f^{-1}(x) = \sqrt{4 - x^2}$ (domain $[0, 2]$).
+The slope is negative, so the curve is **falling** at $x = 2$ (as $x$ increases, $y$ decreases).
 
 ---
 
-**Example 4** (Logarithm and fraction composite domain): Find the domain of $f(x) = \ln(3x - 6) + \dfrac{1}{\sqrt{8 - 2x}}$.
+### Worked Example 5.1D (Limit Calculation — Cancellation Method)
+
+> Evaluate $\lim_{x \to 3} \frac{x^2 - 2x - 3}{x - 3}$.
 
 **Solution**:
 
-**Condition 1** (logarithm argument > 0): $3x - 6 > 0 \Rightarrow x > 2$.
+When $x = 3$, the numerator $3^2 - 2(3) - 3 = 9 - 6 - 3 = 0$, and the denominator is also $0$. Factorise the numerator:
 
-**Condition 2** (denominator radicand > 0 — since denominator cannot be zero and the root is in the denominator): $8 - 2x > 0 \Rightarrow x < 4$.
+$$
+x^2 - 2x - 3 = (x - 3)(x + 1)
+$$
 
-**Intersection**: $x > 2$ and $x < 4$, i.e., $(2, 4)$.
+Therefore:
+
+$$
+\lim_{x \to 3} \frac{x^2 - 2x - 3}{x - 3} = \lim_{x \to 3} \frac{(x - 3)(x + 1)}{x - 3} = \lim_{x \to 3} (x + 1) = 4
+$$
 
 ---
 
-**Example 5** (Determining whether a relation is a function — Syllabus 1.1 requirement): Determine whether each relation is a function, and explain why.
+### Practice Problems 5.1
 
-(i) $y = \pm \sqrt{x}$, $x \geq 0$
-(ii) $y = x^3 - 2x + 1$
-(iii) $x^2 + y^2 = 25$
+1. Use the limit definition to find the derivative of $f(x) = x^2 + 2x$ at $x = 1$.
+2. An object's displacement is $s(t) = 2t^2 + 3t$ ($t \ge 0$). Find the instantaneous velocity at $t = 3$.
+3. Evaluate $\lim_{x \to 4} \frac{x^2 - 16}{x - 4}$.
+
+---
+
+## 7.2 Product Rule and Quotient Rule
+
+When two functions are multiplied or divided, their derivatives cannot be found by simply differentiating each part separately and then multiplying or dividing. Special rules are needed.
+
+### 7.2.1 Product Rule
+
+Let $y = u \cdot v$, where $u$ and $v$ are both functions of $x$. Then:
+
+$$
+\boxed{\frac{dy}{dx} = u\frac{dv}{dx} + v\frac{du}{dx}}
+$$
+
+Or briefly: $(uv)' = uv' + vu'$
+
+Memory aid: "**first times derivative of second plus second times derivative of first**" — or, more mnemonically: "differentiate the first, leave the second, plus differentiate the second, leave the first."
+
+**Detailed derivation of the Product Rule**:
+
+Starting from the limit definition of the derivative:
+
+$$
+(uv)' = \lim_{\delta x \to 0} \frac{u(x+\delta x)v(x+\delta x) - u(x)v(x)}{\delta x}
+$$
+
+Cleverly add and subtract $u(x+\delta x)v(x)$ in the numerator:
+
+$$
+= \lim_{\delta x \to 0} \frac{u(x+\delta x)v(x+\delta x) - u(x+\delta x)v(x) + u(x+\delta x)v(x) - u(x)v(x)}{\delta x}
+$$
+
+$$
+= \lim_{\delta x \to 0} \left[ u(x+\delta x) \cdot \frac{v(x+\delta x) - v(x)}{\delta x} + v(x) \cdot \frac{u(x+\delta x) - u(x)}{\delta x} \right]
+$$
+
+As $\delta x \to 0$, $u(x+\delta x) \to u(x)$, so:
+
+$$
+(uv)' = u(x) \cdot v'(x) + v(x) \cdot u'(x) = uv' + vu'
+$$
+
+### 7.2.2 Quotient Rule
+
+Let $y = \frac{u}{v}$, where $u$ and $v$ are both functions of $x$, and $v \neq 0$. Then:
+
+$$
+\boxed{\frac{dy}{dx} = \frac{v\frac{du}{dx} - u\frac{dv}{dx}}{v^2}}
+$$
+
+Or briefly: $\left(\frac{u}{v}\right)' = \frac{vu' - uv'}{v^2}$
+
+Memory aid: "**bottom times derivative of top minus top times derivative of bottom, all over bottom squared**" — remember that the derivative of the top comes first, and subtract.
+
+**Derivation of the Quotient Rule** (derived from the Product Rule):
+
+Write $\frac{u}{v}$ as $u \cdot v^{-1}$, then use the Product Rule and Chain Rule:
+
+$$
+\frac{d}{dx}\left(\frac{u}{v}\right) = \frac{d}{dx}(u \cdot v^{-1}) = u \cdot \frac{d}{dx}(v^{-1}) + v^{-1} \cdot \frac{du}{dx}
+$$
+
+$$
+= u \cdot (-1)v^{-2} \cdot \frac{dv}{dx} + \frac{1}{v} \cdot \frac{du}{dx}
+= -\frac{u}{v^2}\frac{dv}{dx} + \frac{1}{v}\frac{du}{dx}
+$$
+
+Putting over a common denominator:
+
+$$
+= \frac{v\frac{du}{dx} - u\frac{dv}{dx}}{v^2}
+$$
+
+---
+
+### Worked Example 5.2A (Product Rule Basics)
+
+> Find the derivatives of the following functions:
+> (a) $y = (x^2 + 1)(x^3 - 2x)$
+> (b) $y = x\sin x$
+> (c) $y = e^x \cos x$
+> (d) $y = x^2\ln x$
 
 **Solution**:
 
-(i) **Not a function**. For the same $x$ (e.g., $x=4$), the relation gives two $y$ values: $y = 2$ and $y = -2$. This violates the definition that **each input corresponds to exactly one output**. The vertical line $x=4$ intersects the graph at two points.
+(a) Let $u = x^2 + 1$, $v = x^3 - 2x$.
+Then $u' = 2x$, $v' = 3x^2 - 2$.
 
-(ii) **Is a function**. For every real number $x$, $x^3 - 2x + 1$ computes exactly one real number $y$. The vertical line test passes at every $x$.
+$$
+y' = uv' + vu' = (x^2 + 1)(3x^2 - 2) + (x^3 - 2x)(2x)
+$$
 
-(iii) **Not a function**. For example, when $x=0$, $y^2 = 25 \Rightarrow y = \pm 5$, one $x$ corresponds to two $y$ values. The vertical line $x=0$ intersects the circle at $(0,5)$ and $(0,-5)$, two points.
+Expanding:
+
+$$
+= 3x^4 - 2x^2 + 3x^2 - 2 + 2x^4 - 4x^2 = 5x^4 - 3x^2 - 2
+$$
+
+(Can also verify by expanding the original expression first and then differentiating.)
+
+(b) Let $u = x$, $v = \sin x$, then $u' = 1$, $v' = \cos x$.
+
+$$
+y' = x\cos x + \sin x \cdot 1 = x\cos x + \sin x
+$$
+
+(c) Let $u = e^x$, $v = \cos x$, then $u' = e^x$, $v' = -\sin x$.
+
+$$
+y' = e^x \cdot (-\sin x) + \cos x \cdot e^x = e^x(\cos x - \sin x)
+$$
+
+(d) Let $u = x^2$, $v = \ln x$, then $u' = 2x$, $v' = \frac{1}{x}$.
+
+$$
+y' = x^2 \cdot \frac{1}{x} + \ln x \cdot 2x = x + 2x\ln x
+$$
 
 ---
 
-## 5.2 Linear Functions and Cubic Functions
+### Worked Example 5.2B (Quotient Rule Basics)
 
-### 5.2.1 Linear Functions $f(x) = mx + c$
-
-Linear functions are the simplest type of function. Their graph is a straight line.
-
-**Geometric meaning of slope $m$**: For each $1$ unit increase in $x$, $y$ increases by $m$ units. If $m > 0$, the line slopes upward to the right; $m < 0$, slopes downward to the right; $m = 0$, horizontal line.
-
-**Intercept $c$**: The $y$-coordinate of the point where the line crosses the $y$-axis, i.e., the value of $f(0)$.
-
-**Rate of change characteristic**: The rate of change of a linear function is **constant** — at any point, the instantaneous rate of change equals $m$. This is the most important property that distinguishes linear functions from other types.
-
-Finding slope from two points $(x_1, y_1)$ and $(x_2, y_2)$:
-
-$$
-m = \frac{y_2 - y_1}{x_2 - x_1}
-$$
-
-The reasoning: the vertical change between the two points is $y_2 - y_1$, the horizontal change is $x_2 - x_1$, and the slope is the "rise over run."
-
-**Point-slope form**: The equation of a line through point $(x_0, y_0)$ with slope $m$ is:
-
-$$
-y - y_0 = m(x - x_0)
-$$
-
-### 5.2.2 Cubic Functions $f(x) = ax^3 + bx^2 + cx + d$ ($a \neq 0$)
-
-The graph of a cubic function has an S-shape (or inverted S-shape). Its derivative $f'(x) = 3ax^2 + 2bx + c$ is a quadratic function, which may have two zeros (corresponding to local extreme points), or only one, or no real zeros.
-
-**Two basic forms of cubic functions**:
-
-1. **Product of three linear factors**: $f(x) = a(x - p)(x - q)(x - r)$, intersecting the $x$-axis at $x = p, q, r$.
-2. **Product of one linear factor and one quadratic factor**: $f(x) = (x - p)(Ax^2 + Bx + C)$, which may have only one real root.
-
-**End behaviour (leading term test)**:
-- If $a > 0$: as $x \to -\infty$, $f(x) \to -\infty$; as $x \to \infty$, $f(x) \to \infty$.
-- If $a < 0$: as $x \to -\infty$, $f(x) \to \infty$; as $x \to \infty$, $f(x) \to -\infty$.
-
----
-
-### Worked Examples 4.2 (Linear and Cubic Functions)
-
-**Example 1** (Linear function parameter finding): Line $L$ passes through points $A(2, 5)$ and $B(4, 11)$.
-
-(i) Find the equation of $L$;
-(ii) Find the $x$-intercept and $y$-intercept of $L$.
+> Find the derivatives of the following functions:
+> (a) $y = \frac{x}{x+1}$
+> (b) $y = \frac{x^2}{\sin x}$
+> (c) $y = \frac{e^x}{x^2 + 1}$
+> (d) $y = \frac{\ln x}{x}$
 
 **Solution**:
 
-(i) **Find the slope**:
+(a) Let $u = x$, $v = x+1$, then $u' = 1$, $v' = 1$.
 
 $$
-m = \frac{11 - 5}{4 - 2} = \frac{6}{2} = 3
+y' = \frac{vu' - uv'}{v^2} = \frac{(x+1)(1) - x(1)}{(x+1)^2} = \frac{x+1-x}{(x+1)^2} = \frac{1}{(x+1)^2}
 $$
 
-**Write the equation**: Using point-slope form with $A(2, 5)$:
+(b) Let $u = x^2$, $v = \sin x$, then $u' = 2x$, $v' = \cos x$.
 
 $$
-y - 5 = 3(x - 2)
+y' = \frac{(\sin x)(2x) - (x^2)(\cos x)}{\sin^2 x} = \frac{2x\sin x - x^2\cos x}{\sin^2 x}
+$$
+
+(c) Let $u = e^x$, $v = x^2 + 1$, then $u' = e^x$, $v' = 2x$.
+
+$$
+y' = \frac{(x^2+1)e^x - e^x(2x)}{(x^2+1)^2} = \frac{e^x(x^2 + 1 - 2x)}{(x^2+1)^2} = \frac{e^x(x-1)^2}{(x^2+1)^2}
+$$
+
+(d) Let $u = \ln x$, $v = x$, then $u' = \frac{1}{x}$, $v' = 1$.
+
+$$
+y' = \frac{x \cdot \frac{1}{x} - \ln x \cdot 1}{x^2} = \frac{1 - \ln x}{x^2}
+$$
+
+---
+
+### Worked Example 5.2C (Integrated Product and Quotient Rule)
+
+> (a) Given $y = (x^2 + 1)\ln x$, find $\frac{dy}{dx}$.
+> (b) Given $y = \frac{\sin x}{e^x}$, find $\frac{dy}{dx}$.
+> (c) Given $y = \tan x$, use $\tan x = \frac{\sin x}{\cos x}$ and the quotient rule to verify $\frac{d}{dx}(\tan x) = \sec^2 x$.
+> (d) Find the derivative of $y = \frac{2x-1}{x^2+3}$.
+
+**Solution**:
+
+(a) Product Rule. Let $u = x^2 + 1$, $v = \ln x$, then $u' = 2x$, $v' = \frac{1}{x}$.
+
+$$
+\frac{dy}{dx} = (x^2+1)\cdot\frac{1}{x} + \ln x \cdot 2x = \frac{x^2+1}{x} + 2x\ln x = x + \frac{1}{x} + 2x\ln x
+$$
+
+(b) Quotient Rule. Let $u = \sin x$, $v = e^x$, then $u' = \cos x$, $v' = e^x$.
+
+$$
+\frac{dy}{dx} = \frac{e^x\cos x - \sin x \cdot e^x}{(e^x)^2} = \frac{e^x(\cos x - \sin x)}{e^{2x}} = \frac{\cos x - \sin x}{e^x}
+$$
+
+(c) Let $u = \sin x$, $v = \cos x$, then $u' = \cos x$, $v' = -\sin x$.
+
+$$
+\frac{d}{dx}\left(\frac{\sin x}{\cos x}\right) = \frac{\cos x \cdot \cos x - \sin x \cdot (-\sin x)}{\cos^2 x}
+= \frac{\cos^2 x + \sin^2 x}{\cos^2 x}
+$$
+
+By the trigonometric identity $\sin^2 x + \cos^2 x = 1$:
+
+$$
+\frac{d}{dx}(\tan x) = \frac{1}{\cos^2 x} = \sec^2 x
+$$
+
+Verification complete.
+
+(d) Let $u = 2x-1$, $v = x^2+3$, then $u' = 2$, $v' = 2x$.
+
+$$
+y' = \frac{(x^2+3)(2) - (2x-1)(2x)}{(x^2+3)^2}
+= \frac{2x^2+6 - 4x^2 + 2x}{(x^2+3)^2}
+= \frac{-2x^2 + 2x + 6}{(x^2+3)^2}
+= \frac{-2(x^2 - x - 3)}{(x^2+3)^2}
+$$
+
+---
+
+### Practice Problems 5.2
+
+1. Find the derivative of $y = x^2 e^x$.
+2. Find the derivative of $y = \frac{3x}{x-2}$.
+3. Find the derivative of $y = x\cos x$.
+4. Find the derivative of $y = \frac{x+1}{x^2+1}$.
+5. Find the derivative of $y = e^x \sin x$.
+
+---
+
+## 7.3 Basic Differentiation Formulas
+
+Now that we have the concept of the derivative, we need an efficient set of tools for differentiation, rather than using the limit definition every time. Below are the most basic differentiation formulas, which must be mastered thoroughly.
+
+### 7.3.1 Derivation of the Power Rule
+
+For $f(x) = x^n$, where $n$ is a positive integer, we first derive using the Binomial Theorem.
+
+From the definition of the derivative:
+
+$$
+f'(x) = \lim_{\delta x \to 0} \frac{(x + \delta x)^n - x^n}{\delta x}
+$$
+
+By the Binomial Theorem:
+
+$$
+(x + \delta x)^n = x^n + nx^{n-1}\delta x + \frac{n(n-1)}{2}x^{n-2}(\delta x)^2 + \cdots + (\delta x)^n
+$$
+
+Substituting:
+
+$$
+f'(x) = \lim_{\delta x \to 0} \frac{nx^{n-1}\delta x + \frac{n(n-1)}{2}x^{n-2}(\delta x)^2 + \cdots + (\delta x)^n}{\delta x}
+$$
+
+$$
+= \lim_{\delta x \to 0} \left[ nx^{n-1} + \frac{n(n-1)}{2}x^{n-2}\delta x + \cdots + (\delta x)^{n-1} \right]
+$$
+
+As $\delta x \to 0$, all terms except the first tend to $0$, so:
+
+$$
+\boxed{\frac{d}{dx}(x^n) = n x^{n-1}}
+$$
+
+This formula holds not only for positive integers but for **any rational number** $n$, as explicitly required by the syllabus.
+
+The following table shows common cases:
+
+| $f(x)$ | Rewritten as $x^n$ | $f'(x)$ | Explanation |
+|--------|-----------------|---------|------|
+| $x^2$ | $x^2$ | $2x$ | $n=2$ |
+| $x^3$ | $x^3$ | $3x^2$ | $n=3$ |
+| $x$ | $x^1$ | $1$ | $n=1$ |
+| $1$ | $x^0$ | $0$ | $n=0$ |
+| $\sqrt{x}$ | $x^{1/2}$ | $\frac{1}{2}x^{-1/2} = \frac{1}{2\sqrt{x}}$ | $n = \frac{1}{2}$ |
+| $\frac{1}{x}$ | $x^{-1}$ | $-x^{-2} = -\frac{1}{x^2}$ | $n = -1$ |
+| $\frac{1}{x^2}$ | $x^{-2}$ | $-2x^{-3} = -\frac{2}{x^3}$ | $n = -2$ |
+| $\sqrt[3]{x}$ | $x^{1/3}$ | $\frac{1}{3}x^{-2/3} = \frac{1}{3\sqrt[3]{x^2}}$ | $n = \frac{1}{3}$ |
+
+### 7.3.2 Constant Multiple and Sum/Difference Rules
+
+Differentiating linear combinations of functions is very straightforward:
+
+- **Constant multiple rule**: $\frac{d}{dx}[c \cdot f(x)] = c \cdot f'(x)$
+  - Derivation: $\lim_{\delta x \to 0} \frac{c f(x+\delta x) - c f(x)}{\delta x} = c \cdot \lim_{\delta x \to 0} \frac{f(x+\delta x) - f(x)}{\delta x} = c f'(x)$
+
+- **Sum rule**: $\frac{d}{dx}[f(x) + g(x)] = f'(x) + g'(x)$
+  - Derivation: $\lim_{\delta x \to 0} \frac{[f(x+\delta x)+g(x+\delta x)] - [f(x)+g(x)]}{\delta x} = \lim_{\delta x \to 0} \frac{f(x+\delta x)-f(x)}{\delta x} + \lim_{\delta x \to 0} \frac{g(x+\delta x)-g(x)}{\delta x} = f'(x) + g'(x)$
+
+- **Difference rule**: $\frac{d}{dx}[f(x) - g(x)] = f'(x) - g'(x)$
+
+**Example**: $f(x) = 3x^2 - 4x + 5$
+
+$$
+f'(x) = 3 \cdot (2x) - 4 \cdot (1) + 0 = 6x - 4
+$$
+
+### 7.3.3 Derivatives of Trigonometric Functions
+
+**Core condition**: All angles in trigonometric functions **must be in radians**.
+
+Why must we use radians? Because in radians, $\lim_{\theta \to 0} \frac{\sin\theta}{\theta} = 1$. This limit is the foundation for differentiating trigonometric functions. If degrees were used, this limit would include an extra factor of $\frac{\pi}{180}$, and the derivative formulas would no longer be simple.
+
+**Derivation of the derivative of $\sin x$**:
+
+$$
+\frac{d}{dx}(\sin x) = \lim_{\delta x \to 0} \frac{\sin(x+\delta x) - \sin x}{\delta x}
+$$
+
+Using the trigonometric identity $\sin(A+B) = \sin A\cos B + \cos A\sin B$:
+
+$$
+= \lim_{\delta x \to 0} \frac{\sin x\cos(\delta x) + \cos x\sin(\delta x) - \sin x}{\delta x}
+$$
+
+$$
+= \lim_{\delta x \to 0} \left[ \sin x \cdot \frac{\cos(\delta x) - 1}{\delta x} + \cos x \cdot \frac{\sin(\delta x)}{\delta x} \right]
+$$
+
+Using the two important limits: $\lim_{\theta \to 0} \frac{\sin\theta}{\theta} = 1$ and $\lim_{\theta \to 0} \frac{\cos\theta - 1}{\theta} = 0$, we get:
+
+$$
+\frac{d}{dx}(\sin x) = \sin x \cdot 0 + \cos x \cdot 1 = \cos x
+$$
+
+Similarly, $\frac{d}{dx}(\cos x) = -\sin x$ can be derived.
+
+For $\tan x$, we use $\tan x = \frac{\sin x}{\cos x}$ and the quotient rule (see Section 7.2).
+
+Summary of standard formulas:
+
+$$
+\boxed{\frac{d}{dx}(\sin x) = \cos x}
+$$
+
+$$
+\boxed{\frac{d}{dx}(\cos x) = -\sin x}
+$$
+
+$$
+\boxed{\frac{d}{dx}(\tan x) = \sec^2 x}
+$$
+
+### 7.3.4 Derivatives of Exponential and Logarithmic Functions
+
+$$
+\boxed{\frac{d}{dx}(e^x) = e^x}
+$$
+
+This is one of the most beautiful formulas in calculus — the derivative of $e^x$ is itself. Geometrically, this means that at any point on the curve $y = e^x$, the slope of the tangent is equal to the function value at that point.
+
+For a general exponential function $a^x$ ($a > 0, a \neq 1$):
+
+$$
+\frac{d}{dx}(a^x) = a^x \ln a
+$$
+
+**Concise derivation**: Write $a^x$ as $e^{\ln(a^x)} = e^{x\ln a}$, then use the chain rule:
+
+$$
+\frac{d}{dx}(a^x) = \frac{d}{dx}(e^{x\ln a}) = e^{x\ln a} \cdot \ln a = a^x \ln a
+$$
+
+**Detailed step-by-step derivation**:
+
+### Step 1: Rewrite the base using an identity
+Any positive number $a$ can be written as an exponential of $e$ using the natural logarithm:
+$$
+a = e^{\ln a}
+$$
+
+### Step 2: Substitute into the original function
+Raise both sides to the power of $x$:
+$$
+a^x = (e^{\ln a})^x
+$$
+
+### Step 3: Simplify the exponent (power rule)
+Using $(e^{m})^n = e^{m \cdot n}$, multiply the exponents:
+$$
+(e^{\ln a})^x = e^{x \cdot \ln a}
+$$
+Now the original function becomes:
+$$
+y = e^{x \ln a}
+$$
+
+### Step 4: Set up the intermediate variable (prepare for the chain rule)
+Let:
+$$
+u = x \cdot \ln a
+$$
+Note: since $a$ is a constant, $\ln a$ is also a constant.
+
+Then the original function becomes:
+$$
+y = e^{u}
+$$
+
+### Step 5: Differentiate separately
+
+**(1) Differentiate $u$ with respect to $x$** ($\ln a$ is a constant coefficient):
+$$
+\frac{du}{dx} = \ln a
+$$
+
+**(2) Differentiate $y$ with respect to $u$** (the derivative of the exponential function is itself):
+$$
+\frac{dy}{du} = e^{u}
+$$
+
+### Step 6: Apply the chain rule
+The chain rule states:
+$$
+\frac{dy}{dx} = \frac{dy}{du} \cdot \frac{du}{dx}
+$$
+Substituting the results from Step 5:
+$$
+\frac{dy}{dx} = e^{u} \cdot (\ln a)
+$$
+
+### Step 7: Substitute back and simplify
+Replace $u$ with $x \ln a$:
+$$
+\frac{dy}{dx} = e^{x \ln a} \cdot \ln a
+$$
+From Step 3 we know $e^{x \ln a} = a^x$, so this simplifies to:
+$$
+\boxed{\frac{d}{dx}(a^x) = a^x \ln a}
+$$
+
+---
+
+For the natural logarithm:
+
+$$
+\boxed{\frac{d}{dx}(\ln x) = \frac{1}{x}}
+$$
+
+For a logarithm with a general base:
+
+$$
+\frac{d}{dx}(\log_a x) = \frac{1}{x \ln a}
+$$
+
+**Derivation of the derivative of $\ln x$**:
+
+Let $y = \ln x$, then $e^y = x$. Differentiate both sides with respect to $x$ (implicit differentiation):
+
+$$
+e^y \cdot \frac{dy}{dx} = 1 \quad \Rightarrow \quad \frac{dy}{dx} = \frac{1}{e^y} = \frac{1}{x}
+$$
+
+---
+
+### Worked Example 5.3A (Differentiating Polynomials)
+
+> Find the derivatives of the following functions:
+> (a) $f(x) = 2x^5 - 3x^3 + 7x - 10$
+> (b) $g(x) = \frac{1}{3}x^6 + \frac{4}{x^2} - \sqrt{x}$
+> (c) $h(x) = (x+1)(x-2)$ (expand first, then differentiate)
+> (d) $p(x) = 5x^4 + 2x^{-3} - 3x^{1/2} + 8$
+
+**Solution**:
+
+(a) Differentiate term by term:
+
+$$
+f'(x) = 2 \cdot 5x^4 - 3 \cdot 3x^2 + 7 - 0 = 10x^4 - 9x^2 + 7
+$$
+
+(b) First rewrite in power form: $\frac{4}{x^2} = 4x^{-2}$, $\sqrt{x} = x^{1/2}$.
+
+$$
+g(x) = \frac{1}{3}x^6 + 4x^{-2} - x^{1/2}
+$$
+
+$$
+g'(x) = \frac{1}{3} \cdot 6x^5 + 4 \cdot (-2)x^{-3} - \frac{1}{2}x^{-1/2}
+= 2x^5 - 8x^{-3} - \frac{1}{2}x^{-1/2}
+$$
+
+Writing in fraction form:
+
+$$
+g'(x) = 2x^5 - \frac{8}{x^3} - \frac{1}{2\sqrt{x}}
+$$
+
+(c) First expand: $(x+1)(x-2) = x^2 - x - 2$, then differentiate:
+
+$$
+h'(x) = 2x - 1
+$$
+
+(d)
+
+$$
+p'(x) = 5 \cdot 4x^3 + 2 \cdot (-3)x^{-4} - 3 \cdot \frac{1}{2}x^{-1/2} + 0
+= 20x^3 - 6x^{-4} - \frac{3}{2}x^{-1/2}
+$$
+
+---
+
+### Worked Example 5.3B (Differentiating Trigonometric Functions)
+
+> Find the derivatives of the following functions:
+> (a) $f(x) = 3\sin x - 2\cos x$
+> (b) $g(x) = \tan x + 5$
+> (c) Find $f'(0)$, where $f(x) = \sin x - \cos x$
+> (d) $h(x) = 4\sin x + \frac{1}{2}\cos x$
+
+**Solution**:
+
+(a)
+
+$$
+f'(x) = 3\cos x - 2(-\sin x) = 3\cos x + 2\sin x
+$$
+
+(b)
+
+$$
+g'(x) = \sec^2 x + 0 = \sec^2 x
+$$
+
+(c) First differentiate: $f'(x) = \cos x + \sin x$
+
+Substituting $x = 0$: $f'(0) = \cos 0 + \sin 0 = 1 + 0 = 1$
+
+(d)
+
+$$
+h'(x) = 4\cos x + \frac{1}{2}(-\sin x) = 4\cos x - \frac{1}{2}\sin x
+$$
+
+---
+
+### Worked Example 5.3C (Differentiating Exponential and Logarithmic Functions)
+
+> Find the derivatives of the following functions:
+> (a) $f(x) = 4e^x - \frac{1}{2}\ln x$
+> (b) $g(x) = 3^x + \log_2 x$
+> (c) Given $h(x) = e^x + \ln x$, find $h'(1)$
+> (d) $p(x) = 5^x - 2e^x + 3\ln x$
+
+**Solution**:
+
+(a)
+
+$$
+f'(x) = 4e^x - \frac{1}{2} \cdot \frac{1}{x} = 4e^x - \frac{1}{2x}
+$$
+
+(b) Use formulas: $\frac{d}{dx}(3^x) = 3^x \ln 3$, $\frac{d}{dx}(\log_2 x) = \frac{1}{x\ln 2}$
+
+$$
+g'(x) = 3^x \ln 3 + \frac{1}{x\ln 2}
+$$
+
+(c) First differentiate: $h'(x) = e^x + \frac{1}{x}$
+
+Substituting $x = 1$: $h'(1) = e^1 + \frac{1}{1} = e + 1$
+
+(d)
+
+$$
+p'(x) = 5^x \ln 5 - 2e^x + 3 \cdot \frac{1}{x} = 5^x \ln 5 - 2e^x + \frac{3}{x}
+$$
+
+---
+
+### Worked Example 5.3D (Comprehensive Differentiation — Rewriting First)
+
+> Find the derivatives of the following functions:
+> (a) $f(x) = \frac{2}{\sqrt[3]{x}}$
+> (b) $g(x) = (2x)^3$ (note the difference from $2x^3$)
+
+**Solution**:
+
+(a) First rewrite: $\frac{2}{\sqrt[3]{x}} = 2x^{-1/3}$
+
+$$
+f'(x) = 2 \cdot \left(-\frac{1}{3}\right)x^{-4/3} = -\frac{2}{3}x^{-4/3} = -\frac{2}{3\sqrt[3]{x^4}}
+$$
+
+(b) $(2x)^3 = 8x^3$, so $g'(x) = 8 \cdot 3x^2 = 24x^2$
+
+Note: If it were $2x^3$, the derivative would be $6x^2$ — they are different.
+
+---
+
+### Practice Problems 5.3
+
+1. Find the derivative of $f(x) = 4x^3 - 2x^2 + 5x - 7$.
+2. Find the derivative of $g(x) = \frac{3}{x^2} - \frac{1}{2\sqrt{x}} + 6x^{1/3}$.
+3. Find the derivative of $h(x) = 5\sin x - 3\cos x + 2\tan x$.
+4. Find the derivative of $p(x) = 2e^x + 4^x - \frac{1}{3}\ln x$.
+
+---
+
+## 7.4 Chain Rule
+
+### 7.4.1 Principle of the Chain Rule
+
+When we want to differentiate a composite function — for example, $y = (2x+1)^3$ or $y = \sin(3x)$ — we need the **chain rule**.
+
+The core idea of the chain rule is "differentiate layer by layer, multiply as you go." Let $y$ be a function of $u$, and $u$ be a function of $x$, i.e., $y = f(u)$ and $u = g(x)$. Then:
+
+$$
+\boxed{\frac{dy}{dx} = \frac{dy}{du} \cdot \frac{du}{dx}}
+$$
+
+Written another way: if $y = f(g(x))$, then:
+
+$$
+\frac{dy}{dx} = f'(g(x)) \cdot g'(x)
+$$
+
+That is: **the derivative of the outer function with respect to the intermediate variable, multiplied by the derivative of the intermediate variable with respect to the independent variable**.
+
+### 7.4.2 Intuitive Understanding of the Chain Rule
+
+Why does the chain rule work? Consider small changes:
+
+- When $x$ changes by $\delta x$, $u = g(x)$ changes by $\delta u \approx g'(x)\delta x$
+- When $u$ changes by $\delta u$, $y = f(u)$ changes by $\delta y \approx f'(u)\delta u$
+
+Therefore:
+
+$$
+\frac{\delta y}{\delta x} \approx \frac{f'(u)\delta u}{\delta x} \approx f'(u) \cdot \frac{\delta u}{\delta x} \approx f'(u) \cdot g'(x)
+$$
+
+As $\delta x \to 0$, the approximation becomes an exact equality.
+
+### 7.4.3 Common Application Patterns of the Chain Rule
+
+The following six patterns cover the most common applications of the chain rule in IGCSE Additional Mathematics. Each pattern is accompanied by a complete step-by-step derivation and a typical example.
+
+---
+
+#### Pattern 1: $y = (ax+b)^n$
+
+**Formula**: $\displaystyle \frac{dy}{dx} = a n (ax+b)^{n-1}$
+
+**Step-by-step derivation**:
+
+**Step 1: Set up the intermediate variable**
+
+Let $u = ax + b$, then the original function can be written as $y = u^n$.
+
+- Outer function: $y = u^n$ (power function)
+- Inner function: $u = ax + b$ (linear function)
+
+**Step 2: Differentiate separately**
+
+Compute the derivative of $y$ with respect to $u$ and the derivative of $u$ with respect to $x$:
+
+$$
+\frac{dy}{du} = \frac{d}{du}(u^n) = n u^{n-1}
+$$
+
+$$
+\frac{du}{dx} = \frac{d}{dx}(ax + b) = a
+$$
+
+**Step 3: Apply the chain rule**
+
+The chain rule states $\displaystyle \frac{dy}{dx} = \frac{dy}{du} \cdot \frac{du}{dx}$. Substituting the results from Step 2:
+
+$$
+\frac{dy}{dx} = (n u^{n-1}) \cdot a = a n u^{n-1}
+$$
+
+**Step 4: Substitute back the original variable**
+
+Replace $u$ with $ax + b$:
+
+$$
+\boxed{\frac{dy}{dx} = a n (ax+b)^{n-1}}
+$$
+
+**📌 Example**: Find the derivative of $y = (3x - 2)^5$.
+
+Using the formula, $a = 3$, $n = 5$, so:
+
+$$
+\frac{dy}{dx} = 3 \times 5 \times (3x - 2)^{4} = 15(3x-2)^4
+$$
+
+---
+
+#### Pattern 2: $y = \sin(ax+b)$
+
+**Formula**: $\displaystyle \frac{dy}{dx} = a\cos(ax+b)$
+
+**Step-by-step derivation**:
+
+**Step 1: Set up the intermediate variable**
+
+Let $u = ax + b$, then $y = \sin u$.
+
+- Outer function: $y = \sin u$ (sine function)
+- Inner function: $u = ax + b$ (linear function)
+
+**Step 2: Differentiate separately**
+
+$$
+\frac{dy}{du} = \frac{d}{du}(\sin u) = \cos u
+$$
+
+$$
+\frac{du}{dx} = \frac{d}{dx}(ax + b) = a
+$$
+
+**Step 3: Apply the chain rule**
+
+$$
+\frac{dy}{dx} = \frac{dy}{du} \cdot \frac{du}{dx} = (\cos u) \cdot a = a \cos u
+$$
+
+**Step 4: Substitute back the original variable**
+
+Replace $u$ with $ax + b$:
+
+$$
+\boxed{\frac{dy}{dx} = a\cos(ax+b)}
+$$
+
+**📌 Example**: Find the derivative of $y = \sin\left(2x + \frac{\pi}{3}\right)$.
+
+Using the formula, $a = 2$, so:
+
+$$
+\frac{dy}{dx} = 2\cos\left(2x + \frac{\pi}{3}\right)
+$$
+
+---
+
+#### Pattern 3: $y = \cos(ax+b)$
+
+**Formula**: $\displaystyle \frac{dy}{dx} = -a\sin(ax+b)$
+
+**Step-by-step derivation**:
+
+**Step 1: Set up the intermediate variable**
+
+Let $u = ax + b$, then $y = \cos u$.
+
+- Outer function: $y = \cos u$ (cosine function)
+- Inner function: $u = ax + b$ (linear function)
+
+**Step 2: Differentiate separately**
+
+$$
+\frac{dy}{du} = \frac{d}{du}(\cos u) = -\sin u
+$$
+
+$$
+\frac{du}{dx} = \frac{d}{dx}(ax + b) = a
+$$
+
+**Step 3: Apply the chain rule**
+
+$$
+\frac{dy}{dx} = \frac{dy}{du} \cdot \frac{du}{dx} = (-\sin u) \cdot a = -a \sin u
+$$
+
+**Step 4: Substitute back the original variable**
+
+Replace $u$ with $ax + b$:
+
+$$
+\boxed{\frac{dy}{dx} = -a\sin(ax+b)}
+$$
+
+**📌 Example**: Find the derivative of $y = \cos\left(\frac{x}{2}\right)$.
+
+Using the formula, $a = \frac{1}{2}$, so:
+
+$$
+\frac{dy}{dx} = -\frac{1}{2}\sin\left(\frac{x}{2}\right)
+$$
+
+---
+
+#### Pattern 4: $y = e^{ax+b}$
+
+**Formula**: $\displaystyle \frac{dy}{dx} = a e^{ax+b}$
+
+**Step-by-step derivation**:
+
+**Step 1: Set up the intermediate variable**
+
+Let $u = ax + b$, then $y = e^u$.
+
+- Outer function: $y = e^u$ (exponential function, base $e$)
+- Inner function: $u = ax + b$ (linear function)
+
+**Step 2: Differentiate separately**
+
+$$
+\frac{dy}{du} = \frac{d}{du}(e^u) = e^u
+$$
+
+$$
+\frac{du}{dx} = \frac{d}{dx}(ax + b) = a
+$$
+
+**Step 3: Apply the chain rule**
+
+$$
+\frac{dy}{dx} = \frac{dy}{du} \cdot \frac{du}{dx} = (e^u) \cdot a = a e^u
+$$
+
+**Step 4: Substitute back the original variable**
+
+Replace $u$ with $ax + b$:
+
+$$
+\boxed{\frac{dy}{dx} = a e^{ax+b}}
+$$
+
+**📌 Example**: Find the derivative of $y = e^{-3x+1}$.
+
+Using the formula, $a = -3$, so:
+
+$$
+\frac{dy}{dx} = -3 e^{-3x+1}
+$$
+
+---
+
+#### Pattern 5: $y = \ln(ax+b)$
+
+**Formula**: $\displaystyle \frac{dy}{dx} = \frac{a}{ax+b}$
+
+**Step-by-step derivation**:
+
+**Step 1: Set up the intermediate variable**
+
+Let $u = ax + b$, then $y = \ln u$.
+
+- Outer function: $y = \ln u$ (natural logarithm function)
+- Inner function: $u = ax + b$ (linear function)
+
+**Step 2: Differentiate separately**
+
+$$
+\frac{dy}{du} = \frac{d}{du}(\ln u) = \frac{1}{u}
+$$
+
+$$
+\frac{du}{dx} = \frac{d}{dx}(ax + b) = a
+$$
+
+**Step 3: Apply the chain rule**
+
+$$
+\frac{dy}{dx} = \frac{dy}{du} \cdot \frac{du}{dx} = \frac{1}{u} \cdot a = \frac{a}{u}
+$$
+
+**Step 4: Substitute back the original variable**
+
+Replace $u$ with $ax + b$:
+
+$$
+\boxed{\frac{dy}{dx} = \frac{a}{ax+b}}
+$$
+
+**📌 Example**: Find the derivative of $y = \ln(3x^2 + 1)$.
+
+Note: Here the inner function is $3x^2 + 1$, not a simple linear $ax+b$ form. We use the general chain rule:
+
+Let $u = 3x^2 + 1$, then $y = \ln u$.
+
+$$
+\frac{dy}{dx} = \frac{1}{u} \cdot \frac{du}{dx} = \frac{1}{3x^2 + 1} \cdot 6x = \frac{6x}{3x^2 + 1}
+$$
+
+---
+
+#### Pattern 6: $y = \tan(ax+b)$
+
+**Formula**: $\displaystyle \frac{dy}{dx} = a\sec^2(ax+b)$
+
+**Step-by-step derivation**:
+
+**Step 1: Set up the intermediate variable**
+
+Let $u = ax + b$, then $y = \tan u$.
+
+- Outer function: $y = \tan u$ (tangent function)
+- Inner function: $u = ax + b$ (linear function)
+
+**Step 2: Differentiate separately**
+
+The derivative of $\tan u$ is $\displaystyle \frac{d}{du}(\tan u) = \sec^2 u$ (derived using $\tan u = \frac{\sin u}{\cos u}$ and the quotient rule).
+
+$$
+\frac{dy}{du} = \frac{d}{du}(\tan u) = \sec^2 u
+$$
+
+$$
+\frac{du}{dx} = \frac{d}{dx}(ax + b) = a
+$$
+
+**Step 3: Apply the chain rule**
+
+$$
+\frac{dy}{dx} = \frac{dy}{du} \cdot \frac{du}{dx} = (\sec^2 u) \cdot a = a \sec^2 u
+$$
+
+**Step 4: Substitute back the original variable**
+
+Replace $u$ with $ax + b$:
+
+$$
+\boxed{\frac{dy}{dx} = a\sec^2(ax+b)}
+$$
+
+**📌 Example**: Find the derivative of $y = \tan(5x)$.
+
+Using the formula, $a = 5$, so:
+
+$$
+\frac{dy}{dx} = 5\sec^2(5x)
+$$
+
+### 7.4.4 Multi-layer Chain Rule
+
+When a function has three or more layers of composition, the chain rule can be applied multiple times in succession. For example, $y = f(g(h(x)))$:
+
+$$
+\frac{dy}{dx} = f'(g(h(x))) \cdot g'(h(x)) \cdot h'(x)
+$$
+
+Start from the outermost layer and work inward, multiplying at each step.
+
+---
+
+### Worked Example 5.4A (Polynomial Composite Functions)
+
+> Find the derivatives of the following functions:
+> (a) $y = (3x - 2)^5$
+> (b) $y = \frac{1}{(2x+1)^3}$
+> (c) $y = \sqrt{4x - 1}$
+> (d) $y = (5 - 2x)^{-4}$
+
+**Solution**:
+
+(a) Let $u = 3x - 2$, then $y = u^5$.
+
+$$
+\frac{dy}{dx} = 5u^4 \cdot 3 = 5(3x-2)^4 \cdot 3 = 15(3x-2)^4
+$$
+
+(b) Write as $y = (2x+1)^{-3}$, let $u = 2x+1$.
+
+$$
+\frac{dy}{dx} = (-3)u^{-4} \cdot 2 = -6(2x+1)^{-4} = -\frac{6}{(2x+1)^4}
+$$
+
+(c) Write as $y = (4x-1)^{1/2}$, let $u = 4x-1$.
+
+$$
+\frac{dy}{dx} = \frac{1}{2}u^{-1/2} \cdot 4 = \frac{1}{2}(4x-1)^{-1/2} \cdot 4 = \frac{2}{\sqrt{4x-1}}
+$$
+
+(d) Let $u = 5 - 2x$, then $y = u^{-4}$.
+
+$$
+\frac{dy}{dx} = (-4)u^{-5} \cdot (-2) = 8(5-2x)^{-5} = \frac{8}{(5-2x)^5}
+$$
+
+---
+
+### Worked Example 5.4B (Trigonometric and Exponential Composite Functions)
+
+> Find the derivatives of the following functions:
+> (a) $y = \sin\left(2x + \frac{\pi}{3}\right)$
+> (b) $y = e^{-3x + 1}$
+> (c) $y = \tan(5x)$
+> (d) $y = \cos\left(\frac{x}{2}\right)$
+
+**Solution**:
+
+(a) Let $u = 2x + \frac{\pi}{3}$, then $y = \sin u$.
+
+$$
+\frac{dy}{dx} = \cos u \cdot 2 = 2\cos\left(2x + \frac{\pi}{3}\right)
+$$
+
+(b) Let $u = -3x + 1$, then $y = e^u$.
+
+$$
+\frac{dy}{dx} = e^u \cdot (-3) = -3e^{-3x+1}
+$$
+
+(c) Let $u = 5x$, then $y = \tan u$.
+
+$$
+\frac{dy}{dx} = \sec^2 u \cdot 5 = 5\sec^2(5x)
+$$
+
+(d) Let $u = \frac{x}{2}$, then $y = \cos u$.
+
+$$
+\frac{dy}{dx} = -\sin u \cdot \frac{1}{2} = -\frac{1}{2}\sin\left(\frac{x}{2}\right)
+$$
+
+---
+
+### Worked Example 5.4C (Logarithmic Composite and Multi-layer Chain Rule)
+
+> Find the derivatives of the following functions:
+> (a) $y = \ln(3x^2 + 1)$
+> (b) $y = e^{\sin x}$
+> (c) $y = \sin^3 x$ (i.e., $(\sin x)^3$)
+> (d) $y = \sqrt{\cos x}$
+
+**Solution**:
+
+(a) Let $u = 3x^2 + 1$, then $y = \ln u$.
+
+$$
+\frac{dy}{dx} = \frac{1}{u} \cdot 6x = \frac{6x}{3x^2 + 1}
+$$
+
+(b) Let $u = \sin x$, then $y = e^u$.
+
+$$
+\frac{dy}{dx} = e^u \cdot \cos x = e^{\sin x} \cdot \cos x
+$$
+
+(c) There are two layers: let $u = \sin x$, $y = u^3$, then:
+
+$$
+\frac{dy}{dx} = 3u^2 \cdot \cos x = 3\sin^2 x \cdot \cos x
+$$
+
+(d) Write as $y = (\cos x)^{1/2}$, let $u = \cos x$, $y = u^{1/2}$.
+
+$$
+\frac{dy}{dx} = \frac{1}{2}u^{-1/2} \cdot (-\sin x) = \frac{1}{2}(\cos x)^{-1/2} \cdot (-\sin x) = -\frac{\sin x}{2\sqrt{\cos x}}
+$$
+
+---
+
+### Worked Example 5.4D (Three-layer Chain Rule)
+
+> Find the derivative of $y = \sin^2(3x)$.
+
+**Solution**:
+
+There are three layers: $y = (\sin(3x))^2$
+
+Let $v = 3x$, $u = \sin v$, $y = u^2$.
+
+$$
+\frac{dy}{dx} = \frac{dy}{du} \cdot \frac{du}{dv} \cdot \frac{dv}{dx} = (2u) \cdot (\cos v) \cdot (3)
+$$
+
+$$
+= 2\sin(3x) \cdot \cos(3x) \cdot 3 = 6\sin(3x)\cos(3x) = 3\sin(6x)
+$$
+
+(The last step uses the double angle formula $\sin 2\theta = 2\sin\theta\cos\theta$.)
+
+---
+
+### Practice Problems 5.4
+
+1. Find the derivative of $y = (5x + 2)^4$.
+2. Find the derivative of $y = \frac{1}{\sqrt{3x - 1}}$.
+3. Find the derivative of $y = e^{2x-3}$.
+4. Find the derivative of $y = \ln(x^2 + 4)$.
+5. Find the derivative of $y = \cos^3(2x)$.
+
+---
+
+## 7.5 Tangents and Normals
+
+### 7.5.1 Basic Knowledge
+
+Given a smooth curve $y = f(x)$ and a point $P(a, f(a))$ on it:
+
+- **Tangent**: The line that passes through $P$ with slope $f'(a)$. The tangent is the **best linear approximation** to the curve at that point.
+- **Normal**: The line that passes through $P$ and is perpendicular to the tangent.
+
+### 7.5.2 Standard Three-Step Method (When the Point of Tangency is Known)
+
+When the problem says "the tangent at point $P$", $P$ is the point of tangency. The solution steps are:
+
+1. **Find the coordinates of the point of tangency**: Determine $a$, compute $f(a)$, get $(a, f(a))$.
+2. **Find the slope of the tangent**: $m = f'(a)$.
+3. **Write the tangent equation**: Use point-slope form $y - y_0 = m(x - x_0)$:
+
+$$
+y - f(a) = f'(a)(x - a)
+$$
+
+The slope of the **normal** $m_{\perp}$ satisfies $m \cdot m_{\perp} = -1$ (when $m \neq 0$), i.e., $m_{\perp} = -\frac{1}{f'(a)}$. The equation of the normal is:
+
+$$
+y - f(a) = -\frac{1}{f'(a)}(x - a)
+$$
+
+Special cases:
+- If $f'(a) = 0$ (tangent is horizontal), the normal is the vertical line $x = a$.
+- If $f'(a)$ does not exist (e.g., a cusp), the tangent is vertical and the normal is horizontal.
+
+### 7.5.3 Why is the Tangent Slope Equal to the Derivative?
+
+Geometrically, the line connecting two points $(a, f(a))$ and $(a+\delta x, f(a+\delta x))$ on the curve has slope $\frac{f(a+\delta x) - f(a)}{\delta x}$. As $\delta x$ approaches $0$, this line approaches the tangent line, and its slope approaches the derivative $f'(a)$.
+
+Algebraically, the tangent equation $y = f(a) + f'(a)(x-a)$ has the same function value and the same first derivative as the curve at $x=a$, making it the "best linear approximation."
+
+### 7.5.4 Important Pitfall: When the Point of Tangency is Unknown
+
+If the problem says "the tangent passing through point $P$" (rather than "at point $P$"), then $P$ **may not be the point of tangency**. In this case:
+
+1. Let the point of tangency be $(a, f(a))$, where $a$ is unknown.
+2. Write the tangent equation: $y - f(a) = f'(a)(x - a)$.
+3. Substitute the coordinates of $P$ into the equation to obtain an equation in $a$, then solve for all possible $a$.
+4. Each $a$ corresponds to one tangent.
+
+---
+
+### 📋 0606 Exam Checklist (Must Check After Solving)
+
+- [ ] **Keyword check**: Is the problem **"at"** the point or **"passes through"** a point? → Determines whether to use the three-step method or set an unknown point of tangency.
+- [ ] **Point of tangency coordinates**: When setting the point of tangency, is $f(a)$ substituted back into the **original function**? (Never substitute into the derivative!)
+- [ ] **Normal slope**: Is it $-\frac{1}{m}$? Forgetting the negative sign is a common mistake.
+- [ ] **Final form**: Unless it's a vertical line, write the answer as $y = ...$; if the tangent/normal is vertical, it must be written as $x = a$.
+- [ ] **Multiple solutions check**: If the problem says "passes through", the number of $a$ values found equals the number of tangents (all must be listed).
+
+---
+
+### Worked Example 5.5A (Tangent and Normal When the Point of Tangency is Known)
+
+> What are the equations of the tangent and normal to the curve $y = x^2 - 3x + 2$ at the point $(2, 0)$?
+
+**Solution**:
+
+Point of tangency: $(2, 0)$, i.e., $a = 2$, $f(2) = 0$.
+
+Differentiate: $f'(x) = 2x - 3$, $f'(2) = 2(2) - 3 = 1$.
+
+Tangent equation:
+
+$$
+y - 0 = 1(x - 2) \quad \Rightarrow \quad y = x - 2
+$$
+
+Slope of normal $m_{\perp} = -\frac{1}{1} = -1$, normal equation:
+
+$$
+y - 0 = -1(x - 2) \quad \Rightarrow \quad y = -x + 2
+$$
+
+---
+
+### Worked Example 5.5B (Tangent and Normal with Trigonometric Functions)
+
+> Find the equations of the tangent and normal to the curve $y = \sin x$ at the point $\left(\frac{\pi}{6}, \frac{1}{2}\right)$.
+
+**Solution**:
+
+Point of tangency: $\left(\frac{\pi}{6}, \frac{1}{2}\right)$.
+
+Differentiate: $f'(x) = \cos x$, $f'\left(\frac{\pi}{6}\right) = \cos\frac{\pi}{6} = \frac{\sqrt{3}}{2}$.
+
+Tangent equation:
+
+$$
+y - \frac{1}{2} = \frac{\sqrt{3}}{2}\left(x - \frac{\pi}{6}\right)
 $$
 
 Simplifying:
 
 $$
-y - 5 = 3x - 6 \Rightarrow y = 3x - 1
+y = \frac{\sqrt{3}}{2}x - \frac{\sqrt{3}\pi}{12} + \frac{1}{2}
 $$
 
-(ii) **$y$-intercept**: Set $x = 0$, $y = 3(0) - 1 = -1$, i.e., $(0, -1)$.
+Slope of normal $m_{\perp} = -\frac{1}{\sqrt{3}/2} = -\frac{2}{\sqrt{3}}$, normal equation:
 
-**$x$-intercept**: Set $y = 0$, $0 = 3x - 1 \Rightarrow x = \dfrac{1}{3}$, i.e., $\left(\dfrac{1}{3}, 0\right)$.
+$$
+y - \frac{1}{2} = -\frac{2}{\sqrt{3}}\left(x - \frac{\pi}{6}\right)
+$$
 
 ---
 
-**Example 2** (Cubic function graph and extreme values): Given $f(x) = x^3 - 3x^2 + 2$.
+### Worked Example 5.5C ("Passing Through" a Point — Point of Tangency Unknown)
 
-(i) Find $f'(x)$ and solve $f'(x) = 0$;
-(ii) Determine the type of stationary points;
-(iii) Find the intercepts of $f$ with the coordinate axes.
+> Find the equations of the tangents to the curve $y = x^2$ that pass through the point $P(2, 3)$.
 
 **Solution**:
 
-(i) **Differentiate**:
+Note that $P(2, 3)$ is not on the curve $y = x^2$ (since $2^2 = 4 \neq 3$), so $P$ is not the point of tangency. Let the point of tangency be $(a, a^2)$.
+
+$f(x) = x^2$, $f'(x) = 2x$, so $f'(a) = 2a$.
+
+Tangent equation:
 
 $$
-f'(x) = \frac{d}{dx}(x^3) - \frac{d}{dx}(3x^2) + \frac{d}{dx}(2) = 3x^2 - 6x
+y - a^2 = 2a(x - a)
 $$
 
-Factorise: $f'(x) = 3x(x - 2)$.
-
-Set $f'(x) = 0$: $3x(x-2) = 0$, giving $x = 0$ or $x = 2$.
-
-(ii) Use the first derivative sign test to check monotonicity around each stationary point:
-
-**At $x = 0$**:
-- Take $x = -1$ (to the left): $f'(-1) = 3(-1)(-3) = 9 > 0$, increasing
-- Take $x = 1$ (to the right): $f'(1) = 3(1)(-1) = -3 < 0$, decreasing
-- Left to right: increasing → decreasing → **local maximum**. $f(0) = 2$.
-
-**At $x = 2$**:
-- Take $x = 1$ (to the left): $f'(1) = -3 < 0$, decreasing
-- Take $x = 3$ (to the right): $f'(3) = 3(3)(1) = 9 > 0$, increasing
-- Left to right: decreasing → increasing → **local minimum**. $f(2) = 8 - 12 + 2 = -2$.
-
-(iii) **$y$-intercept**: $f(0) = 2$, i.e., $(0, 2)$.
-
-**$x$-intercept**: Solve $x^3 - 3x^2 + 2 = 0$.
-
-Try rational roots. Test $x = 1$: $f(1) = 1 - 3 + 2 = 0$, so $x-1$ is a factor.
-
-Factorise by synthetic division:
+Substitute $P(2, 3)$:
 
 $$
-\begin{array}{c|ccc}
-1 & 1 & -3 & 0 & 2 \\
-  &   & 1  & -2 & -2 \\
-\hline
-  & 1 & -2 & -2 & 0
-\end{array}
+3 - a^2 = 2a(2 - a)
 $$
 
-The quotient is $x^2 - 2x - 2$. Use the quadratic formula:
+Expanding:
 
 $$
-x = \frac{2 \pm \sqrt{4 - 4(1)(-2)}}{2(1)} = \frac{2 \pm \sqrt{4 + 8}}{2} = \frac{2 \pm \sqrt{12}}{2} = \frac{2 \pm 2\sqrt{3}}{2} = 1 \pm \sqrt{3}
+3 - a^2 = 4a - 2a^2
 $$
 
-Three $x$-intercepts: $x = 1$, $x = 1 + \sqrt{3}$, $x = 1 - \sqrt{3}$.
+Rearranging:
+
+$$
+a^2 - 4a + 3 = 0
+$$
+
+Factorising:
+
+$$
+(a - 1)(a - 3) = 0
+$$
+
+So $a = 1$ or $a = 3$.
+
+- When $a = 1$, the point of tangency is $(1, 1)$, slope $m = 2$, tangent equation: $y - 1 = 2(x - 1)$, i.e., $y = 2x - 1$.
+- When $a = 3$, the point of tangency is $(3, 9)$, slope $m = 6$, tangent equation: $y - 9 = 6(x - 3)$, i.e., $y = 6x - 9$.
+
+Point $P(2, 3)$ has two distinct tangents to the curve.
 
 ---
 
-**Example 3** (Sign analysis and inequalities of cubic functions): Given $f(x) = (x+2)(x-1)(x-3)$.
+### Worked Example 5.5D (Tangent and Coordinate Axes Intersections)
 
-(i) Find the solutions of $f(x) = 0$;
-(ii) Solve $f(x) > 0$;
-(iii) Sketch the graph of $y = f(x)$.
+> Find the intersections of the tangent to the curve $y = \ln x$ at the point $(1, 0)$ with the $x$-axis and $y$-axis.
 
 **Solution**:
 
-(i) Set each linear factor to zero: $x = -2$, $x = 1$, $x = 3$.
+$f(x) = \ln x$, $f'(x) = \frac{1}{x}$, $f'(1) = 1$.
 
-(ii) Divide the real number line into four intervals using the three zeros. Pick a test point in each interval, determine the sign of each factor, and multiply the three signs to get the sign of $f(x)$:
+Tangent equation: $y - 0 = 1(x - 1)$, i.e., $y = x - 1$.
 
-| Interval | Test point | $(x+2)$ | $(x-1)$ | $(x-3)$ | Product sign |
-|------|--------|---------|---------|---------|---------|
-| $x < -2$ | $x = -3$ | $-1$ (negative) | $-4$ (negative) | $-6$ (negative) | neg × neg × neg = **negative** |
-| $-2 < x < 1$ | $x = 0$ | $2$ (positive) | $-1$ (negative) | $-3$ (negative) | pos × neg × neg = **positive** |
-| $1 < x < 3$ | $x = 2$ | $4$ (positive) | $1$ (positive) | $-1$ (negative) | pos × pos × neg = **negative** |
-| $x > 3$ | $x = 4$ | $6$ (positive) | $3$ (positive) | $1$ (positive) | pos × pos × pos = **positive** |
+Intersection with $x$-axis: set $y = 0$, $0 = x - 1$, $x = 1$, i.e., $(1, 0)$ (which is the point of tangency itself).
 
-Therefore $f(x) > 0$ for $-2 < x < 1$ or $x > 3$.
-
-(iii) Sketch key points:
-- $x$-intercepts: $(-2, 0)$, $(1, 0)$, $(3, 0)$
-- $y$-intercept: $f(0) = (2)(-1)(-3) = 6$
-- End behaviour: $a = 1 > 0$, so as $x \to -\infty$, $f \to -\infty$; as $x \to \infty$, $f \to \infty$
-- The graph crosses the $x$-axis at each of the three zeros
+Intersection with $y$-axis: set $x = 0$, $y = 0 - 1 = -1$, i.e., $(0, -1)$.
 
 ---
 
-**Example 4** (Factor theorem and cubic factorisation): Given that $f(x) = x^3 + kx^2 - 4x - 4$ is exactly divisible by $x+1$, find $k$ and fully factorise $f(x)$.
+### Practice Problems 5.5
+
+1. Find the equations of the tangent and normal to the curve $y = x^3$ at the point $(2, 8)$.
+2. Find the equation of the tangent to the curve $y = e^x$ at the point $(0, 1)$.
+3. Find the equations of the tangent and normal to the curve $y = \sqrt{x}$ at the point $(4, 2)$.
+4. Find the equations of the tangents to the curve $y = x^2 - 2x$ that pass through the point $(1, -4)$.
+
+---
+
+## 7.6 Stationary Points (Maxima and Minima)
+
+### 7.6.1 What is a Stationary Point?
+
+A **stationary point** is a point on the graph where the tangent is horizontal (slope zero). At a stationary point, the function value may be a local maximum, a local minimum, or neither (the latter case is not examined in IGCSE).
+
+**Steps for finding stationary points**:
+1. Find $f'(x)$.
+2. Solve $f'(x) = 0$.
+3. Each solution $x = a$ corresponds to a stationary point $(a, f(a))$.
+
+### 7.6.2 Distinguishing Between Maxima and Minima
+
+There are two methods to distinguish between maxima and minima.
+
+**Method 1: First Derivative Test (Sign Change Method)**
+
+Observe the sign of $f'(x)$ on either side of the stationary point $x = a$:
+
+| $x$ slightly less than $a$ (left) | $x = a$ | $x$ slightly greater than $a$ (right) | Conclusion |
+|:---:|:---:|:---:|:---:|
+| $f' > 0$ (increasing) | $f' = 0$ | $f' < 0$ (decreasing) | **Local maximum** |
+| $f' < 0$ (decreasing) | $f' = 0$ | $f' > 0$ (increasing) | **Local minimum** |
+| $f' > 0$ (increasing) | $f' = 0$ | $f' > 0$ (increasing) | Not an extremum (not examined) |
+| $f' < 0$ (decreasing) | $f' = 0$ | $f' < 0$ (decreasing) | Not an extremum (not examined) |
+
+Why does the sign change determine the type of extremum? Imagine climbing a mountain:
+- If you first go uphill ($f'>0$), reach the summit ($f'=0$), then go downhill ($f'<0$), the summit is a local maximum.
+- If you first go downhill ($f'<0$), reach the valley floor ($f'=0$), then go uphill ($f'>0$), the valley floor is a local minimum.
+
+**Method 2: Second Derivative Test**
+
+The second derivative $f''(x)$ is the derivative of the first derivative. It tells us the rate of change of $f'(x)$.
+
+- If $f'(a) = 0$ and $f''(a) > 0$ → **Local minimum** (the curve is "concave up" at that point, like the bottom of a bowl).
+- If $f'(a) = 0$ and $f''(a) < 0$ → **Local maximum** (the curve is "concave down" at that point, like an upside-down bowl).
+- If $f''(a) = 0$, the test is inconclusive, and the first derivative test must be used.
+
+**Why can the second derivative determine the type?**
+- $f''(a) > 0$ means $f'(x)$ is increasing at $x=a$. Since $f'(a)=0$, $f'$ changes from negative to positive → minimum.
+- $f''(a) < 0$ means $f'(x)$ is decreasing at $x=a$. Since $f'(a)=0$, $f'$ changes from positive to negative → maximum.
+
+### 7.6.3 Finding the Second Derivative
+
+The second derivative is the derivative of the first derivative. In notation:
+
+$$
+f''(x) = \frac{d}{dx}(f'(x)) \quad \text{or} \quad \frac{d^2y}{dx^2} = \frac{d}{dx}\left(\frac{dy}{dx}\right)
+$$
+
+**Example**: $f(x) = x^3 - 3x^2 + 2$
+- First derivative: $f'(x) = 3x^2 - 6x$
+- Second derivative: $f''(x) = 6x - 6$
+
+---
+
+### Worked Example 5.6A (Stationary Points of a Polynomial Function)
+
+> Find the stationary points of $f(x) = 2x^3 - 9x^2 + 12x - 3$ and determine whether they are maxima or minima.
 
 **Solution**:
 
-**Step 1** (Apply the factor theorem): If $x+1$ is a factor, then $f(-1) = 0$.
+Step 1: Find $f'(x)$ and set it to zero.
 
 $$
-f(-1) = (-1)^3 + k(-1)^2 - 4(-1) - 4 = -1 + k + 4 - 4 = k - 1
+f'(x) = 6x^2 - 18x + 12 = 6(x^2 - 3x + 2) = 6(x-1)(x-2)
 $$
 
-Set $f(-1) = 0$: $k - 1 = 0 \Rightarrow k = 1$.
-
-**Step 2** (Synthetic division): $f(x) = x^3 + x^2 - 4x - 4$.
-
-Divide by $(x+1)$:
+Set $f'(x) = 0$: $x = 1$ or $x = 2$.
 
 $$
-\begin{array}{c|ccc}
--1 & 1 & 1 & -4 & -4 \\
-   &   & -1 & 0 & 4 \\
-\hline
-   & 1 & 0 & -4 & 0
-\end{array}
+f(1) = 2 - 9 + 12 - 3 = 2, \quad \text{stationary point } (1, 2)
+$$
+$$
+f(2) = 16 - 36 + 24 - 3 = 1, \quad \text{stationary point } (2, 1)
 $$
 
-The quotient is $x^2 - 4 = (x-2)(x+2)$.
-
-**Step 3** (Write the complete factorisation):
+Step 2: Use the second derivative test.
 
 $$
-f(x) = (x+1)(x-2)(x+2)
+f''(x) = 12x - 18
 $$
+
+- $f''(1) = 12(1) - 18 = -6 < 0$ → $(1, 2)$ is a **local maximum**.
+- $f''(2) = 12(2) - 18 = 6 > 0$ → $(2, 1)$ is a **local minimum**.
+
+First derivative test verification: to the left of $x=1$, take $x=0$, $f'(0) = 12 > 0$; to the right of $x=1$, take $x=1.5$, $f'(1.5) = 6(0.5)(-0.5) = -1.5 < 0$. Sign changes from positive to negative, confirming a maximum.
 
 ---
 
-## 5.3 Exponential Functions and Logarithmic Functions
+### Worked Example 5.6B (Stationary Points with Trigonometric Functions)
 
-> **Prerequisite Knowledge**: If you are already familiar with exponential operations (e.g., $2^3 = 8$) and logarithms (e.g., $\log_2 8 = 3$), you can skip ahead directly to §4.3.1. If this is your first encounter, the following content will help you build an intuitive understanding.
-
-**Exponents** and **logarithms** are like a pair of "opposites" — one asks "what is the result?", the other asks "how many times was it used?"
-
----
-
-**🔢 Exponents — Repeated Multiplication**
-
-The exponential operation $a^n$ means "multiply $a$ by itself $n$ times":
-
-$$
-2^3 = 2 \times 2 \times 2 = 8
-$$
-
-Here $a$ is called the **base**, $n$ is called the **exponent**, and the result $8$ is called the **power**.
-
-A classic example of **exponential growth**: fold a sheet of paper once and it becomes 2 layers, fold twice and it becomes 4 layers. After $x$ folds, the number of layers is $2^x$. This is why exponential growth is so astonishing — after 10 folds, it exceeds 1000 layers.
-
----
-
-**🔄 Logarithms — The "Reverse Operation" of Exponents**
-
-A logarithm answers: **"How many times must the base $a$ be multiplied to obtain $x$?"**
-
-$$
-\log_2 8 = 3 \quad\Longleftrightarrow\quad 2^3 = 8
-$$
-
-Read as: "the logarithm of $8$ to the base $2$ is $3$", meaning "$2$ needs to be multiplied $3$ times to get $8$".
-
-| Exponential form | Logarithmic form | How to read it |
-|:---|:---|:---|
-| $2^3 = 8$ | $\log_2 8 = 3$ | The logarithm of 8 to the base 2 is 3 |
-| $10^2 = 100$ | $\log_{10} 100 = 2$ | The logarithm of 100 to the base 10 is 2 |
-| $e^1 = e$ | $\ln e = 1$ | The natural logarithm of $e$ is 1 |
-
-**Key insight**: Exponents and logarithms are **inverse operations** — just like addition and subtraction, multiplication and division.
-
-$$
-\underbrace{2^3 = 8}_{\text{Exponential: given base and exponent, find the power}} \quad \Longleftrightarrow \quad \underbrace{\log_2 8 = 3}_{\text{Logarithm: given base and power, find the exponent}}
-$$
-
----
-
-**📊 Why Are They So Important?**
-
-Exponential functions describe processes that "grow faster and faster":
-- Bacterial reproduction (doubles every 20 minutes)
-- Compound interest (interest earning interest)
-- Radioactive decay (substance decreasing over time)
-
-Logarithmic functions "compress" this explosive growth into a readable scale:
-- The Richter scale for earthquakes ($\log$ scale)
-- Decibels for sound ($\log$ scale)
-- pH values ($\log$ scale)
-
----
-
-**🗺️ Learning Path for This Section**
-
-```
-Exponential function $a^x$         Logarithmic function $\log_a x$
-       ↓                                  ↑
-       ├── Basic properties ────────────┤ Mutually inverse
-       ├── Natural base $e$              └── Laws (product, quotient, power, change of base)
-       └── Graphs and asymptotes              └── Solving exponential equations $a^x = b$
-```
-
----
-
-### 5.3.1 Exponential Functions $f(x) = a^x$ ($a > 0$, $a \neq 1$)
-
-The core characteristic of an exponential function is that the rate of growth (or decay) is proportional to the function value itself.
-
-**Graph properties** (taking $a > 1$ as an example):
-- Domain: $\mathbb{R}$ (all real numbers)
-- Range: $(0, \infty)$ (always positive)
-- Always passes through $(0, 1)$, because $a^0 = 1$
-- When $a > 1$, the function is strictly increasing; when $0 < a < 1$, strictly decreasing
-- **Horizontal asymptote**: $y = 0$ (the $x$-axis). When $a > 1$, approaches $y=0$ as $x \to -\infty$; when $0 < a < 1$, approaches $y=0$ as $x \to \infty$
-
-**More general form**: $y = k e^{nx} + a$
-- Horizontal asymptote is $y = a$
-- $k$ controls vertical stretch and direction ($k > 0$ means the graph is above the asymptote, $k < 0$ means below)
-
-**Why is $e$ so important?**
-
-$$
-\frac{d}{dx}e^x = e^x
-$$
-
-$e^x$ is the **only function whose derivative equals itself**. For a general base $a$:
-
-$$
-\frac{d}{dx}a^x = a^x \ln a
-$$
-
-When $a = e$, $\ln e = 1$, and the derivative simplifies to $e^x$ itself.
-
-### 5.3.2 Detailed Derivation of the Natural Exponential Function $e^x$
-
-**Question**: Does there exist a number $e$ such that the derivative of $e^x$ equals $e^x$?
-
-Start from the general exponential function $f(x) = a^x$. By the definition of the derivative:
-
-$$
-f'(x) = \lim_{h \to 0} \frac{a^{x+h} - a^x}{h}
-$$
-
-**Step 1**: Factor out $a^x$:
-
-$$
-f'(x) = \lim_{h \to 0} \frac{a^x(a^h - 1)}{h} = a^x \cdot \lim_{h \to 0} \frac{a^h - 1}{h}
-$$
-
-**Step 2**: Denote $L(a) = \displaystyle\lim_{h \to 0} \frac{a^h - 1}{h}$. This limit depends on $a$. So:
-
-$$
-f'(x) = a^x \cdot L(a) = f(x) \cdot L(a)
-$$
-
-**Step 3**: We want $L(a) = 1$, so that $f'(x) = f(x)$. Solving $L(a) = 1$ numerically:
-
-| $a$ | $L(a) \approx \dfrac{a^{0.001} - 1}{0.001}$ |
-|-----|-------------------------------------------|
-| $2$ | $\approx 0.693$ |
-| $2.7$ | $\approx 0.993$ |
-| $2.71$ | $\approx 0.996$ |
-| $2.718$ | $\approx 0.999$ |
-| $2.71828$ | $\approx 1.000$ |
-
-This special number is $e \approx 2.71828$, which can also be defined as a limit:
-
-$$
-e = \lim_{n \to \infty} \left(1 + \frac{1}{n}\right)^n
-$$
-
-**Numerical verification**:
-- $n = 1$: $(1+1)^1 = 2$
-- $n = 10$: $(1.1)^{10} \approx 2.594$
-- $n = 100$: $(1.01)^{100} \approx 2.705$
-- $n = 10000$: $(1.0001)^{10000} \approx 2.718$
-
-### 5.3.3 Logarithmic Functions $f(x) = \log_a x$ ($a > 0$, $a \neq 1$)
-
-The logarithmic function is the **inverse** of the exponential function:
-
-$$
-y = \log_a x \iff a^y = x \quad (x > 0)
-$$
-
-**Graph properties** (taking $a > 1$ as an example):
-- Domain: $(0, \infty)$ (the argument must be positive)
-- Range: $\mathbb{R}$
-- Always passes through $(1, 0)$, because $\log_a 1 = 0$
-- When $a > 1$, the function is strictly increasing; when $0 < a < 1$, strictly decreasing
-- **Vertical asymptote**: $x = 0$ (the $y$-axis). When $a > 1$, as $x \to 0^+$, $\log_a x \to -\infty$
-
-**More general form**: $y = k \ln(ax + b)$
-- Vertical asymptote at $ax + b = 0$, i.e., $x = -\dfrac{b}{a}$
-- Domain is $x > -\dfrac{b}{a}$
-
-**Two important special bases**:
-- **Common logarithm** (base $10$): $\log_{10} x$, sometimes written as $\lg x$
-- **Natural logarithm** (base $e$): $\log_e x$, written as $\ln x$
-
-**Exponential and logarithmic functions are inverses of each other**:
-
-$$
-y = a^x \quad \stackrel{\text{inverse}}{\longleftrightarrow} \quad y = \log_a x
-$$
-
-**Derivation of symmetry**:
-Suppose point $(p, q)$ lies on $y = a^x$, then $q = a^p$.
-By the definition of the logarithm, $p = \log_a q$, so point $(q, p)$ lies on $y = \log_a x$.
-Point $(p, q)$ reflected across the line $y = x$ is exactly $(q, p)$ (because the coordinates are swapped).
-Therefore the graphs of the two functions are symmetrical about $y = x$.
-
-### 5.3.4 Detailed Derivation of Logarithmic Laws
-
-The essence of logarithm laws is **downgrading** the operation — multiplication becomes addition, division becomes subtraction, and exponents become coefficients.
-
-**Law 1 — Logarithm of a product**: $\log_a (MN) = \log_a M + \log_a N$
-
-*Derivation*:
-Let $\log_a M = x$, $\log_a N = y$.
-By definition of the logarithm: $a^x = M$, $a^y = N$.
-Then $MN = a^x \cdot a^y = a^{x+y}$.
-By the definition of the logarithm again: $\log_a (MN) = x + y = \log_a M + \log_a N$. $\square$
-
-**Law 2 — Logarithm of a quotient**: $\log_a \left(\dfrac{M}{N}\right) = \log_a M - \log_a N$
-
-*Derivation*:
-Let $\log_a M = x$, $\log_a N = y$.
-Then $\dfrac{M}{N} = \dfrac{a^x}{a^y} = a^{x-y}$.
-Therefore $\log_a \left(\dfrac{M}{N}\right) = x - y = \log_a M - \log_a N$. $\square$
-
-**Law 3 — Logarithm of a power**: $\log_a (M^k) = k \log_a M$
-
-*Derivation*:
-Let $\log_a M = x$, then $a^x = M$.
-Then $M^k = (a^x)^k = a^{kx}$.
-By definition: $\log_a (M^k) = kx = k \log_a M$. $\square$
-
-**Law 4 — Change of base formula**: $\log_a M = \dfrac{\log_b M}{\log_b a}$
-
-*Derivation*:
-Let $y = \log_a M$, then $a^y = M$.
-Take the logarithm to base $b$ of both sides:
-$\log_b (a^y) = \log_b M$
-$y \log_b a = \log_b M$
-$y = \dfrac{\log_b M}{\log_b a}$
-Therefore $\log_a M = \dfrac{\log_b M}{\log_b a}$. $\square$
-
-The two most common applications of the change of base formula:
-
-$$
-\log_a M = \frac{\log M}{\log a} \quad \text{(change to common logarithm)},
-\qquad
-\log_a M = \frac{\ln M}{\ln a} \quad \text{(change to natural logarithm)}
-$$
-
-**Inverse identities** (directly from the definition of inverse functions):
-
-$$
-a^{\log_a x} = x \quad (x > 0), \qquad \log_a (a^x) = x \quad (x \in \mathbb{R})
-$$
-
-### 5.3.5 Solving Exponential Equations $a^x = b$
-
-**Basic method**: Take logarithms of both sides, then use the power law to bring the exponent down as a coefficient.
-
-$$
-a^x = b \quad \Rightarrow \quad \ln(a^x) = \ln b \quad \Rightarrow \quad x \ln a = \ln b \quad \Rightarrow \quad x = \frac{\ln b}{\ln a}
-$$
-
-Common logarithms can also be used: $x = \dfrac{\log b}{\log a}$.
-
-> ⚠️ **Note**: The equation has a real solution only when $b > 0$. If $b \leq 0$, the equation $a^x = b$ has no real solution (since the range of the exponential function is $(0, \infty)$).
-
----
-
-### Worked Examples 4.3 (Exponential and Logarithmic Functions)
-
-**Example 1** (Logarithm simplification and evaluation): Simplify $\log_2 24 - \log_2 3 + \log_2 \dfrac{1}{2}$.
+> Find the stationary points of $f(x) = \sin x + \cos x$ on the interval $[0, 2\pi]$ and determine their types.
 
 **Solution**:
 
-**Step 1** (Use the quotient law to combine the first two terms):
-
 $$
-\log_2 24 - \log_2 3 = \log_2 \frac{24}{3} = \log_2 8
+f'(x) = \cos x - \sin x
 $$
 
-**Step 2** (Use the product law to continue):
+Set $f'(x) = 0$:
 
 $$
-\log_2 8 + \log_2 \frac{1}{2} = \log_2 \left(8 \times \frac{1}{2}\right) = \log_2 4
+\cos x - \sin x = 0 \quad \Rightarrow \quad \cos x = \sin x \quad \Rightarrow \quad \tan x = 1
 $$
 
-**Step 3** (Evaluate): $\log_2 4 = 2$, because $2^2 = 4$.
+On $[0, 2\pi]$, the solutions to $\tan x = 1$ are $x = \frac{\pi}{4}$ and $x = \frac{5\pi}{4}$.
 
-Therefore the value of the expression is $2$.
+$$
+f\left(\frac{\pi}{4}\right) = \frac{\sqrt{2}}{2} + \frac{\sqrt{2}}{2} = \sqrt{2}, \quad
+f\left(\frac{5\pi}{4}\right) = -\frac{\sqrt{2}}{2} - \frac{\sqrt{2}}{2} = -\sqrt{2}
+$$
+
+Find the second derivative: $f''(x) = -\sin x - \cos x$.
+
+- $f''\left(\frac{\pi}{4}\right) = -\frac{\sqrt{2}}{2} - \frac{\sqrt{2}}{2} = -\sqrt{2} < 0$ → $\left(\frac{\pi}{4}, \sqrt{2}\right)$ is a **local maximum**.
+- $f''\left(\frac{5\pi}{4}\right) = \frac{\sqrt{2}}{2} + \frac{\sqrt{2}}{2} = \sqrt{2} > 0$ → $\left(\frac{5\pi}{4}, -\sqrt{2}\right)$ is a **local minimum**.
 
 ---
 
-**Example 2** (Change of base and logarithmic equations):
+#### Explanation 1: Why $\tan x = 1$ gives $x = \frac{\pi}{4}$ and $x = \frac{5\pi}{4}$
 
-(i) Express $\log_5 20$ in terms of natural logarithms and simplify;
-(ii) Solve $\log_2 (x+1) + \log_2 (x-1) = 3$.
+Because the **period of $\tan x$ is $\pi$** (not $2\pi$).
 
-**Solution**:
+**Step-by-step derivation**:
 
-(i) Using the change of base formula:
+1. **Find the basic solution**:  
+   On $[0, 2\pi]$, the smallest positive root satisfying $\tan x = 1$ is:
+   $$
+   x = \arctan(1) = \frac{\pi}{4}
+   $$
 
-$$
-\log_5 20 = \frac{\ln 20}{\ln 5}
-$$
+2. **Use periodicity to write the general solution**:  
+   Since $\tan x$ has period $\pi$, all solutions to $\tan x = 1$ are:
+   $$
+   x = \frac{\pi}{4} + k\pi \quad (k \in \mathbb{Z})
+   $$
 
-Factor $20 = 4 \times 5$, so $\ln 20 = \ln(4 \times 5) = \ln 4 + \ln 5 = \ln(2^2) + \ln 5 = 2\ln 2 + \ln 5$.
+3. **Filter within the given interval**:  
+   Given interval $[0, 2\pi]$, substitute different integers $k$:
+   - $k = 0$: $x = \frac{\pi}{4}$ (valid)
+   - $k = 1$: $x = \frac{\pi}{4} + \pi = \frac{5\pi}{4}$ (valid)
+   - $k = 2$: $x = \frac{\pi}{4} + 2\pi = \frac{9\pi}{4} > 2\pi$ (out of range)
+   - $k = -1$: $x = \frac{\pi}{4} - \pi = -\frac{3\pi}{4} < 0$ (out of range)
 
-Therefore:
+So only these two solutions exist on $[0, 2\pi]$.
 
-$$
-\log_5 20 = \frac{2\ln 2 + \ln 5}{\ln 5} = \frac{2\ln 2}{\ln 5} + 1
-$$
-
-(ii) **Step 1** (Combine the logarithms):
-
-$$
-\log_2[(x+1)(x-1)] = 3 \Rightarrow \log_2(x^2 - 1) = 3
-$$
-
-**Step 2** (Remove the logarithm — exponentiate both sides base $2$):
-
-$$
-x^2 - 1 = 2^3 = 8
-$$
-
-**Step 3** (Solve the quadratic):
-
-$$
-x^2 = 9 \Rightarrow x = \pm 3
-$$
-
-**Step 4** (Check the domain): The arguments of logarithms must be positive.
-
-$x+1 > 0 \Rightarrow x > -1$, $x-1 > 0 \Rightarrow x > 1$. Intersection gives $x > 1$.
-
-$x = 3 > 1$, valid. $x = -3$ does not satisfy $x > 1$, rejected.
-
-Therefore $x = 3$.
+**Intuitive understanding (unit circle)**:  
+$\tan x = 1$ means $\sin x = \cos x$, i.e., points on the unit circle where the $x$ and $y$ coordinates are equal. On the unit circle, only the **first quadrant angle bisector** ($\pi/4$) and the **third quadrant angle bisector** ($\pi/4 + \pi = 5\pi/4$) satisfy this.
 
 ---
 
-**Example 3** (Solving exponential equations and exponential–logarithmic composites):
+#### Explanation 2: Deriving $\sin x = \cos x$ via General Solution Formulas
 
-(i) Solve $3^{2x-1} = 7$, giving the result in terms of natural logarithms;
-(ii) Given $f(x) = \ln(e^{2x} + 1)$, find $f(0)$.
+### 1. Basic General Solution Formulas (Comparison)
 
-**Solution**:
+- **$\sin x = \sin \theta$** general solution:
+  $$
+  x = k\pi + (-1)^k \theta \quad (k \in \mathbb{Z})
+  $$
 
-(i) Take natural logarithms of both sides:
+- **$\cos x = \cos \theta$** general solution:
+  $$
+  x = 2k\pi \pm \theta \quad (k \in \mathbb{Z})
+  $$
 
-$$
-\ln(3^{2x-1}) = \ln 7
-$$
-
-Use the power law to bring the exponent down:
-
-$$
-(2x - 1)\ln 3 = \ln 7
-$$
-
-Solve for $x$:
-
-$$
-2x - 1 = \frac{\ln 7}{\ln 3} \Rightarrow 2x = 1 + \frac{\ln 7}{\ln 3} \Rightarrow x = \frac{1}{2}\left(1 + \frac{\ln 7}{\ln 3}\right)
-$$
-
-(ii) Substitute $x = 0$:
-
-$$
-f(0) = \ln(e^{0} + 1) = \ln(1 + 1) = \ln 2
-$$
+- **$\tan x = \tan \theta$** general solution:
+  $$
+  x = k\pi + \theta \quad (k \in \mathbb{Z})
+  $$
 
 ---
 
-**Example 4** (Exponential equation — substitution method): Solve $4^x - 5 \cdot 2^x + 4 = 0$.
+### 2. Derivation for $\sin x = \cos x$ (for understanding, not required to memorise)
 
-**Solution**:
+We convert the equation into standard form to apply the above formulas.
 
-**Step 1** (Identify the structure): Note that $4^x = (2^2)^x = 2^{2x} = (2^x)^2$.
-
-**Step 2** (Substitute): Let $u = 2^x$, noting $u > 0$ (since the exponential function is always positive).
+#### Method 1: Convert to $\sin$ (using $\cos x = \sin(\frac{\pi}{2} - x)$)
 
 The equation becomes:
-
 $$
-u^2 - 5u + 4 = 0
-$$
-
-**Step 3** (Solve the quadratic):
-
-$$
-(u-1)(u-4) = 0 \Rightarrow u = 1 \text{ or } u = 4
+\sin x = \sin\left(\frac{\pi}{2} - x\right)
 $$
 
-**Step 4** (Back-substitute):
+Apply the $\sin$ general solution formula ($x = k\pi + (-1)^k \theta$):
 
-- $2^x = 1 \Rightarrow x = \log_2 1 = 0$
-- $2^x = 4 \Rightarrow x = \log_2 4 = 2$
+- **When $k$ is even (set $k=2n$)**:
+  $$
+  x = 2n\pi + \left(\frac{\pi}{2} - x\right) \;\Rightarrow\; 2x = 2n\pi + \frac{\pi}{2} \;\Rightarrow\; x = n\pi + \frac{\pi}{4}
+  $$
 
-Both solutions satisfy the domain, so $x = 0$ or $x = 2$.
+- **When $k$ is odd (set $k=2n+1$)**:
+  $$
+  x = (2n+1)\pi - \left(\frac{\pi}{2} - x\right) \;\Rightarrow\; x = 2n\pi + \pi - \frac{\pi}{2} + x \;\Rightarrow\; 0 = 2n\pi + \frac{\pi}{2}
+  $$
+  This is clearly impossible, so the odd case yields no solutions.
+
+Thus:
+$$
+x = n\pi + \frac{\pi}{4} \quad (n \in \mathbb{Z})
+$$
 
 ---
 
-**Example 5** (Logarithmic equation — change of base leading to a quadratic): Solve $\log_3 x + \log_x 3 = 2$.
-
-**Solution**:
-
-**Step 1** (Change of base): Use the change of base formula to express $\log_x 3$ in base $3$:
-
-$$
-\log_x 3 = \frac{\log_3 3}{\log_3 x} = \frac{1}{\log_3 x}
-$$
-
-**Step 2** (Substitute): Let $u = \log_3 x$ (note $x > 0$ and $x \neq 1$, otherwise $\log_x 3$ is undefined).
+#### Method 2: Convert to $\cos$ (using $\sin x = \cos(\frac{\pi}{2} - x)$) (for understanding only)
 
 The equation becomes:
-
 $$
-u + \frac{1}{u} = 2
-$$
-
-**Step 3** (Clear denominators): Multiply both sides by $u$ ($u \neq 0$):
-
-$$
-u^2 + 1 = 2u \Rightarrow u^2 - 2u + 1 = 0 \Rightarrow (u-1)^2 = 0
+\cos\left(\frac{\pi}{2} - x\right) = \cos x
 $$
 
-**Step 4** (Back-substitute): $u = 1 \Rightarrow \log_3 x = 1 \Rightarrow x = 3^1 = 3$.
+Apply the $\cos$ general solution formula ($A = 2k\pi \pm B$):
 
-**Verification**: $\log_3 3 = 1$, $\log_3 3 = 1$, $1 + 1 = 2$. $\checkmark$
+- **Taking $+$**:
+  $$
+  \frac{\pi}{2} - x = 2k\pi + x \;\Rightarrow\; 2x = \frac{\pi}{2} - 2k\pi \;\Rightarrow\; x = \frac{\pi}{4} - k\pi
+  $$
+  Equivalent to $x = n\pi + \frac{\pi}{4}$.
+
+- **Taking $-$**:
+  $$
+  \frac{\pi}{2} - x = 2k\pi - x \;\Rightarrow\; \frac{\pi}{2} = 2k\pi
+  $$
+  This is impossible, discard.
+
+Thus:
+$$
+x = n\pi + \frac{\pi}{4} \quad (n \in \mathbb{Z})
+$$
 
 ---
 
-**Example 6** (Exponential inequality — taking logarithms of both sides): Solve $2^x < 5$.
+### 3. Conclusion
+
+Regardless of whether we use $\tan$, $\sin$, or $\cos$ general solutions, the final result is the same:
+$$
+\boxed{x = \frac{\pi}{4} + n\pi \quad (n \in \mathbb{Z})}
+$$
+
+Taking $n=0, 1$ on $[0, 2\pi]$ gives $\frac{\pi}{4}$ and $\frac{5\pi}{4}$.
+
+---
+
+#### Explanation 3: Complete Guide to Solving Trigonometric Equations
+
+### 1. Essential Preliminary Definitions (not in textbooks, but essential for exams)
+
+1. **Reference Angle (denoted $\alpha$)**:
+   - **Definition**: The **positive acute angle** (less than $90^\circ$ or $\pi/2$) obtained by taking the absolute value after pressing $\sin^{-1}$, $\cos^{-1}$, or $\tan^{-1}$ on a calculator.
+   - **Purpose**: It serves as the "template" for finding angles in the other three quadrants.
+   - **Procedure**: Regardless of whether the right-hand side is positive or negative, first remove the negative sign and calculate the reference angle.
+
+2. **CAST Quadrant Diagram (Unit Circle Coordinate Essence)**:
+   - Don't memorise symmetry rules; just use coordinate signs.
+   - In the four quadrants, the signs of the $x$-coordinate ($\cos$) and $y$-coordinate ($\sin$) determine the signs of the functions:
+     1. **Quadrant I (top right)**: $x$ positive, $y$ positive → $\sin, \cos, \tan$ all positive (**A**ll).
+     2. **Quadrant II (top left)**: $x$ negative, $y$ positive → only $\sin$ positive (**S**ine).
+     3. **Quadrant III (bottom left)**: $x$ negative, $y$ negative → only $\tan$ positive (**T**angent).
+     4. **Quadrant IV (bottom right)**: $x$ positive, $y$ negative → only $\cos$ positive (**C**osine).
+   - Memory order (clockwise from bottom right): **C - A - S - T**
+
+---
+
+### 2. Solving Pure Trigonometric Equations (Survival Table for $[0, 2\pi]$)
+
+After calculating the reference angle $\alpha$, directly substitute into the table below (in radians).
+
+1. **$\tan x = a$** (simplest):
+   - Positive ($+a$): Solutions in Quadrants I, III → $\alpha$ and $\pi + \alpha$
+   - Negative ($-a$): Solutions in Quadrants II, IV → $\pi - \alpha$ and $2\pi - \alpha$
+2. **$\sin x = a$**:
+   - Positive ($+a$): Solutions in Quadrants I, II → $\alpha$ and $\pi - \alpha$
+   - Negative ($-a$): Solutions in Quadrants III, IV → $\pi + \alpha$ and $2\pi - \alpha$
+3. **$\cos x = a$**:
+   - Positive ($+a$): Solutions in Quadrants I, IV → $\alpha$ and $2\pi - \alpha$
+   - Negative ($-a$): Solutions in Quadrants II, III → $\pi - \alpha$ and $\pi + \alpha$
+4. **Golden Rule (prevent missing solutions)**: Never divide both sides by $\sin x$ or $\cos x$. Always move terms to one side and factor (e.g., $\sin x \cos x = \sin x \Rightarrow \sin x(\cos x - 1)=0$).
+
+---
+
+### 3. Composite Angle Substitution (Paper 1 & 2 Hot Topic)
+
+When the angle inside the trig function is not simply $x$, but something like $2x$, $3x + \frac{\pi}{4}$, **never expand directly**.
+
+1. **Step 1 (Substitution)**: Let $u$ equal the entire angle inside the brackets.
+2. **Step 2 (Transform the interval — this is where 90% of marks are lost)**: Substitute both boundaries of the original $x$ interval into the expression for $u$ to find the new interval for $u$. **Only search for solutions within this new $u$ interval, not $[0, 2\pi]$**.
+3. **Step 3 (Solve for $u$)**: Use the Survival Table in Part 2 to find all valid $u$ values.
+4. **Step 4 (Back-substitute)**: Solve the linear equation $u = 2x + \cdots$ to find the final $x$ values.
+
+---
+
+### 4. The Auxiliary Angle Formula (Hidden Boss)
+
+When the expression takes the form $a\sin x \pm b\cos x = c$, you cannot simply divide by $\cos x$. You must combine them into a single sine function.
+
+1. **Standard form**:
+   $$
+   a\sin x + b\cos x = R\sin(x + \alpha)
+   $$
+   - Calculate $R = \sqrt{a^2 + b^2}$
+   - Calculate $\alpha = \tan^{-1}\left(\frac{b}{a}\right)$ (note: numerator is the coefficient $b$ of $\cos$)
+2. **Subtraction case**: $a\sin x - b\cos x = R\sin(x - \alpha)$, same formula.
+3. **Further processing**: After converting to $R\sin(x+\alpha)=c$, let $u = x+\alpha$ and immediately switch to **Part 3 (Composite Angle Substitution)**.
+4. **Quick application (extremum problems)**: If asked for the maximum/minimum of $f(x)=a\sin x + b\cos x$, no differentiation needed — the maximum is $+R$ and the minimum is $-R$.
+
+---
+
+### 5. About General Solution Formulas (for understanding, not for exam answers)
+
+General solutions express infinitely many repeating solutions as algebraic formulas. In the 0606 exam (which always gives a specific interval), **never write only the general solution** — you must calculate the specific angles within the interval.
+
+1. **$\sin x = \sin \theta$ graphically**:
+   - General solution: $x = n\pi + (-1)^n \theta$. When $n$ is even, take the right-hand point (Quadrant I); when $n$ is odd, take the left-hand point (Quadrant II) — alternating jumps.
+2. **$\cos x = \cos \theta$ graphically**:
+   - General solution: $x = 2n\pi \pm \theta$. Pairs appear symmetrically around $0$.
+3. **$\tan x = \tan \theta$ graphically**:
+   - General solution: $x = n\pi + \theta$. Because the period is $\pi$, each segment of the curve replicates a point at the same position, equally spaced.
+4. **Conclusion**: General solutions are for the **entire real number line**, while your exam paper only extracts a small segment $[0, 2\pi]$. Using the quadrant table from Part 2 is ten thousand times safer than memorising general solution formulas.
+
+---
+
+#### Appendix: General Solution Formulas (Advanced Supplement — for Understanding; Use the "Quadrant Table" in the Exam)
+
+**1. Why do we mention "general solutions"?**  
+Because the specific angles you calculate in 0606 using the "quadrant table" are essentially just the concrete values of the general solution formula at $n=0, 1, 2, \dots$. Understanding general solutions helps you verify whether you have missed any solutions, and it is also necessary for future A-Level Pure Mathematics (P3).
+
+**2. The Three General Solution Formulas (radians only)**  
+Let the reference angle be $\alpha$, $n$ any integer ($n \in \mathbb{Z}$):
+
+| Equation form | General solution | Memory aid |
+| :--- | :--- | :--- |
+| $\sin x = \sin \alpha$ | $\boxed{x = n\pi + (-1)^n \alpha}$ | **Alternating jumps**: even $n$ → right (QI), odd $n$ → left (QII). |
+| $\cos x = \cos \alpha$ | $\boxed{x = 2n\pi \pm \alpha}$ | **Symmetrical**: $+$ takes right (QIV), $-$ takes left (QII). |
+| $\tan x = \tan \alpha$ | $\boxed{x = n\pi + \alpha}$ | **Equally spaced**: every half-turn ($\pi$) replicates the point — simplest. |
+
+**3. How does this match your "quadrant table"? (Using the 0606 interval $[0, 2\pi]$)**
+
+- **$\sin x = 0.5$**: Reference angle $\alpha = \frac{\pi}{6}$  
+  - Quadrant method gives $\frac{\pi}{6}$ (QI) and $\frac{5\pi}{6}$ (QII).  
+  - General solution: $n=0$ (even) → $x = \frac{\pi}{6}$; $n=1$ (odd) → $x = \pi - \frac{\pi}{6} = \frac{5\pi}{6}$. Perfect match.
+
+- **$\cos x = -0.5$**:  
+  - Quadrant method gives $\frac{2\pi}{3}$ (QII) and $\frac{4\pi}{3}$ (QIII).  
+  - General solution: $\cos x = \cos\left(\frac{2\pi}{3}\right)$, $x = 2n\pi \pm \frac{2\pi}{3}$. $n=0, +$ → $\frac{2\pi}{3}$; $n=0, -$ → $-\frac{2\pi}{3}$ (out of range); $n=1, -$ → $2\pi - \frac{2\pi}{3} = \frac{4\pi}{3}$. Fully covered.
+
+- **$\tan x = 1$**: Reference angle $\alpha = \frac{\pi}{4}$  
+  - Quadrant method gives $\frac{\pi}{4}$ and $\frac{5\pi}{4}$.  
+  - General solution: $n=0$ → $\frac{\pi}{4}$; $n=1$ → $\pi + \frac{\pi}{4} = \frac{5\pi}{4}$. Clean addition.
+
+**4. Ultimate Advice for 0606 Beginners**
+
+1. **In the exam**: Forget $n$ and $(-1)^n$. Use only "reference angle + quadrant table" mechanically — it's fast and error-proof.
+2. **When checking**: Use a calculator to verify your specific angles by substituting them back into the original equation — this prevents missing solutions better than memorising formulas.
+3. **If you have extra time**: Come back to the table above and think about why $\sin$ needs even/odd cases but $\tan$ doesn't — it will significantly boost your mathematical intuition.
+
+---
+
+### Worked Example 5.6C (Stationary Points with Exponential Functions)
+
+> Find the stationary point of $f(x) = xe^{-x}$ and determine its type. Find the maximum value of the function.
 
 **Solution**:
 
-Take natural logarithms of both sides. Since $\ln$ is an increasing function, the direction of the inequality **does not change**:
+Use the Product Rule: let $u = x$, $v = e^{-x}$, then $u' = 1$, $v' = -e^{-x}$.
 
 $$
-\ln(2^x) < \ln 5
+f'(x) = x \cdot (-e^{-x}) + e^{-x} \cdot 1 = e^{-x}(1 - x)
 $$
 
-Use the power law:
+Set $f'(x) = 0$. Since $e^{-x} > 0$ for all $x$, we have $1 - x = 0$, i.e., $x = 1$.
 
 $$
-x \ln 2 < \ln 5
+f(1) = 1 \cdot e^{-1} = \frac{1}{e}
 $$
 
-Since $\ln 2 > 0$, dividing both sides by $\ln 2$ does not change the inequality direction:
+The stationary point is $\left(1, \frac{1}{e}\right)$.
 
-$$
-x < \frac{\ln 5}{\ln 2}
-$$
+Using the first derivative test: to the left of $x=1$, take $x=0$, $f'(0) = e^0(1-0) = 1 > 0$; to the right of $x=1$, take $x=2$, $f'(2) = e^{-2}(1-2) = -e^{-2} < 0$. The sign changes from positive to negative, so $\left(1, \frac{1}{e}\right)$ is a **local maximum**.
 
-So the solution is $x < \dfrac{\ln 5}{\ln 2}$ (approximately $x < 2.322$).
-
-> ⚠️ **Note**: If the base $a$ satisfies $0 < a < 1$, the inequality direction reverses when taking logarithms (because $\ln a < 0$). For example, solving $\left(\dfrac12\right)^x < 3$:
->
-> $x\ln\frac12 < \ln 3$, since $\ln\frac12 < 0$, dividing both sides gives $x > \dfrac{\ln 3}{\ln(1/2)}$.
+Since $xe^{-x} \to 0$ as $x \to \infty$ and $xe^{-x} \to -\infty$ as $x \to -\infty$, this local maximum is also the global maximum, with value $\frac{1}{e}$.
 
 ---
 
-**Example 7** (Expressing unknown logarithms in terms of known ones): Given $\log_a 2 = p$, $\log_a 5 = q$. Express in terms of $p$ and $q$:
+### Worked Example 5.6D (Finding Parameters from Stationary Points)
 
-(i) $\log_a 20$;
-(ii) $\log_a 0.4$.
+> Given that $f(x) = x^3 + ax^2 + b$ has a stationary point at $x = 2$, and the function value at this stationary point is $5$, find the constants $a$ and $b$.
 
 **Solution**:
 
-(i) $20 = 2^2 \times 5$, so:
+$f'(x) = 3x^2 + 2ax$
+
+There is a stationary point at $x=2$, so $f'(2) = 0$:
 
 $$
-\log_a 20 = \log_a (2^2 \times 5) = \log_a 2^2 + \log_a 5 = 2\log_a 2 + \log_a 5 = 2p + q
+3(2)^2 + 2a(2) = 0 \quad \Rightarrow \quad 12 + 4a = 0 \quad \Rightarrow \quad a = -3
 $$
 
-(ii) $0.4 = \dfrac{2}{5}$, so:
+The function value at the stationary point is $f(2) = 5$:
 
 $$
-\log_a 0.4 = \log_a \frac{2}{5} = \log_a 2 - \log_a 5 = p - q
+f(2) = 2^3 + (-3)(2)^2 + b = 8 - 12 + b = b - 4 = 5 \quad \Rightarrow \quad b = 9
+$$
+
+Thus $a = -3$, $b = 9$. $f(x) = x^3 - 3x^2 + 9$.
+
+---
+
+### Practice Problems 5.6
+
+1. Find the stationary points of $f(x) = x^3 - 6x^2 + 9x + 1$ and determine their types.
+2. Find the stationary points of $f(x) = x^2 e^x$ and determine their types.
+3. Given that $f(x) = x^3 + ax + b$ has a stationary point at $x = 1$ with $f(1) = 4$, find $a$ and $b$.
+4. Find the extreme values of $f(x) = 2x^3 - 3x^2 - 12x + 5$.
+
+---
+
+## 7.7 Connected Rates of Change and Small Increments Approximation
+
+### 7.7.1 Connected Rates of Change
+
+Connected rates of change problems deal with the **rates of change of multiple interrelated quantities**. The core idea is: if $y$ depends on $u$ through some relationship, and $u$ in turn depends on $x$, then we can link $\frac{dy}{dx}$ to $\frac{dy}{du}$ and $\frac{du}{dx}$ through the chain rule.
+
+$$
+\frac{dy}{dx} = \frac{dy}{du} \cdot \frac{du}{dx}
+$$
+
+More generally, when the problem involves time $t$, we often use:
+
+$$
+\frac{dy}{dt} = \frac{dy}{dx} \cdot \frac{dx}{dt}
+$$
+
+**Problem-solving steps**:
+1. Identify all relevant variables, determine the known rate of change and the required rate of change.
+2. Establish the functional relationship between the variables (geometric formula, physical relationship, etc.).
+3. Differentiate both sides of the relationship with respect to time $t$ (implicit differentiation).
+4. Substitute the known values and solve for the unknown rate of change.
+
+### 7.7.2 Small Increments and Approximations
+
+Another important application of the derivative is using the tangent line to approximate the change in a function near a given point.
+
+Recall the definition of the derivative:
+
+$$
+f'(a) \approx \frac{f(a + \delta x) - f(a)}{\delta x} \quad \text{(when $\delta x$ is small)}
+$$
+
+Rearranging gives:
+
+$$
+\boxed{f(a + \delta x) \approx f(a) + f'(a) \cdot \delta x}
+$$
+
+This is the **linear approximation** formula. It tells us: for a small change $\delta x$, the change in the function value is approximately equal to the derivative multiplied by the change in the independent variable.
+
+In Leibniz notation:
+
+$$
+\delta y \approx \frac{dy}{dx} \cdot \delta x
+$$
+
+where $\delta y = f(x + \delta x) - f(x)$ is the actual change in the function value, and $\frac{dy}{dx} \cdot \delta x$ is the change along the tangent line (the approximate value).
+
+**Why does this work?** Geometrically, the tangent line is the best approximation to the curve near the point of tangency. When $\delta x$ is small, the point $(a+\delta x, f(a+\delta x))$ on the curve is very close to the point $(a+\delta x, f(a) + f'(a)\delta x)$ on the tangent line, so we can use the change on the tangent line to approximate the change on the curve.
+
+---
+
+#### Step-by-Step Derivation of the Small Increments Formula
+
+**Step 1: Start from the official definition of the derivative**
+
+$$
+f'(a) = \lim_{\delta x \to 0} \frac{f(a + \delta x) - f(a)}{\delta x}
+$$
+
+**In plain English**: When $\delta x$ tends to $0$, the "secant slope" becomes the "tangent slope".
+
+**Step 2: Remove the "limit" restriction (core derivation)**
+
+If $\delta x$ is **very small** (but not infinitesimal, e.g. $0.01$), then it is no longer a strict limit, but an **approximation**.
+
+So the equals sign ($=$) can temporarily become an approximation sign ($\approx$):
+$$
+f'(a) \approx \frac{f(a + \delta x) - f(a)}{\delta x}
+$$
+
+**Why can we change it to $\approx$?**  
+$f'(a)$ is the tangent slope, while $\frac{f(a + \delta x) - f(a)}{\delta x}$ is the secant slope. When $\delta x$ is small, **secant slope $\approx$ tangent slope**. This is the geometric justification for the derivation.
+
+**Step 3: Pure algebraic manipulation (multiply across)**
+
+Now we have:
+$$
+f'(a) \approx \frac{f(a + \delta x) - f(a)}{\delta x}
+$$
+
+Multiply both sides by $\delta x$:
+$$
+f'(a) \cdot \delta x \approx f(a + \delta x) - f(a)
+$$
+
+**Step 4: Move $f(a)$ across (simple rearrangement)**
+
+Add $f(a)$ to both sides:
+$$
+\boxed{f(a) + f'(a) \cdot \delta x \approx f(a + \delta x)}
+$$
+
+Swapping sides for readability:
+$$
+\boxed{f(a + \delta x) \approx f(a) + f'(a) \cdot \delta x}
+$$
+
+**Step 5: The $\delta y$ shorthand version**
+
+If we let $y = f(x)$:
+
+- Change in height: $\delta y = f(a + \delta x) - f(a)$
+- Derivative (slope): $\frac{dy}{dx} = f'(a)$
+
+Substituting into $f'(a) \cdot \delta x \approx f(a + \delta x) - f(a)$ from Step 3 gives:
+$$
+\boxed{\delta y \approx \frac{dy}{dx} \cdot \delta x}
+$$
+
+**Step 6: Why "approximately equal" and not "exactly equal"? (Where does the error come from?)**
+
+Tracing the derivation backwards, the only "non-rigorous" step is **Step 2, where the limit equals sign was replaced with an approximation sign**.
+
+- If $\delta x$ is **infinitesimal (tends to $0$)** , then $\frac{f(a + \delta x) - f(a)}{\delta x}$ is **strictly equal** to $f'(a)$, and the formula is exact (this is the fundamental theorem of calculus).
+- But if $\delta x$ is **finite (e.g. $0.01$)** , the secant slope does not equal the tangent slope — there is a small deviation. **This deviation is roughly on the order of $(\delta x)^2$ (e.g. $0.0001$)** . Since $\delta x$ is small, its square is even smaller, so we can ignore it and use $\approx$.
+
+**Summary (full derivation chain)**:
+
+$$
+\text{Derivative definition} \xrightarrow[\text{to approximation}]{\text{Remove limit}} \text{Secant slope} \approx \text{Tangent slope} \xrightarrow[\text{and rearrange}]{\text{Multiply by }\delta x} \text{Approximation formula}
 $$
 
 ---
 
-**Example 8** (Asymptotes and transformations of exponential function graphs — Syllabus 6.1): Function $f(x) = 3e^{2x} - 4$.
+### Worked Example 5.7A (Connected Rates of Change — Area of a Circle)
 
-(i) Find the horizontal asymptote of $f(x)$;
-(ii) Find the intercepts of $f(x)$ with the coordinate axes;
-(iii) Describe the domain and range of $f$.
+> The radius of a circle is increasing at a rate of $2$ cm/s. Find the rate at which the area is increasing when the radius is $5$ cm.
 
 **Solution**:
 
-(i) As $x \to -\infty$, $e^{2x} \to 0$, so $3e^{2x} - 4 \to -4$.
+Let the radius be $r$ and the area be $A$. We know $\frac{dr}{dt} = 2$, and we need to find $\frac{dA}{dt}$ when $r = 5$.
 
-Thus the horizontal asymptote is $y = -4$.
+Area of a circle: $A = \pi r^2$
 
-(ii) **$y$-intercept**: Set $x = 0$, $f(0) = 3e^{0} - 4 = 3 - 4 = -1$, i.e., $(0, -1)$.
-
-**$x$-intercept**: Set $f(x) = 0$:
+Differentiate with respect to time $t$ (using the chain rule):
 
 $$
-3e^{2x} - 4 = 0 \Rightarrow e^{2x} = \frac{4}{3}
+\frac{dA}{dt} = \frac{dA}{dr} \cdot \frac{dr}{dt} = 2\pi r \cdot \frac{dr}{dt}
 $$
 
-Take natural logarithms of both sides: $2x = \ln\frac{4}{3} \Rightarrow x = \dfrac12\ln\frac{4}{3}$.
+Substitute the known values: $r = 5$, $\frac{dr}{dt} = 2$.
 
-The $x$-intercept is $\left(\dfrac12\ln\frac{4}{3}, 0\right)$.
+$$
+\frac{dA}{dt} = 2\pi \cdot 5 \cdot 2 = 20\pi \text{ cm}^2/\text{s}
+$$
 
-(iii) **Domain**: $\mathbb{R}$ (all real numbers).
-
-**Range**: Since $e^{2x} > 0$ for all real $x$, $3e^{2x} > 0$, $3e^{2x} - 4 > -4$. Range is $(-4, \infty)$.
+So when the radius is $5$ cm, the area is increasing at a rate of $20\pi$ cm²/s.
 
 ---
 
-**Example 9** (Asymptotes of logarithmic function graphs — Syllabus 6.1): Function $g(x) = 2\ln(x-1) + 3$.
+### Worked Example 5.7B (Connected Rates of Change — Kinematics)
 
-(i) Find the domain and vertical asymptote of $g(x)$;
-(ii) Find the intercepts of $g(x)$ with the coordinate axes.
+> An inverted conical container has a top radius of $4$ m and a height of $8$ m. Water is being poured in at a rate of $2$ m³/min. Find the rate at which the water level is rising when the water depth is $3$ m.
 
 **Solution**:
 
-(i) **Domain**: The argument must be positive: $x-1 > 0 \Rightarrow x > 1$. Domain is $(1, \infty)$.
+Let the water depth be $h$, the radius of the water surface be $r$, and the volume of water be $V$. We know $\frac{dV}{dt} = 2$, and we need to find $\frac{dh}{dt}$ when $h = 3$.
 
-**Vertical asymptote**: Occurs where the argument is zero: $x-1 = 0 \Rightarrow x = 1$. As $x \to 1^+$, $\ln(x-1) \to -\infty$, $g(x) \to -\infty$.
+By similar triangles: $\frac{r}{h} = \frac{4}{8} = \frac{1}{2}$, so $r = \frac{h}{2}$.
 
-Therefore the vertical asymptote is $x = 1$.
-
-(ii) **$y$-intercept**: $x = 0$ is not in the domain, so there is no $y$-intercept.
-
-**$x$-intercept**: Set $g(x) = 0$:
+Volume of a cone:
 
 $$
-2\ln(x-1) + 3 = 0 \Rightarrow \ln(x-1) = -\frac{3}{2}
+V = \frac{1}{3}\pi r^2 h = \frac{1}{3}\pi \left(\frac{h}{2}\right)^2 h = \frac{1}{3}\pi \cdot \frac{h^2}{4} \cdot h = \frac{\pi}{12}h^3
 $$
 
-Exponentiate both sides: $x - 1 = e^{-3/2} \Rightarrow x = 1 + e^{-3/2}$.
+Differentiate with respect to time:
 
-The $x$-intercept is $(1 + e^{-3/2}, 0)$ (approximately $(1.223, 0)$).
+$$
+\frac{dV}{dt} = \frac{dV}{dh} \cdot \frac{dh}{dt} = \frac{\pi}{12} \cdot 3h^2 \cdot \frac{dh}{dt} = \frac{\pi}{4}h^2 \cdot \frac{dh}{dt}
+$$
+
+Substitute $\frac{dV}{dt} = 2$ and $h = 3$:
+
+$$
+2 = \frac{\pi}{4} \cdot 3^2 \cdot \frac{dh}{dt} = \frac{9\pi}{4} \cdot \frac{dh}{dt}
+$$
+
+Solving:
+
+$$
+\frac{dh}{dt} = \frac{2 \cdot 4}{9\pi} = \frac{8}{9\pi} \text{ m/min}
+$$
+
+So when the water depth is $3$ m, the water level is rising at a rate of $\frac{8}{9\pi}$ m/min.
 
 ---
 
-## 5.4 Inverse Functions and Composite Functions
+### Worked Example 5.7C (Small Increments Approximation)
 
-### 5.4.1 Inverse Functions
-
-**Definition**: If a function $f$ is one–one (injective), then it has an inverse $f^{-1}$, satisfying:
-
-$$
-f^{-1}(y) = x \iff f(x) = y
-$$
-
-**Core properties**:
-
-$$
-f^{-1}(f(x)) = x, \qquad f(f^{-1}(x)) = x
-$$
-
-**Geometric meaning**: The graphs of $y = f(x)$ and $y = f^{-1}(x)$ are symmetrical about the line $y = x$.
-
-**Detailed derivation of symmetry**:
-
-Let point $(a, b)$ lie on $y = f(x)$, i.e., $b = f(a)$.
-By the definition of the inverse, $a = f^{-1}(b)$, so point $(b, a)$ lies on $y = f^{-1}(x)$.
-Point $(a, b)$ reflected across the line $y = x$ is exactly $(b, a)$ (because the coordinates are swapped).
-Therefore the graphs of $f$ and $f^{-1}$ are mirror images of each other across $y = x$.
-
-**Example**: For $f(x) = 2^x$ and $f^{-1}(x) = \log_2 x$:
-- $f$ passes through $(0, 1)$, $(1, 2)$, $(2, 4)$
-- $f^{-1}$ passes through $(1, 0)$, $(2, 1)$, $(4, 2)$
-- Each pair of points is symmetrical about $y = x$
-
-**Why do only one–one functions have inverses?**
-
-If $f$ is not one–one (i.e., there exist $x_1 \neq x_2$ such that $f(x_1) = f(x_2) = y_0$), then the inverse $f^{-1}$ would need to return two different values — $x_1$ and $x_2$ — at $x = y_0$, which violates the definition of a function. Therefore non–one–one functions have no inverses.
-
-**How to explain in words why a function has no inverse** (Syllabus 1.5 standard wording):
-
-"The function $f$ is not one–one because different $x$ values correspond to the same $y$ value. For example, $f(a) = f(b)$ but $a \neq b$. The horizontal line $y = f(a)$ intersects the graph of $y = f(x)$ at more than one point. Therefore $f$ has no inverse."
-
-**Steps for finding the inverse**:
-1. Write $y = f(x)$ as an equation.
-2. Solve for $x$ in terms of $y$.
-3. Swap the roles of $x$ and $y$ to obtain the expression $y = f^{-1}(x)$.
-4. State the domain of the inverse function (which is the range of the original function).
-
-**Relationship between the domain and range of a function and its inverse**:
-- Domain of $f$ = Range of $f^{-1}$
-- Range of $f$ = Domain of $f^{-1}$
-
-> ⚠️ **Key point**: Sometimes the domain of the original function must be **restricted** to make $f$ one–one, so that an inverse exists. For example, $f(x) = x^2$ is not one–one on all of $\mathbb{R}$, but restricting to $x \geq 0$ makes it one–one, and the inverse becomes $\sqrt{x}$.
-
-### 5.4.2 Composite Functions
-
-**Definition**: $(f \circ g)(x) = f(g(x))$, read as "$f$ composed with $g$", also written as $fg(x)$.
-
-**Order of composition**: Apply $g$ first, then apply $f$ to the result. The order is usually not commutative — generally $f(g(x)) \neq g(f(x))$.
-
-**Domain of a composite function**: Two conditions must be satisfied:
-1. $x$ must be in the domain of $g$
-2. $g(x)$ must be in the domain of $f$
-
-**Important relationships** (Syllabus 1.2):
-
-$$
-\text{Domain}(gf) \subseteq \text{Domain}(f), \qquad \text{Range}(gf) \subseteq \text{Range}(g)
-$$
-
-> Explanation: To compute $gf(x) = g(f(x))$, $x$ must first be in the domain of $f$, and $f(x)$ must be in the domain of $g$. Therefore the domain of $gf$ is a subset of the domain of $f$. The output of $gf$ comes from $g$, so its range is a subset of the range of $g$.
-
-**Further explanation of domain restrictions for the existence of composite functions**:
-
-Sometimes the domain of $f$ needs to be restricted for $gf$ to exist. This is because $f(x)$ must lie within the domain of $g$.
-
-*Example*: Given $f(x) = x^2$ (domain $\mathbb{R}$), $g(x) = \sqrt{1 - x^2}$ (domain $|x| \leq 1$).
-
-$gf(x) = g(f(x)) = \sqrt{1 - (x^2)^2} = \sqrt{1 - x^4}$.
-
-The domain of $gf$ requires $1 - x^4 \geq 0 \Rightarrow |x| \leq 1$.
-
-So $\text{Domain}(gf) = [-1, 1] \subset \mathbb{R} = \text{Domain}(f)$.
-
----
-
-### Worked Examples 4.4 (Inverse Functions and Composite Functions)
-
-**Example 1** (Finding the inverse — linear function): Find the inverse of $f(x) = \dfrac{2x - 3}{5}$.
+> Use differential approximation to estimate the value of $\sqrt{4.02}$.
 
 **Solution**:
 
-**Step 1** (Write the equation): $y = \dfrac{2x - 3}{5}$
-
-**Step 2** (Solve for $x$):
+Let $f(x) = \sqrt{x}$, choose $a = 4$ (a number whose square root is easy to compute), and $\delta x = 0.02$.
 
 $$
-5y = 2x - 3 \Rightarrow 2x = 5y + 3 \Rightarrow x = \frac{5y + 3}{2}
+f(x) = x^{1/2}, \quad f'(x) = \frac{1}{2}x^{-1/2} = \frac{1}{2\sqrt{x}}
 $$
 
-**Step 3** (Swap $x$ and $y$):
-
 $$
-f^{-1}(x) = \frac{5x + 3}{2}
+f(4) = \sqrt{4} = 2, \quad f'(4) = \frac{1}{2\sqrt{4}} = \frac{1}{4}
 $$
 
-**Step 4** (Domain): The domain of the inverse is $\mathbb{R}$ (the range of the original function is $\mathbb{R}$).
-
-**Verification**:
+Linear approximation formula:
 
 $$
-f(f^{-1}(x)) = f\left(\frac{5x+3}{2}\right) = \frac{2\cdot\frac{5x+3}{2} - 3}{5} = \frac{5x+3-3}{5} = x
+f(4 + 0.02) \approx f(4) + f'(4) \cdot 0.02
 $$
+
+$$
+\sqrt{4.02} \approx 2 + \frac{1}{4} \times 0.02 = 2 + 0.005 = 2.005
+$$
+
+Compared to the exact value $2.004993\ldots$, the approximation $2.005$ has a very small error (about $7 \times 10^{-6}$).
 
 ---
 
-**Example 2** (Finding the inverse — with domain restriction): Given $f(x) = x^2 - 4x + 3$, $x \geq 2$. Find $f^{-1}(x)$ and its domain.
+### Worked Example 5.7D (Small Increments Approximation — Finding Maximum Error from Known Error)
+
+> The volume of a sphere is given by $V = \frac{4}{3}\pi r^3$. If the maximum error in measuring the radius is $0.1$ cm, find the maximum approximate error in calculating the volume when the measured radius is $5$ cm.
 
 **Solution**:
 
-**Step 1** (Complete the square to find the vertex and range):
+We know $r = 5$ and $|\delta r| \leq 0.1$.
 
 $$
-f(x) = x^2 - 4x + 3 = (x^2 - 4x + 4) - 4 + 3 = (x-2)^2 - 1
+\frac{dV}{dr} = 4\pi r^2
 $$
 
-The vertex is at $(2, -1)$. Since $a = 1 > 0$ and the domain is $x \geq 2$ (to the right of the vertex), the function is strictly increasing. The range is $[-1, \infty)$.
-
-**Step 2** (Solve for $x$): Let $y = (x-2)^2 - 1$.
-
 $$
-y + 1 = (x-2)^2 \Rightarrow x - 2 = \pm \sqrt{y+1}
+\delta V \approx \frac{dV}{dr} \cdot \delta r = 4\pi r^2 \cdot \delta r
 $$
 
-Since $x \geq 2$, take the positive root: $x = 2 + \sqrt{y+1}$.
-
-**Step 3** (Swap $x$ and $y$):
+Maximum error (taking absolute values):
 
 $$
-f^{-1}(x) = 2 + \sqrt{x+1}
+|\delta V|_{\max} \approx 4\pi \cdot 5^2 \cdot 0.1 = 4\pi \cdot 25 \cdot 0.1 = 10\pi \text{ cm}^3
 $$
 
-**Step 4** (Domain): The domain of the inverse is the range of the original function, i.e., $[-1, \infty)$.
-
-**Verification**:
-
-$$
-f(f^{-1}(x)) = f(2 + \sqrt{x+1}) = (2+\sqrt{x+1} - 2)^2 - 1 = (x+1) - 1 = x
-$$
+So the maximum approximate error in the volume is about $10\pi \approx 31.4$ cm³.
 
 ---
 
-**Example 3** (Composite function and its domain — detailed derivation): Given $f(x) = \sqrt{x-1}$, $g(x) = \dfrac{1}{x-2}$.
+### Practice Problems 5.7
 
-(i) Find $fg(x)$ and its domain;
-(ii) Find $gf(x)$ and its domain.
+1. The side length of a square is increasing at a rate of $3$ cm/s. Find the rate at which the area is increasing when the side length is $10$ cm.
+2. Use differential approximation to estimate $\sqrt[3]{8.03}$. (Hint: let $f(x) = \sqrt[3]{x}$)
+3. Gas is expanding in a spherical container. When the radius is $2$ m, the volume is increasing at a rate of $16\pi$ m³/s. Find the rate at which the radius is increasing at that moment.
+
+---
+
+## 7.8 Practical Maxima and Minima Problems
+
+### 7.8.1 Problem-solving Approach
+
+Practical maxima and minima problems apply calculus to real-world optimisation problems — for example, how to use the least material to make a container, how to maximise profit given a certain cost, how to determine the fastest route, etc.
+
+**Standard problem-solving steps**:
+
+1. **Understand the problem**: Identify the quantity to be maximised or minimised (the objective function).
+2. **Introduce variables**: Introduce variables to represent all relevant quantities.
+3. **Establish relationships**: Use the information given in the problem (geometric relations, physical constraints, etc.) to express the objective function in terms of **a single variable**.
+4. **Differentiate and find stationary points**: Differentiate the objective function, set the derivative to zero, and solve for the stationary point.
+5. **Determine the type**: Use the first or second derivative test to confirm whether it is a maximum or minimum.
+6. **Check reasonableness**: Verify that the stationary point lies within the domain, and answer the original question.
+
+> ⚠️ **Key point**: Practical problems usually have constraint conditions (e.g., fixed total length, fixed area). Use the constraint to eliminate extra variables and reduce the objective function to a single-variable function.
+
+---
+
+### Worked Example 5.8A (Maximising Area)
+
+> A $100$ m length of fencing is used to enclose a rectangular garden with one side against a wall (the wall is long enough). Find the maximum area of the garden and the dimensions at which it occurs.
 
 **Solution**:
 
-(i) $fg(x) = f(g(x)) = \sqrt{\dfrac{1}{x-2} - 1}$
+Let the two sides perpendicular to the wall have length $x$ m, and the side parallel to the wall have length $y$ m.
 
-**Domain analysis**:
+Total fencing length is $100$ m, constraint: $2x + y = 100$, i.e., $y = 100 - 2x$.
 
-**Condition 1**: $g(x)$ must be defined. Denominator non-zero: $x \neq 2$.
+Garden area $A = x \cdot y = x(100 - 2x) = 100x - 2x^2$.
 
-**Condition 2**: $g(x)$ must lie in the domain of $f$. $f$'s domain requires the radicand $\geq 0$, i.e.:
+Note the domain: $x > 0$ and $y > 0$, i.e., $100 - 2x > 0$, $x < 50$, so $0 < x < 50$.
 
-$$
-\frac{1}{x-2} - 1 \geq 0
-$$
-
-Solve this inequality. This is the key step — consider cases:
-
-*Case A*: $x > 2$. Multiply both sides by the positive number $(x-2)$, the inequality sign stays the same:
+Differentiate:
 
 $$
-1 \geq x - 2 \Rightarrow x \leq 3
+A'(x) = 100 - 4x
 $$
 
-Combining with $x > 2$, we get $2 < x \leq 3$.
+Set $A'(x) = 0$: $100 - 4x = 0$, giving $x = 25$.
 
-*Case B*: $x < 2$. Multiply both sides by the negative number $(x-2)$, the inequality sign reverses:
+Second derivative: $A''(x) = -4 < 0$, confirming $x = 25$ is a **maximum**.
 
-$$
-1 \leq x - 2 \Rightarrow x \geq 3
-$$
+At this point, $y = 100 - 2(25) = 50$.
 
-Combining with $x < 2$, there is no solution.
+Maximum area: $A = 25 \times 50 = 1250$ m².
 
-Therefore condition 2 gives $2 < x \leq 3$.
+**Answer**: When the sides perpendicular to the wall are $25$ m and the side parallel to the wall is $50$ m, the maximum area is $1250$ m².
 
-**Intersection**: $x \neq 2$ and $2 < x \leq 3$, the domain is $(2, 3]$.
-
-**Simplify the expression**:
-
-$$
-\frac{1}{x-2} - 1 = \frac{1 - (x-2)}{x-2} = \frac{3 - x}{x-2}
-$$
-
-Therefore:
-
-$$
-fg(x) = \sqrt{\frac{3 - x}{x - 2}}, \quad x \in (2, 3]
-$$
-
-(ii) $gf(x) = g(f(x)) = \dfrac{1}{\sqrt{x-1} - 2}$
-
-**Domain analysis**:
-
-**Condition 1**: $f(x)$ must be defined. Radicand non-negative: $x - 1 \geq 0 \Rightarrow x \geq 1$.
-
-**Condition 2**: $f(x)$ must lie in $g$'s domain. $g$'s denominator cannot be zero: $\sqrt{x-1} - 2 \neq 0$.
-
-$$
-\sqrt{x-1} \neq 2 \Rightarrow x-1 \neq 4 \Rightarrow x \neq 5
-$$
-
-**Intersection**: $x \geq 1$ and $x \neq 5$, the domain is $[1, 5) \cup (5, \infty)$.
+Below is a **complete breakdown** of this optimisation problem. Every step explains both "how to calculate" and "why we do it this way" — no steps skipped and no "obviously" statements.
 
 ---
 
-**Example 4** (Range of composite functions and $fg \neq gf$): $f(x) = 2^x$, $g(x) = x^2$. Find expressions for $fg(x)$ and $gf(x)$, and find the range of $fg(x)$.
+#### Step 1: Define the variables
+
+**How**:  
+Let the two sides perpendicular to the wall be $x$ m each, and the side parallel to the wall be $y$ m.
+
+**Why this way?**
+
+- A rectangle has four sides, but the wall replaces one side, so only **three sides** need fencing.
+- Of these three sides, **two are "perpendicular to the wall" (equal in length, both $x$) and one is "parallel to the wall" (length $y$)** .
+- We set up two variables $x$ and $y$ so we can first express "total fence length" and then "area" in terms of them. These are the final quantities the problem asks for.
+
+> **Why choose the "perpendicular to wall" side as $x$?**  
+> Because the total length equation is $2x + y = 100$, putting the "repeated side" at coefficient $2$ makes the equation most natural. If you set the parallel side as $x$, you'd get $x + 2y = 100$ — essentially the same, but the coefficient in the area expression changes. Either is fine; the key is **consistency**.
+
+---
+
+#### Step 2: Write the constraint (total fence length)
+
+**How**:
+$$
+2x + y = 100 \quad \Rightarrow \quad y = 100 - 2x
+$$
+
+**Why this way?**
+
+- The fence encloses **two perpendicular sides** (each $x$) and **one parallel side** ($y$), with total length $2x + y$.
+- The problem states the total length is $100$ m, so $2x + y = 100$ is a **hard constraint** — it ties $y$ to $x$.
+- Rearranging to $y = 100 - 2x$ eliminates one variable, turning the area formula into a **single-variable function of $x$**. Only single-variable functions can be differentiated.
+
+---
+
+#### Step 3: Write the area formula and eliminate variables
+
+**How**:
+$$
+A = x \cdot y = x(100 - 2x) = 100x - 2x^2
+$$
+
+**Why this way?**
+
+- Rectangle area = length × width, i.e. $x \times y$.
+- Using $x \times y$ directly has two unknowns, so we cannot differentiate. Substituting $y = 100 - 2x$ from Step 2 gives $A(x) = 100x - 2x^2$.
+- Now the area $A$ is a function of $x$ alone — **as $x$ changes, the area changes with it**. We can plot this function and see where it peaks.
+
+---
+
+#### Step 4: Determine the domain ($x$ range)
+
+**How**:
+$$
+x > 0, \quad y > 0 \quad \Rightarrow \quad x > 0, \quad 100 - 2x > 0 \quad \Rightarrow \quad 0 < x < 50
+$$
+
+**Why is this step necessary? (90% of textbooks skip it!)**
+
+- $x$ is a length — cannot be negative or zero (otherwise there's no side), so $x > 0$.
+- $y$ is also a length — $y = 100 - 2x$ must be positive, so $100 - 2x > 0$, giving $x < 50$.
+- **The domain determines where to look for the maximum**. Without constraints, $A(x) = 100x - 2x^2$ would become negative for large $x$ (physically meaningless). The domain restricts it to $0 < x < 50$.
+- Within this interval, $x=0$ or $x=50$ both give area $0$ (one side has zero length), so the maximum must lie **inside the interval**.
+
+---
+
+#### Step 5: Differentiate
+
+**How**:
+$$
+A'(x) = 100 - 4x
+$$
+
+**Why differentiate?**
+
+- The derivative $A'(x)$ represents the **slope (rate of change)** of the function at any point.
+- When the function reaches its highest point, the tangent is horizontal — the slope is exactly $0$.
+- So to find the maximum, we look for points where the **derivative is $0$** (stationary points).
+- Using the Power Rule: derivative of $100x$ is $100$, derivative of $-2x^2$ is $-4x$.
+
+---
+
+#### Step 6: Set the derivative to $0$ and solve for $x$
+
+**How**:
+$$
+100 - 4x = 0 \quad \Rightarrow \quad x = 25
+$$
+
+**Why do this?**
+
+- $A'(x) = 100 - 4x$ tells us the "instantaneous speed" at which area changes with $x$.
+- When $x < 25$, $A'(x) > 0$ (e.g. at $x=10$, derivative is $60$), meaning the area is still increasing.
+- When $x > 25$, $A'(x) < 0$ (e.g. at $x=30$, derivative is $-20$), meaning the area starts decreasing.
+- At $x=25$, the rate of change is exactly $0$ — this is the turning point where the area switches from "increasing" to "decreasing", i.e. the **peak**.
+
+> **Why not just sketch the graph?**  
+> Because this function is a parabola that you can sketch. But if the function were cubic, quartic, or involving square roots, you couldn't sketch it easily. Differentiation is a universal method applicable to all differentiable functions.
+
+---
+
+#### Step 7: Use the second derivative to confirm it's a maximum (not a minimum)
+
+**How**:
+$$
+A''(x) = -4 < 0
+$$
+
+**Why is the second derivative necessary?**
+
+- Setting $A'(x)=0$ only finds "stationary points" (points where the slope is zero). But this point could be: a hilltop (maximum), a valley (minimum), or a plateau (point of inflection).
+- **The second derivative $A''(x)$ tells us how the slope itself is changing**:
+  - $A''(x) < 0$: the slope is decreasing (the graph is concave down, like an upside-down bowl) → this is a **maximum**.
+  - $A''(x) > 0$: the slope is increasing (the graph is concave up, like a bowl) → this is a **minimum**.
+- Here $A''(x) = -4$, which is always negative, so $x=25$ is a maximum.
+
+> **What if $A''(x)=0$?**  
+> Then you'd need higher-order derivatives or sign tests to decide. However, in 0606, second derivatives almost always give a clear answer. Here $-4 < 0$ is sufficient.
+
+---
+
+#### Step 8: Substitute back to find $y$ and the maximum area
+
+**How**:
+$$
+y = 100 - 2(25) = 50, \quad A_{\max} = 25 \times 50 = 1250
+$$
+
+**Why this final step?**
+
+- The problem asks for both "the area" and "the dimensions" — you cannot just write $x=25$.
+- The constraint $y = 100 - 2x$ from Step 2 is what you use to find the other side.
+- The maximum area $1250$ is the final answer — don't forget the units (m²).
+
+---
+
+### Complete Answer Checklist (Use in the Exam)
+
+1. ✅ Set up two variables ($x$ perpendicular to wall, $y$ parallel to wall).
+2. ✅ Wrote the total length constraint $2x + y = 100$.
+3. ✅ Reduced the area function to a single-variable function of $x$.
+4. ✅ Wrote the domain $0 < x < 50$.
+5. ✅ Differentiated $A'(x) = 100 - 4x$.
+6. ✅ Set derivative to $0$, solved for stationary point $x=25$.
+7. ✅ Second derivative $A''(x) = -4 < 0$, confirmed maximum.
+8. ✅ Substituted back to find $y=50$, calculated area $1250$, wrote the complete answer.
+
+---
+
+### What If the Wall Isn't Long Enough?
+
+If the wall is only $30$ m long, then $y$ cannot exceed $30$. The domain becomes $0 < y \leq 30$, i.e. $0 < 100 - 2x \leq 30$, giving $35 \leq x < 50$.
+
+In this case, $x=25$ is **not in the domain** — you cannot simply set the derivative to $0$ to find the maximum. Since the function is **monotonically decreasing** over the entire domain, the maximum occurs at the **boundary** of the domain, i.e. $y=30$ (the far end of the wall). Then $x=35$, and the maximum area is $1050$ m².
+
+---
+
+### Worked Example 5.8B (Maximising Volume — Open Box)
+
+> From a rectangular sheet of cardboard measuring $30$ cm $\times$ $20$ cm, four squares of side length $x$ cm are cut from the corners, and the sides are folded up to make an open box. Find the value of $x$ that maximises the volume of the box, and find the maximum volume.
 
 **Solution**:
 
-**$fg(x)$**: $fg(x) = f(g(x)) = 2^{x^2}$
+After cutting squares of side $x$, the base dimensions of the box are $(30 - 2x) \times (20 - 2x)$, and the height is $x$.
 
-**$gf(x)$**: $gf(x) = g(f(x)) = (2^x)^2 = 2^{2x} = 4^x$
+Volume of the box:
 
-Note that $fg(x) = 2^{x^2} \neq 4^x = gf(x)$, showing that the order of composition matters.
+$$
+V(x) = x(30 - 2x)(20 - 2x) = x(600 - 60x - 40x + 4x^2) = x(600 - 100x + 4x^2)
+$$
 
-**Find the range of $fg(x)$**:
-- $g(x) = x^2$ has range $[0, \infty)$
-- $f(u) = 2^u$ is strictly increasing on $[0, \infty)$
-- Minimum: when $u = 0$, $2^0 = 1$
-- Upper bound: as $u \to \infty$, $2^u \to \infty$
+$$
+V(x) = 4x^3 - 100x^2 + 600x
+$$
 
-Therefore the range of $fg(x)$ is $[1, \infty)$.
+Domain: $x > 0$, $30 - 2x > 0 \Rightarrow x < 15$, $20 - 2x > 0 \Rightarrow x < 10$, so $0 < x < 10$.
+
+Differentiate:
+
+$$
+V'(x) = 12x^2 - 200x + 600
+$$
+
+Set $V'(x) = 0$:
+
+$$
+12x^2 - 200x + 600 = 0
+$$
+
+Divide both sides by $4$: $3x^2 - 50x + 150 = 0$
+
+Using the quadratic formula:
+
+$$
+x = \frac{50 \pm \sqrt{2500 - 1800}}{6} = \frac{50 \pm \sqrt{700}}{6} = \frac{50 \pm 10\sqrt{7}}{6}
+$$
+
+The two solutions: $x_1 = \frac{50 + 10\sqrt{7}}{6} \approx \frac{50 + 26.46}{6} \approx 12.74$ (outside the domain $x < 10$, discard)
+
+$$
+x_2 = \frac{50 - 10\sqrt{7}}{6} \approx \frac{50 - 26.46}{6} \approx 3.92
+$$
+
+So $x = \frac{50 - 10\sqrt{7}}{6} \approx 3.92$ cm.
+
+Verify with the second derivative: $V''(x) = 24x - 200$
+
+$$
+V''(3.92) = 24(3.92) - 200 \approx 94.08 - 200 = -105.92 < 0
+$$
+
+Confirmed as a maximum.
+
+Maximum volume:
+
+$$
+V = 3.92 \times (30 - 7.84) \times (20 - 7.84) = 3.92 \times 22.16 \times 12.16 \approx 1056.3 \text{ cm}^3
+$$
+
+**Answer**: When the side length of the cut squares is approximately $3.92$ cm, the box volume is maximised at approximately $1056$ cm³.
 
 ---
 
-**Example 5** (Explaining in words why a function has no inverse — Syllabus 1.5):
+### Worked Example 5.8C (Minimising Cost)
 
-(i) $f(x) = x^2$, domain $\mathbb{R}$.
-(ii) $f(x) = \cos x$, domain $[0, 2\pi]$.
+> A company needs to manufacture an open cylindrical bucket with a fixed volume of $V = 1000\pi$ cm³. The material for the base costs $2$ yuan/cm², and the material for the sides costs $1$ yuan/cm². Find the base radius $r$ and height $h$ that minimise the total cost, and find the minimum cost.
 
 **Solution**:
 
-(i) $f(x) = x^2$ **is not one–one** because different $x$ values correspond to the same $y$ value. For example, $f(2) = 4$ and $f(-2) = 4$, i.e., $2 \neq -2$ but $f(2) = f(-2)$. The horizontal line $y = 4$ intersects the graph of $y = x^2$ at $(2, 4)$ and $(-2, 4)$, two points. Therefore $f$ has no inverse.
+Let the base radius be $r$ cm and the height be $h$ cm.
 
-> However, if we restrict the domain to $x \geq 0$, then $f$ becomes one–one, and the inverse is $f^{-1}(x) = \sqrt{x}$.
+Volume constraint: $V = \pi r^2 h = 1000\pi$, so $h = \frac{1000}{r^2}$.
 
-(ii) $f(x) = \cos x$ **is not one–one** on $[0, 2\pi]$. For example, $\cos(\frac{\pi}{3}) = \frac12$ and $\cos(\frac{5\pi}{3}) = \frac12$, but $\frac{\pi}{3} \neq \frac{5\pi}{3}$. The horizontal line $y = \frac12$ intersects the graph at two points. Therefore $f$ has no inverse.
+Cost: base area $\pi r^2$, price $2$ yuan/cm²; lateral surface area $2\pi r h$, price $1$ yuan/cm².
 
-> However, if we restrict the domain to $[0, \pi]$, $\cos x$ is strictly decreasing, and the inverse is $\arccos x$.
+$$
+C = 2 \cdot \pi r^2 + 1 \cdot 2\pi r h = 2\pi r^2 + 2\pi r \cdot \frac{1000}{r^2} = 2\pi r^2 + \frac{2000\pi}{r}
+$$
+
+Domain: $r > 0$.
+
+Differentiate:
+
+$$
+C'(r) = 4\pi r - \frac{2000\pi}{r^2}
+$$
+
+Set $C'(r) = 0$:
+
+$$
+4\pi r - \frac{2000\pi}{r^2} = 0 \quad \Rightarrow \quad 4\pi r = \frac{2000\pi}{r^2}
+$$
+
+Divide both sides by $\pi$ ($\pi > 0$):
+
+$$
+4r = \frac{2000}{r^2} \quad \Rightarrow \quad 4r^3 = 2000 \quad \Rightarrow \quad r^3 = 500
+$$
+
+So: $r = \sqrt[3]{500} = \sqrt[3]{5 \times 100} = 5\sqrt[3]{4}$ cm.
+
+At this point, $h = \frac{1000}{r^2} = \frac{1000}{500^{2/3}} = 2 \cdot 500^{1/3} = 2r$.
+
+Thus $h = 2r$, i.e., the height equals the diameter when the cost is minimised.
+
+Verify with the second derivative:
+
+$$
+C''(r) = 4\pi + \frac{4000\pi}{r^3}
+$$
+
+Substituting $r^3 = 500$: $C''(r) = 4\pi + \frac{4000\pi}{500} = 4\pi + 8\pi = 12\pi > 0$, confirmed as a minimum.
+
+Minimum cost:
+
+$$
+C_{\min} = 6\pi \cdot 500^{2/3} \text{ yuan}
+$$
+
+Approximate calculation: $500^{2/3} = (500^{1/3})^2 \approx (7.937)^2 \approx 63$, so $C_{\min} \approx 6\pi \times 63 \approx 1188$ yuan.
+
+**Answer**: When the base radius $r = \sqrt[3]{500}$ cm (about $7.94$ cm) and the height $h = 2r$ (about $15.88$ cm), the minimum cost is approximately $1188$ yuan.
 
 ---
 
-**Example 6** (Sketching the symmetrical relationship between a function and its inverse about $y=x$ — Syllabus 1.8): Given $f(x) = e^x$.
+### Worked Example 5.8D (Maximising Profit)
 
-(i) Find $f^{-1}(x)$;
-(ii) Describe the relationship between $y = f(x)$, $y = f^{-1}(x)$ and $y = x$ on the same coordinate axes.
+> A factory produces a product. The cost of producing $x$ units per day is $C(x) = 200 + 10x + 0.01x^2$ yuan, and the selling price is $30$ yuan per unit. Find the number of units that should be produced per day to maximise profit, and find the maximum profit.
 
 **Solution**:
 
-(i) $y = e^x \Rightarrow x = \ln y \Rightarrow f^{-1}(x) = \ln x$ (domain $x > 0$).
+Revenue: $R(x) = 30x$
 
-(ii) **Symmetry**: The graphs of $y = e^x$ and $y = \ln x$ are symmetrical about the line $y = x$.
+Profit: $P(x) = R(x) - C(x) = 30x - (200 + 10x + 0.01x^2) = -0.01x^2 + 20x - 200$
 
-Corresponding points:
-- $e^x$ passes through $(0, 1)$ → $\ln x$ passes through $(1, 0)$
-- $e^x$ passes through $(1, e)$ → $\ln x$ passes through $(e, 1)$
-- $e^x$ passes through $(-1, e^{-1})$ → $\ln x$ passes through $(e^{-1}, -1)$
+Domain: $x \ge 0$ and integer (in practice, positive integers, but we can use the continuous function to approximate the maximum and then round).
 
-Each curve is the mirror image of the other in $y = x$.
+Differentiate:
 
-**Asymptote relationship**:
-- $y = e^x$ has a horizontal asymptote $y = 0$ (the $x$-axis)
-- $y = \ln x$ has a vertical asymptote $x = 0$ (the $y$-axis)
-- This pair of asymptotes is also symmetrical about $y = x$
+$$
+P'(x) = -0.02x + 20
+$$
+
+Set $P'(x) = 0$: $-0.02x + 20 = 0$, giving $x = 1000$.
+
+Second derivative: $P''(x) = -0.02 < 0$, confirmed as a maximum.
+
+Maximum profit:
+
+$$
+P(1000) = -0.01(1000)^2 + 20(1000) - 200 = -10000 + 20000 - 200 = 9800 \text{ yuan}
+$$
+
+**Answer**: Maximum profit occurs when $1000$ units are produced per day, with a maximum profit of $9800$ yuan.
 
 ---
 
-**Example 7** (The importance of order in composite functions $fg \neq gf$ — Syllabus 1.7): $f(x) = 3x + 1$, $g(x) = x^2$. Find $fg(x)$ and $gf(x)$ and compare.
+### Practice Problems 5.8
 
-**Solution**:
-
-$fg(x) = f(g(x)) = f(x^2) = 3x^2 + 1$
-
-$gf(x) = g(f(x)) = g(3x+1) = (3x+1)^2 = 9x^2 + 6x + 1$
-
-Clearly $fg(x) \neq gf(x)$, so the order of composition is crucial.
+1. A $120$ m length of fencing is used to enclose a rectangular garden (not against a wall). Find the maximum area and the dimensions at which it occurs.
+2. Find the shortest distance from the curve $y = x^2 - 4x + 5$ to the origin $(0,0)$.
+   (Hint: distance squared $d^2 = x^2 + y^2$, substitute $y$ and minimise)
+3. An open cylindrical can has a fixed volume $V$ (constant). Find the ratio of the base radius $r$ to the height $h$ that minimises the surface area.
 
 ---
 
-**Example 8** (Integrated application of inverse and composite functions): Given $f(x) = 2x + 3$, $g(x) = \dfrac{1}{x-1}$, $x \neq 1$.
-
-(i) Find $f^{-1}(x)$;
-(ii) Find $gf^{-1}(x)$ and its domain.
-
-**Solution**:
-
-(i) $y = 2x + 3 \Rightarrow 2x = y - 3 \Rightarrow x = \dfrac{y-3}{2}$
-Swap: $f^{-1}(x) = \dfrac{x-3}{2}$, domain $\mathbb{R}$.
-
-(ii) $gf^{-1}(x) = g\left(\dfrac{x-3}{2}\right) = \dfrac{1}{\dfrac{x-3}{2} - 1}$
-
-Simplify the denominator: $\dfrac{x-3}{2} - 1 = \dfrac{x-3 - 2}{2} = \dfrac{x-5}{2}$
-
-Therefore:
-
-$$
-gf^{-1}(x) = \frac{1}{\frac{x-5}{2}} = \frac{2}{x-5}
-$$
-
-**Domain**:
-- $f^{-1}(x)$ has domain $\mathbb{R}$ (no restriction)
-- $g$'s domain requires the denominator non-zero: $\dfrac{x-3}{2} - 1 \neq 0 \Rightarrow \dfrac{x-5}{2} \neq 0 \Rightarrow x \neq 5$
-
-Therefore the domain is $\mathbb{R} \setminus \{5\}$.
-
----
-
-**Example 9** (Syllabus 1.6 specified example — inverse of an exponential function): Given $f(x) = e^{2x}$, find $f^{-1}(x)$.
-
-**Solution**:
-
-Let $y = e^{2x}$. Take natural logarithms of both sides:
-
-$$
-\ln y = \ln(e^{2x}) = 2x \cdot \ln e = 2x
-$$
-
-Since $\ln e = 1$, we have $2x = \ln y \Rightarrow x = \frac12\ln y$.
-
-Swap $x$ and $y$:
-
-$$
-f^{-1}(x) = \frac12\ln x
-$$
-
-**Domain**: The range of the original function $f(x) = e^{2x}$ is $(0, \infty)$, so the domain of $f^{-1}$ is $(0, \infty)$.
-
-**Verification**:
-
-$$
-f(f^{-1}(x)) = e^{2 \cdot \frac12\ln x} = e^{\ln x} = x \quad (x > 0)
-$$
-
----
-
-**Example 10** (Verifying $\text{Domain}(gf) \subseteq \text{Domain}(f)$ — Syllabus 1.2): $f(x) = \sqrt{x}$, $g(x) = \dfrac{1}{x-3}$. Find the domain of $gf(x)$ and verify $\text{Domain}(gf) \subseteq \text{Domain}(f)$.
-
-**Solution**:
-
-$gf(x) = g(f(x)) = \dfrac{1}{\sqrt{x} - 3}$
-
-**Condition 1**: $f$'s domain: $x \geq 0$.
-**Condition 2**: $f(x)$ must be in $g$'s domain: $\sqrt{x} - 3 \neq 0 \Rightarrow \sqrt{x} \neq 3 \Rightarrow x \neq 9$.
-
-Intersection: $x \geq 0$ and $x \neq 9$, i.e., $[0, 9) \cup (9, \infty)$.
-
-Verifying $\text{Domain}(gf) \subseteq \text{Domain}(f)$:
-$\text{Domain}(f) = [0, \infty)$, $\text{Domain}(gf) = [0, 9) \cup (9, \infty) \subset [0, \infty)$. $\checkmark$
-
----
-
-## 5.5 Graphs of Absolute Value Functions $y = |f(x)|$
-
-### 5.5.1 Basic Principles
-
-$y = |f(x)|$ is defined as:
-
-$$
-|f(x)| = \begin{cases}
-f(x), & f(x) \geq 0 \\
--f(x), & f(x) < 0
-\end{cases}
-$$
-
-**Graph transformation rule**: Take the graph of $y = f(x)$, **reflect** the parts below the $x$-axis **upwards** across the $x$-axis (i.e., take the absolute value of the $y$-coordinate), while the parts above and on the $x$-axis remain unchanged.
-
-**Key observations**:
-- After reflection, all $y$ values are non-negative ($|f(x)| \geq 0$).
-- At points where $f(x) = 0$ (i.e., $x$-intercepts), the absolute value graph forms **cusps** — because the slope suddenly changes sign on either side.
-- The range of $|f(x)|$ is $[0, \infty)$ (if the original function can take arbitrarily large positive values) or $[0, \text{finite maximum}]$.
-
-### 5.5.2 Characteristics of Absolute Value Graphs for Different Function Types
-
-| Original function type | Features of $|f(x)|$ |
-|-----------|----------------|
-| **Linear** $|mx + c|$ | V-shape, cusp at $x = -c/m$ |
-| **Quadratic** $|ax^2+bx+c|$ | Cusps at $x$-intercepts, portions of parabola below $x$-axis reflected upward |
-| **Cubic** $|(x-p)(x-q)(x-r)|$ | Cusps at all three $x$-intercepts |
-| **Trigonometric** $|a\sin bx + c|$ | Period halved (for $\sin$, from $2\pi$ to $\pi$), troughs become peaks |
-| **Trigonometric** $|a\cos bx + c|$ | Period halved (for $\cos$, from $2\pi$ to $\pi$), troughs become peaks |
-| **Trigonometric** $|a\tan bx + c|$ | Vertical asymptotes unchanged, graph reflected to make $y \geq 0$ |
-| **Exponential** $|a^x|$ | Same as $a^x$ (since $a^x > 0$) |
-| **Logarithmic** $|\log_a x|$ | Cusp at $x$-intercept, part where $x < 1$ reflected upward |
-
-### 5.5.3 Solving Absolute Value Equations and Inequalities
-
-**Equation $|f(x)| = k$ ($k > 0$)**: Equivalent to $f(x) = k$ or $f(x) = -k$.
-
-**Inequality $|f(x)| < k$ ($k > 0$)**: Equivalent to $-k < f(x) < k$.
-
-**Inequality $|f(x)| > k$ ($k > 0$)**: Equivalent to $f(x) > k$ or $f(x) < -k$.
-
----
-
-### Worked Examples 4.5 (Absolute Value Functions)
-
-**Example 1** (Absolute value of a linear function — V-shape): Sketch the graph of $y = |2x - 3|$ and find the values of $x$ for which $y = 5$.
-
-**Solution**:
-
-**Sketch**:
-
-$f(x) = 2x - 3$, $f(x) = 0$ when $x = 1.5$.
-
-When $x \geq 1.5$, $2x - 3 \geq 0$, so $|2x-3| = 2x-3$ (straight line, slope $2$).
-When $x < 1.5$, $2x - 3 < 0$, so $|2x-3| = -(2x-3) = -2x+3$ (straight line, slope $-2$).
-
-The graph is V-shaped, with the cusp at $(1.5, 0)$.
-
-**Solve $|2x-3| = 5$**:
-
-Case 1: $2x-3 = 5 \Rightarrow 2x = 8 \Rightarrow x = 4$
-Case 2: $2x-3 = -5 \Rightarrow 2x = -2 \Rightarrow x = -1$
-
-Solutions are $x = 4$ or $x = -1$.
-
----
-
-**Example 2** (Absolute value of a quadratic function): Sketch the graph of $y = |x^2 - 4x + 3|$.
-
-**Solution**:
-
-**Step 1** (Sketch the original function): $y = x^2 - 4x + 3 = (x-1)(x-3)$.
-
-- $x$-intercepts: $x = 1$ and $x = 3$
-- Vertex: $x = 2$, $y = 4 - 8 + 3 = -1$, i.e., $(2, -1)$
-- Opens upward ($a = 1 > 0$)
-
-**Step 2** (Take absolute value): On the interval $[1, 3]$, the original function $f(x) \leq 0$; this part is reflected upward. For $x < 1$ and $x > 3$, $f(x) > 0$, so these parts remain unchanged.
-
-**Step 3** (Mark key points): Cusps at $x = 1$ and $x = 3$. After reflection, the original vertex $(2, -1)$ becomes $(2, 1)$.
-
-Range is $[0, \infty)$.
-
----
-
-**Example 3** (Absolute value graph and sign analysis of a cubic function): Given $f(x) = (x+1)(x-1)(x-2)$.
-
-(i) Sketch the graph of $y = |f(x)|$;
-(ii) Discuss the number of intersection points between $|f(x)|$ and $y = 2$.
-
-**Solution**:
-
-(i) **Sign analysis**:
-
-| Interval | Test point | $(x+1)$ | $(x-1)$ | $(x-2)$ | Sign of $f(x)$ | $|f(x)|$ |
-|------|--------|---------|---------|---------|------------|----------|
-| $x < -1$ | $x=-2$ | neg | neg | neg | **neg** | reflected to positive |
-| $-1 < x < 1$ | $x=0$ | pos | neg | neg | **pos** | unchanged |
-| $1 < x < 2$ | $x=1.5$ | pos | pos | neg | **neg** | reflected to positive |
-| $x > 2$ | $x=3$ | pos | pos | pos | **pos** | unchanged |
-
-$x$-intercepts: $x = -1, 1, 2$ (all cusps).
-$y$-intercept: $f(0) = (1)(-1)(-2) = 2$.
-
-(ii) Intersections of $y = 2$ with $|f(x)|$:
-- On $(-1, 1)$: $f(0) = 2$, one intersection.
-- In the reflected region $x < -1$: $|f(x)| = -f(x)$. $f(-2) = (-1)(-3)(-4) = -12$, $|f(-2)| = 12$, $f(-1) = 0$. By continuity, $y = 2$ intersects once in this region.
-- In the reflected region $(1, 2)$: similarly intersects once.
-
-Therefore there are **3 intersection points** in total.
-
----
-
-**Example 4** (Form $|a\sin bx + c|$ — Syllabus 1.4 specified): Sketch the graph of $y = |\sin x|$ on $[0, 2\pi]$.
-
-**Solution**:
-
-First sketch $y = \sin x$:
-- On $[0, \pi]$, $\sin x \geq 0$ (on or above the $x$-axis)
-- On $[\pi, 2\pi]$, $\sin x \leq 0$ (below the $x$-axis)
-
-Take absolute value:
-- $[0, \pi]$: unchanged
-- $[\pi, 2\pi]$: reflected upward ($|\sin x| = -\sin x$)
-
-Graph features:
-- Two identical "arches": $(0,0)\to(\frac{\pi}{2},1)\to(\pi,0)$ and $(\pi,0)\to(\frac{3\pi}{2},1)\to(2\pi,0)$
-- **Period**: $\pi$ (the original $\sin x$ has period $2\pi$; after reflection, it repeats every $\pi$)
-- **Range**: $[0, 1]$
-- **Cusps**: at $x = 0, \pi, 2\pi$, etc.
-
----
-
-**Example 5** (Form $|a\cos bx + c|$ — Syllabus 1.4 specified): Sketch the graph of $y = |3\cos 2x - 1|$ on $[0, \pi]$.
-
-**Solution**:
-
-**Step 1** (Sketch the original function $y = 3\cos 2x - 1$):
-- Amplitude $3$, period $\dfrac{2\pi}{2} = \pi$, shifted down by $1$ unit
-- Maximum: $3(1) - 1 = 2$, minimum: $3(-1) - 1 = -4$
-- Zeros: $3\cos 2x - 1 = 0 \Rightarrow \cos 2x = \dfrac13$
-  $2x = \arccos\dfrac13$ or $2x = 2\pi - \arccos\dfrac13$
-  i.e., $x = \dfrac12\arccos\dfrac13$ or $x = \pi - \dfrac12\arccos\dfrac13$
-  Let $\alpha = \dfrac12\arccos\dfrac13 \approx 0.615$ radians
-
-**Step 2** (Take absolute value):
-- On the interval between the two zeros ($\alpha < x < \pi - \alpha$), $3\cos 2x - 1 \leq 0$, this part is reflected upward
-- The remaining parts are unchanged
-
-**Step 3** (Mark key points):
-- Cusps: at $x = \alpha$ and $x = \pi - \alpha$
-- Reflected "peak": the original minimum at $x = \dfrac{\pi}{2}$, where $3\cos\pi - 1 = -4$, becomes $4$
-- Original maxima at $x = 0$ (value $2$) and $x = \pi$ (value $2$) remain unchanged
-
-**Final graph features**:
-- Range: $[0, 4]$
-- Number of cusps (in one period): 2
-- Asymptotes: none
-
----
-
-**Example 6** (Form $|a\tan bx + c|$ — Syllabus 1.4 specified): Sketch the graph of $y = |\tan x - 1|$ on $\left(-\dfrac{\pi}{2}, \dfrac{\pi}{2}\right)$.
-
-**Solution**:
-
-**Step 1** (Sketch the original function $y = \tan x - 1$):
-- $\tan x$ has period $\pi$, shifted down by $1$ unit
-- Vertical asymptotes: $x = -\dfrac{\pi}{2}$ and $x = \dfrac{\pi}{2}$
-- Zero: $\tan x - 1 = 0 \Rightarrow \tan x = 1 \Rightarrow x = \dfrac{\pi}{4}$ (within $(-\frac{\pi}{2}, \frac{\pi}{2})$)
-- As $x \to \dfrac{\pi}{2}^-$, $\tan x \to \infty$, $\tan x - 1 \to \infty$
-- As $x \to -\dfrac{\pi}{2}^+$, $\tan x \to -\infty$, $\tan x - 1 \to -\infty$
-
-**Step 2** (Take absolute value):
-- When $x < \dfrac{\pi}{4}$, $\tan x - 1 < 0$, reflect upward
-- When $x > \dfrac{\pi}{4}$, $\tan x - 1 > 0$, unchanged
-- When $x = \dfrac{\pi}{4}$, $\tan\dfrac{\pi}{4} - 1 = 0$, cusp
-
-**Step 3** (Analyse behaviour after reflection):
-- In the region $x < \dfrac{\pi}{4}$, $|\tan x - 1| = -(\tan x - 1) = 1 - \tan x$
-  As $x \to -\dfrac{\pi}{2}^+$, $\tan x \to -\infty$, $1 - \tan x \to \infty$
-- In the region $x > \dfrac{\pi}{4}$, $|\tan x - 1| = \tan x - 1$
-  As $x \to \dfrac{\pi}{2}^-$, $\tan x \to \infty$, $\tan x - 1 \to \infty$
-
-**Final graph features**:
-- Vertical asymptotes still at $x = -\dfrac{\pi}{2}$ and $x = \dfrac{\pi}{2}$ (absolute value does not change the position of asymptotes)
-- Cusp at $x = \dfrac{\pi}{4}$
-- The graph tends to infinity on both sides of the cusp
-- Range: $[0, \infty)$ (minimum value $0$ at $x = \dfrac{\pi}{4}$)
-
----
-
-**Example 7** (Absolute value equation — quadratic type): Solve $|x^2 - 3x + 2| = 2$.
-
-**Solution**:
-
-Original quadratic: $x^2 - 3x + 2 = (x-1)(x-2)$, roots at $x = 1, 2$.
-
-**Case 1**: $x^2 - 3x + 2 = 2$
-
-$$
-x^2 - 3x = 0 \Rightarrow x(x-3) = 0 \Rightarrow x = 0 \text{ or } x = 3
-$$
-
-Check: $x = 0$ gives $0 - 0 + 2 = 2 > 0$ (in the non-negative region), valid. $x = 3$ gives $9 - 9 + 2 = 2 > 0$, valid.
-
-**Case 2**: $x^2 - 3x + 2 = -2$
-
-$$
-x^2 - 3x + 4 = 0
-$$
-
-Discriminant $\Delta = 9 - 16 = -7 < 0$, no real solutions.
-
-Therefore the solutions are $x = 0$ or $x = 3$.
-
----
-
-**Example 8** (Absolute value inequality — squaring technique): Solve $|x-1| > |2x+3|$.
-
-**Solution**:
-
-Both sides are non-negative, so we can square both sides without changing the inequality direction:
-
-$$
-(x-1)^2 > (2x+3)^2
-$$
-
-Expand:
-
-$$
-x^2 - 2x + 1 > 4x^2 + 12x + 9
-$$
-
-Rearrange:
-
-$$
-0 > 3x^2 + 14x + 8 \Rightarrow 3x^2 + 14x + 8 < 0
-$$
-
-Find roots:
-
-$$
-x = \frac{-14 \pm \sqrt{196 - 96}}{6} = \frac{-14 \pm 10}{6}
-$$
-
-$x = \dfrac{-14 + 10}{6} = -\dfrac{4}{6} = -\dfrac{2}{3}$, $x = \dfrac{-14 - 10}{6} = -\dfrac{24}{6} = -4$.
-
-Since the coefficient of $x^2$ is $3 > 0$, the parabola opens upward, and the inequality holds between the roots:
-
-$$
--4 < x < -\frac{2}{3}
-$$
-
----
-
-**Example 9** (Extreme values of absolute value functions — geometric interpretation): Function $f(x) = |x-1| + |x-3|$, find the minimum value of $f(x)$.
-
-**Solution**:
-
-**Geometric interpretation**: $|x-1|$ is the distance from $x$ to $1$ on the number line, $|x-3|$ is the distance from $x$ to $3$. $f(x)$ is the sum of these two distances.
-
-When $x$ lies between $[1, 3]$, the sum of the two distances is always equal to the segment length $2$.
-When $x < 1$ or $x > 3$, the sum is greater than $2$.
-
-Therefore the minimum value of $f(x)$ is $2$, attained for $x \in [1, 3]$.
-
-**Algebraic verification** — piecewise analysis:
-
-$$
-f(x) = \begin{cases}
--(x-1) - (x-3) = -2x + 4, & x < 1 \\
-(x-1) - (x-3) = 2, & 1 \leq x \leq 3 \\
-(x-1) + (x-3) = 2x - 4, & x > 3
-\end{cases}
-$$
-
-When $x < 1$, $f(x) = -2x + 4 > 2$ (since $-2x > -2$).
-When $1 \leq x \leq 3$, $f(x) = 2$.
-When $x > 3$, $f(x) = 2x - 4 > 2$.
-
-The minimum value is $2$.
-
----
-
-## Chapter Practice Problems
-
-### I. Domain and Range (6 questions)
-
-1. Find the domain of $f(x) = \dfrac{\sqrt{x+3}}{x-5}$.
-
-2. Given $f(x) = x^2 - 6x + 10$, $x \in \mathbb{R}$. Find the minimum value of $f(x)$ and its range.
-
-3. Find the domain and range of $f(x) = \ln(4 - x^2)$.
-
-4. Find the domain of $f(x) = \dfrac{1}{\sqrt{2x-1}} + \ln(5-x)$.
-
-5. Determine whether $y = \pm \sqrt{9 - x^2}$ ($|x| \leq 3$) is a function, and explain why.
-
-6. Given $f(x) = \dfrac{3x-1}{x+2}$, find the range of $f$ and determine whether $f$ is one–one.
-
-### II. Linear and Cubic Functions (5 questions)
-
-7. Line $L$ passes through $(2, -1)$ and is parallel to $y = 3x + 2$. Find the equation of $L$.
-
-8. Given $f(x) = x^3 - 2x^2 - 5x + 6$.
-   (i) Verify that $x = 1$ is a root of $f(x)$ and fully factorise $f(x)$;
-   (ii) Find all solutions of $f(x) = 0$.
-
-9. Given the cubic function $f(x) = x^3 - 3x^2 - 9x + 11$, find $f'(x)$ and solve $f'(x) = 0$, determining the type of stationary points.
-
-10. Solve the cubic inequality $(x+1)(x-2)(x-4) > 0$.
-
-11. Given that $f(x) = x^3 + kx^2 - 5x - 6$ is exactly divisible by $x+2$, find $k$ and fully factorise $f(x)$.
-
-### III. Exponentials and Logarithms (9 questions)
-
-12. Simplify: $\log_3 54 - \log_3 2 + \log_3 \dfrac13$.
-
-13. Solve $2^{x+1} = 5$, giving the result in terms of natural logarithms.
-
-14. Solve $\log_3 (x+2) + \log_3 (x-4) = 2$.
-
-15. Solve $3^{2x} - 10 \cdot 3^x + 9 = 0$.
-
-16. Compute: $\log_2 3 \cdot \log_3 4 \cdot \log_4 5 \cdot \log_5 2$.
-
-17. Function $f(x) = 2e^{x} - 3$. Find the horizontal asymptote, $y$-intercept and $x$-intercept of $f(x)$.
-
-18. Solve $3^x < 7$.
-
-19. Given $\log_a 3 = p$, $\log_a 7 = q$. Express $\log_a 21$ and $\log_a \dfrac73$ in terms of $p$ and $q$.
-
-20. Solve $\log_2 x + \log_4 x = 3$. (Hint: Use the change of base formula to convert $\log_4 x$ to base $2$.)
-
-### IV. Inverse Functions and Composite Functions (8 questions)
-
-21. Find the inverse $f^{-1}(x)$ of $f(x) = \dfrac{3x - 2}{4}$.
-
-22. Given $f(x) = x^2 + 2x$, $x \geq -1$. Find $f^{-1}(x)$ and its domain.
-
-23. Given $f(x) = 2x + 1$, $g(x) = \dfrac1x$. Find $fg(x)$ and $gf(x)$, and find the domain of $gf(x)$.
-
-24. Given $f(x) = e^{3x}$, find $f^{-1}(x)$.
-
-25. Given $f(x) = \ln(x+2)$, $x > -2$. Find $f^{-1}(x)$.
-
-26. Explain in words why $f(x) = x^4$ (domain $\mathbb{R}$) has no inverse.
-
-27. $f(x) = \sqrt{x+1}$, $g(x) = x^2 - 4$. Find $fg(x)$ and its domain.
-
-28. Given $f(x) = x^2$, $x \geq 0$, $g(x) = 2x + 1$. Verify $\text{Domain}(gf) \subseteq \text{Domain}(f)$.
-
-### V. Absolute Value Functions (6 questions)
-
-29. Sketch the graph of $y = |x-2|$ and solve $|x-2| = 3$.
-
-30. Solve $|2x+1| < 5$.
-
-31. Sketch the graph of $y = |\cos x|$ on $[0, 2\pi]$ and state its period.
-
-32. Solve $|x^2 - 5x + 6| = 2$.
-
-33. Solve $|x+2| \geq 3$.
-
-34. Function $f(x) = |x-2| + |x+1|$, find the minimum value of $f(x)$.
-
-### VI. Trigonometric Absolute Values (3 new questions — Syllabus 1.4 specified)
-
-35. Sketch the key features of $y = |2\cos x + 1|$ on $[0, 2\pi]$, labelling key points and the positions of cusps.
-
-36. Sketch the graph of $y = |\tan x|$ on $\left(-\dfrac{\pi}{2}, \dfrac{\pi}{2}\right)$, indicating the positions of asymptotes.
-
-37. Given $f(x) = |3\sin 2x - 2|$, find the maximum and minimum values of $f(x)$ on $[0, \pi]$.
-
-### VII. Domain Restrictions and Existence of Composite Functions (1 new question — Syllabus 1.2)
-
-38. Given $f(x) = \sqrt{x-2}$, $g(x) = \dfrac{1}{\sqrt{5-x}}$. Find $gf(x)$ and its domain, and verify $\text{Domain}(gf) \subseteq \text{Domain}(f)$.
+## Chapter Summary (Quick Reference Table)
+
+| Topic | Formula/Method | Section |
+|--------|-----------|:----:|
+| Limit definition of derivative | $\displaystyle f'(x) = \lim_{\delta x \to 0} \frac{f(x+\delta x) - f(x)}{\delta x}$ | 5.1 |
+| Power Rule | $\frac{d}{dx}(x^n) = nx^{n-1}$ ($n$ any rational number) | 5.2 |
+| Trigonometric derivatives | $\frac{d}{dx}(\sin x) = \cos x$, $\frac{d}{dx}(\cos x) = -\sin x$, $\frac{d}{dx}(\tan x) = \sec^2 x$ | 5.2 |
+| Exponential & logarithmic derivatives | $\frac{d}{dx}(e^x) = e^x$, $\frac{d}{dx}(\ln x) = \frac{1}{x}$, $\frac{d}{dx}(a^x) = a^x\ln a$ | 5.2 |
+| Chain Rule | $\frac{dy}{dx} = \frac{dy}{du} \cdot \frac{du}{dx}$ | 5.3 |
+| Product Rule | $(uv)' = uv' + vu'$ | 5.4 |
+| Quotient Rule | $\left(\frac{u}{v}\right)' = \frac{vu' - uv'}{v^2}$ | 5.4 |
+| Tangent equation | $y - f(a) = f'(a)(x - a)$ | 5.5 |
+| Normal equation | $y - f(a) = -\frac{1}{f'(a)}(x - a)$ ($f'(a) \neq 0$) | 5.5 |
+| Stationary points | Solve $f'(x) = 0$ | 5.6 |
+| Second derivative test | $f''(a) > 0$ is minimum, $f''(a) < 0$ is maximum | 5.6 |
+| Connected rates of change | $\frac{dy}{dt} = \frac{dy}{dx} \cdot \frac{dx}{dt}$ | 5.7 |
+| Small increments approximation | $f(a + \delta x) \approx f(a) + f'(a)\delta x$, $\delta y \approx \frac{dy}{dx}\delta x$ | 5.7 |
+| Practical maxima/minima | Build single-variable function $\to$ differentiate and find stationary point $\to$ determine type $\to$ answer original question | 5.8 |
 
 ---
 
 ## Answers to Practice Problems
 
-### I. Domain and Range
+### 7.1 Concept of Derivative and Notation
 
-**1.**
-Condition 1 (root): $x+3 \geq 0 \Rightarrow x \geq -3$.
-Condition 2 (denominator non-zero): $x-5 \neq 0 \Rightarrow x \neq 5$.
-Intersection: $[-3, 5) \cup (5, \infty)$.
+1. $f'(1) = 4$
+   - $f(1+\delta x) = (1+\delta x)^2 + 2(1+\delta x) = 1 + 2\delta x + (\delta x)^2 + 2 + 2\delta x = 3 + 4\delta x + (\delta x)^2$
+   - $f(1) = 1^2 + 2(1) = 3$
+   - $\frac{f(1+\delta x) - f(1)}{\delta x} = \frac{4\delta x + (\delta x)^2}{\delta x} = 4 + \delta x \to 4$
 
----
+2. $s'(3) = 15$ m/s
+   - $s'(t) = 4t + 3$, $s'(3) = 4(3) + 3 = 15$
 
-**2.**
-Complete the square:
+3. $8$
+   - $\lim_{x \to 4} \frac{x^2 - 16}{x - 4} = \lim_{x \to 4} \frac{(x-4)(x+4)}{x-4} = \lim_{x \to 4} (x+4) = 8$
 
-$$
-f(x) = (x^2 - 6x + 9) + 1 = (x-3)^2 + 1
-$$
 
-Since $(x-3)^2 \geq 0$, $f(x) \geq 1$.
-Minimum at $x = 3$, $f(3) = 1$.
-Range is $[1, \infty)$.
+### 7.2 Product Rule and Quotient Rule
 
----
+1. $y' = 2xe^x + x^2e^x = xe^x(2 + x)$
+2. $y' = \frac{3(x-2) - 3x(1)}{(x-2)^2} = \frac{3x-6-3x}{(x-2)^2} = -\frac{6}{(x-2)^2}$
+3. $y' = \cos x - x\sin x$
+4. $y' = \frac{(1)(x^2+1) - (x+1)(2x)}{(x^2+1)^2} = \frac{x^2+1 - 2x^2 - 2x}{(x^2+1)^2} = \frac{-x^2 - 2x + 1}{(x^2+1)^2}$
+5. $y' = e^x\sin x + e^x\cos x = e^x(\sin x + \cos x)$
 
-**3.**
-Domain: $4 - x^2 > 0 \Rightarrow x^2 < 4 \Rightarrow -2 < x < 2$, i.e., $(-2, 2)$.
 
-Range: Let $u = 4 - x^2$, $x \in (-2, 2)$, then $u \in (0, 4]$.
-$f(x) = \ln u$, $u \in (0, 4]$.
-$\ln u$ is increasing on $(0, 4]$, minimum approaches $-\infty$ (as $u \to 0^+$), maximum is $\ln 4$ (at $u = 4$).
-Range is $(-\infty, \ln 4]$.
+### 7.3 Basic Differentiation Formulas
 
----
+1. $f'(x) = 12x^2 - 4x + 5$
 
-**4.**
-Condition 1 (denominator radicand): $2x-1 > 0$ (strictly greater, as it is in the denominator) $\Rightarrow x > \dfrac12$.
-Condition 2 (logarithm argument): $5 - x > 0 \Rightarrow x < 5$.
-Intersection: $\left(\dfrac12, 5\right)$.
+2. $g'(x) = -\frac{6}{x^3} + \frac{1}{4x\sqrt{x}} + 2x^{-2/3}$
+   - Specifically: $\frac{3}{x^2} = 3x^{-2} \to -6x^{-3}$; $-\frac{1}{2}x^{-1/2} \to \frac{1}{4}x^{-3/2}$; $6x^{1/3} \to 2x^{-2/3}$
 
----
+3. $h'(x) = 5\cos x + 3\sin x + 2\sec^2 x$
 
-**5.**
-**Not a function**. For example, when $x = 0$, $y = \pm \sqrt{9 - 0} = \pm 3$, one $x$ corresponds to two $y$ values. The vertical line $x = 0$ intersects the graph at $(0, 3)$ and $(0, -3)$, two points.
+4. $p'(x) = 2e^x + 4^x\ln 4 - \frac{1}{3x}$
 
----
 
-**6.**
-Separate the constant:
+### 7.4 Chain Rule
 
-$$
-f(x) = \frac{3x-1}{x+2} = \frac{3(x+2) - 7}{x+2} = 3 - \frac{7}{x+2}
-$$
+1. $y' = 20(5x+2)^3$
+2. $y = (3x-1)^{-1/2}$, $y' = -\frac{3}{2}(3x-1)^{-3/2} = -\frac{3}{2\sqrt{(3x-1)^3}}$
+3. $y' = 2e^{2x-3}$
+4. $y' = \frac{2x}{x^2+4}$
+5. $y' = 3\cos^2(2x) \cdot (-\sin(2x)) \cdot 2 = -6\cos^2(2x)\sin(2x) = -3\cos(2x)\sin(4x)$
 
-Since $\dfrac{7}{x+2} \neq 0$, $f(x) \neq 3$. Range is $\mathbb{R} \setminus \{3\}$.
 
-One–one test: Suppose $f(a) = f(b)$:
+### 7.5 Tangents and Normals
 
-$$
-3 - \frac{7}{a+2} = 3 - \frac{7}{b+2} \Rightarrow \frac{7}{a+2} = \frac{7}{b+2} \Rightarrow a+2 = b+2 \Rightarrow a = b
-$$
+1. $f(x) = x^3$, $f'(x) = 3x^2$, $f'(2) = 12$
+   - Tangent: $y - 8 = 12(x - 2)$, i.e., $y = 12x - 16$
+   - Normal: $y - 8 = -\frac{1}{12}(x - 2)$, i.e., $y = -\frac{1}{12}x + \frac{49}{6}$
 
-Therefore $f$ is one–one.
+2. $f(x) = e^x$, $f'(x) = e^x$, $f'(0) = 1$
+   - Tangent: $y - 1 = 1(x - 0)$, i.e., $y = x + 1$
 
----
+3. $f(x) = \sqrt{x}$, $f'(x) = \frac{1}{2\sqrt{x}}$, $f'(4) = \frac{1}{4}$
+   - Tangent: $y - 2 = \frac{1}{4}(x - 4)$, i.e., $y = \frac{1}{4}x + 1$
+   - Normal: $y - 2 = -4(x - 4)$, i.e., $y = -4x + 18$
 
-### II. Linear and Cubic Functions
+4. Let the point of tangency be $(a, a^2 - 2a)$, $f'(a) = 2a - 2$.
+   Tangent equation: $y - (a^2 - 2a) = (2a - 2)(x - a)$
+   Substitute $(1, -4)$: $-4 - (a^2 - 2a) = (2a - 2)(1 - a)$
+   Simplify: $-4 - a^2 + 2a = (2a-2)(1-a) = 2a-2 - 2a^2 + 2a = -2a^2 + 4a - 2$
+   Rearranging: $-4 - a^2 + 2a = -2a^2 + 4a - 2$, bring terms: $a^2 - 2a - 2 = 0$
+   So $a = 1 \pm \sqrt{3}$
+   - $a = 1 + \sqrt{3}$: slope $m = 2\sqrt{3}$, tangent $y = 2\sqrt{3}x - 2\sqrt{3} - 4$
+   - $a = 1 - \sqrt{3}$: slope $m = -2\sqrt{3}$, tangent $y = -2\sqrt{3}x + 2\sqrt{3} - 4$
 
-**7.**
-Parallel lines have the same slope, $m = 3$.
-Point-slope form: $y - (-1) = 3(x - 2) \Rightarrow y + 1 = 3x - 6 \Rightarrow y = 3x - 7$.
 
----
+### 7.6 Stationary Points
 
-**8.**
-(i) $f(1) = 1 - 2 - 5 + 6 = 0$, so $x-1$ is a factor.
+1. $f'(x) = 3x^2 - 12x + 9 = 3(x-1)(x-3)$
+   $x = 1$: $f(1) = 5$, $f''(1) = 6-12 = -6 < 0$ → maximum
+   $x = 3$: $f(3) = 1$, $f''(3) = 18-12 = 6 > 0$ → minimum
 
-Synthetic division:
+2. $f'(x) = 2xe^x + x^2e^x = xe^x(2 + x)$
+   $x = 0$: $f(0) = 0$, $f''(0) = 2 > 0$ → minimum
+   $x = -2$: $f(-2) = 4e^{-2}$, $f''(-2) = -2e^{-2} < 0$ → maximum
 
-$$
-\begin{array}{c|ccc}
-1 & 1 & -2 & -5 & 6 \\
-  &   & 1  & -1 & -6 \\
-\hline
-  & 1 & -1 & -6 & 0
-\end{array}
-$$
+3. $f'(x) = 3x^2 + a$, $f'(1) = 3 + a = 0$ → $a = -3$
+   $f(1) = 1 + (-3)(1) + b = 4$ → $b = 6$
 
-Quotient: $x^2 - x - 6 = (x-3)(x+2)$.
+4. $f'(x) = 6x^2 - 6x - 12 = 6(x^2 - x - 2) = 6(x-2)(x+1)$
+   $x = -1$: $f(-1) = -2 - 3 + 12 + 5 = 12$, $f''(-1) = -12 - 6 = -18 < 0$ → maximum $12$
+   $x = 2$: $f(2) = 16 - 12 - 24 + 5 = -15$, $f''(2) = 24 - 6 = 18 > 0$ → minimum $-15$
 
-Therefore $f(x) = (x-1)(x-3)(x+2)$.
 
-(ii) Solutions of $f(x) = 0$: $x = 1, 3, -2$.
+### 7.7 Connected Rates of Change and Small Increments Approximation
 
----
+1. $A = s^2$, $\frac{dA}{dt} = 2s\frac{ds}{dt} = 2(10)(3) = 60$ cm²/s
 
-**9.**
-$f'(x) = 3x^2 - 6x - 9 = 3(x^2 - 2x - 3) = 3(x-3)(x+1)$.
+2. $f(x) = x^{1/3}$, $f'(x) = \frac{1}{3}x^{-2/3}$, take $a = 8$, $\delta x = 0.03$
+   $f(8) = 2$, $f'(8) = \frac{1}{3}(8)^{-2/3} = \frac{1}{3}\cdot\frac{1}{4} = \frac{1}{12}$
+   $\sqrt[3]{8.03} \approx 2 + \frac{1}{12} \times 0.03 = 2 + 0.0025 = 2.0025$
 
-Set $f'(x) = 0$: $x = -1$ or $x = 3$.
+3. $V = \frac{4}{3}\pi r^3$, $\frac{dV}{dt} = 4\pi r^2\frac{dr}{dt}$
+   $16\pi = 4\pi(2)^2\frac{dr}{dt} = 16\pi\frac{dr}{dt}$ → $\frac{dr}{dt} = 1$ m/s
 
-Sign test:
-- $x < -1$ (take $x = -2$): $f'(-2) = 3(-5)(-1) = 15 > 0$, increasing
-- $-1 < x < 3$ (take $x = 0$): $f'(0) = 3(-3)(1) = -9 < 0$, decreasing
-- $x > 3$ (take $x = 4$): $f'(4) = 3(1)(5) = 15 > 0$, increasing
 
-$x = -1$: increasing → decreasing → **local maximum**, $f(-1) = -1 - 3 + 9 + 11 = 16$.
-$x = 3$: decreasing → increasing → **local minimum**, $f(3) = 27 - 27 - 27 + 11 = -16$.
+### 7.8 Practical Maxima and Minima Problems
 
----
-
-**10.**
-Three roots: $x = -1, 2, 4$. Leading coefficient $a = 1 > 0$.
-
-Sign analysis:
-
-| Interval | $x+1$ | $x-2$ | $x-4$ | Product |
-|------|-------|-------|-------|------|
-| $x < -1$ | neg | neg | neg | **neg** |
-| $-1 < x < 2$ | pos | neg | neg | **pos** |
-| $2 < x < 4$ | pos | pos | neg | **neg** |
-| $x > 4$ | pos | pos | pos | **pos** |
-
-$f(x) > 0$ for $-1 < x < 2$ or $x > 4$.
-
----
-
-**11.**
-By the factor theorem, $f(-2) = 0$:
-
-$$
-f(-2) = (-2)^3 + k(4) - 5(-2) - 6 = -8 + 4k + 10 - 6 = 4k - 4 = 0
-$$
-
-$k = 1$.
-
-Synthetic division by $(x+2)$:
-
-$$
-\begin{array}{c|ccc}
--2 & 1 & 1 & -5 & -6 \\
-   &   & -2 & 2 & 6 \\
-\hline
-   & 1 & -1 & -3 & 0
-\end{array}
-$$
-
-Quotient: $x^2 - x - 3$.
-
-Therefore $f(x) = (x+2)(x^2 - x - 3)$. The quadratic cannot be further factorised over the rationals.
-
----
-
-### III. Exponentials and Logarithms
-
-**12.**
-
-$$
-\log_3 54 - \log_3 2 = \log_3 \frac{54}{2} = \log_3 27 = 3
-$$
-
-$$
-3 + \log_3 \frac13 = \log_3 \left(27 \times \frac13\right) = \log_3 9 = 2
-$$
-
-The value is $2$.
-
----
-
-**13.**
-
-$$
-2^{x+1} = 5 \Rightarrow \ln(2^{x+1}) = \ln 5 \Rightarrow (x+1)\ln 2 = \ln 5
-$$
-
-$$
-x+1 = \frac{\ln 5}{\ln 2} \Rightarrow x = \frac{\ln 5}{\ln 2} - 1
-$$
-
----
-
-**14.**
-
-$$
-\log_3[(x+2)(x-4)] = 2 \Rightarrow (x+2)(x-4) = 3^2 = 9
-$$
-
-$$
-x^2 - 2x - 8 = 9 \Rightarrow x^2 - 2x - 17 = 0
-$$
-
-$$
-x = \frac{2 \pm \sqrt{4 + 68}}{2} = \frac{2 \pm \sqrt{72}}{2} = \frac{2 \pm 6\sqrt{2}}{2} = 1 \pm 3\sqrt{2}
-$$
-
-Check domain: $x+2 > 0$ and $x-4 > 0 \Rightarrow x > 4$.
-
-$1 + 3\sqrt{2} \approx 5.24 > 4$, valid.
-$1 - 3\sqrt{2} \approx -3.24 < 4$, rejected.
-
-Therefore $x = 1 + 3\sqrt{2}$.
-
----
-
-**15.**
-Let $u = 3^x > 0$, then $3^{2x} = (3^x)^2 = u^2$.
-
-$$
-u^2 - 10u + 9 = 0 \Rightarrow (u-1)(u-9) = 0 \Rightarrow u = 1 \text{ or } u = 9
-$$
-
-$3^x = 1 \Rightarrow x = 0$.
-$3^x = 9 \Rightarrow x = 2$.
-
-Solutions are $x = 0$ or $x = 2$.
-
----
-
-**16.**
-Use the change of base formula, converting everything to natural logarithms:
-
-$$
-\log_2 3 = \frac{\ln 3}{\ln 2}, \quad \log_3 4 = \frac{\ln 4}{\ln 3}, \quad \log_4 5 = \frac{\ln 5}{\ln 4}, \quad \log_5 2 = \frac{\ln 2}{\ln 5}
-$$
-
-The product is:
-
-$$
-\frac{\ln 3}{\ln 2} \cdot \frac{\ln 4}{\ln 3} \cdot \frac{\ln 5}{\ln 4} \cdot \frac{\ln 2}{\ln 5} = 1
-$$
-
-The value is $1$ (all terms cancel out).
-
----
-
-**17.**
-Horizontal asymptote: as $x \to -\infty$, $e^x \to 0$, $2e^x - 3 \to -3$, asymptote is $y = -3$.
-
-$y$-intercept: $f(0) = 2e^0 - 3 = 2 - 3 = -1$, i.e., $(0, -1)$.
-
-$x$-intercept: $2e^x - 3 = 0 \Rightarrow e^x = \dfrac32 \Rightarrow x = \ln\dfrac32$, i.e., $\left(\ln\dfrac32, 0\right)$.
-
----
-
-**18.**
-$3^x < 7 \Rightarrow \ln(3^x) < \ln 7 \Rightarrow x\ln 3 < \ln 7 \Rightarrow x < \dfrac{\ln 7}{\ln 3}$.
-
----
-
-**19.**
-$\log_a 21 = \log_a (3 \times 7) = \log_a 3 + \log_a 7 = p + q$.
-
-$\log_a \dfrac73 = \log_a 7 - \log_a 3 = q - p$.
-
----
-
-**20.**
-Use the change of base formula to convert $\log_4 x$ to base $2$:
-
-$$
-\log_4 x = \frac{\log_2 x}{\log_2 4} = \frac{\log_2 x}{2}
-$$
-
-Let $u = \log_2 x$, then the equation becomes:
-
-$$
-u + \frac{u}{2} = 3 \Rightarrow \frac{3u}{2} = 3 \Rightarrow u = 2
-$$
-
-$\log_2 x = 2 \Rightarrow x = 2^2 = 4$.
-
----
-
-### IV. Inverse Functions and Composite Functions
-
-**21.**
-$y = \dfrac{3x-2}{4} \Rightarrow 4y = 3x - 2 \Rightarrow 3x = 4y + 2 \Rightarrow x = \dfrac{4y+2}{3}$.
-
-Swap: $f^{-1}(x) = \dfrac{4x+2}{3}$.
-
----
-
-**22.**
-Complete the square: $f(x) = (x+1)^2 - 1$, $x \geq -1$. Range is $[-1, \infty)$.
-
-Let $y = (x+1)^2 - 1 \Rightarrow y+1 = (x+1)^2 \Rightarrow x+1 = \sqrt{y+1}$ (since $x \geq -1$, take the positive root).
-
-$x = \sqrt{y+1} - 1$.
-
-Swap: $f^{-1}(x) = \sqrt{x+1} - 1$, domain $[-1, \infty)$.
-
----
-
-**23.**
-$fg(x) = f(g(x)) = f\left(\dfrac1x\right) = 2\left(\dfrac1x\right) + 1 = \dfrac{2}{x} + 1$, $x \neq 0$.
-
-$gf(x) = g(f(x)) = g(2x+1) = \dfrac{1}{2x+1}$.
-
-Domain of $gf(x)$: $2x+1 \neq 0 \Rightarrow x \neq -\dfrac12$, i.e., $\mathbb{R} \setminus \left\{-\dfrac12\right\}$.
-
----
-
-**24.**
-$y = e^{3x} \Rightarrow \ln y = 3x \Rightarrow x = \dfrac13\ln y$.
-
-Swap: $f^{-1}(x) = \dfrac13\ln x$, domain $x > 0$.
-
----
-
-**25.**
-$y = \ln(x+2) \Rightarrow e^y = x+2 \Rightarrow x = e^y - 2$.
-
-Swap: $f^{-1}(x) = e^x - 2$.
-
-The range of the original function is $\mathbb{R}$, so the domain of $f^{-1}$ is $\mathbb{R}$.
-
-Verification: $f(f^{-1}(x)) = \ln(e^x - 2 + 2) = \ln(e^x) = x$. $\checkmark$
-
----
-
-**26.**
-$f(x) = x^4$ **is not one–one** because different $x$ values correspond to the same $y$ value. For example, $f(2) = 16$ and $f(-2) = 16$, i.e., $2 \neq -2$ but $f(2) = f(-2)$. The horizontal line $y = 16$ intersects the graph of $y = x^4$ at $(2, 16)$ and $(-2, 16)$, two points. Therefore $f$ has no inverse.
-
-> If we restrict the domain to $x \geq 0$, then the inverse is $f^{-1}(x) = \sqrt[4]{x}$.
-
----
-
-**27.**
-$fg(x) = f(g(x)) = \sqrt{(x^2 - 4) + 1} = \sqrt{x^2 - 3}$.
-
-Domain: $f(x) = \sqrt{x+1}$ has domain $x+1 \geq 0 \Rightarrow x \geq -1$.
-
-So $g(x) \geq -1 \Rightarrow x^2 - 4 \geq -1 \Rightarrow x^2 \geq 3 \Rightarrow |x| \geq \sqrt{3}$.
-
-Domain is $(-\infty, -\sqrt{3}] \cup [\sqrt{3}, \infty)$.
-
----
-
-**28.**
-$f(x) = x^2$, $x \geq 0$, domain $[0, \infty)$.
-$g(x) = 2x + 1$, domain $\mathbb{R}$.
-
-$gf(x) = g(f(x)) = 2x^2 + 1$.
-
-Domain of $gf$: $x$ must be in $f$'s domain ($x \geq 0$), and $f(x)$ must be in $g$'s domain ($\mathbb{R}$, no restriction).
-
-Therefore $\text{Domain}(gf) = [0, \infty)$.
-
-$\text{Domain}(f) = [0, \infty)$, so $\text{Domain}(gf) \subseteq \text{Domain}(f)$ holds (in fact they are equal). $\checkmark$
-
----
-
-### V. Absolute Value Functions
-
-**29.**
-V-shape, cusp at $(2, 0)$.
-$x \geq 2$: $y = x-2$; $x < 2$: $y = 2-x$.
-
-Solve $|x-2| = 3$:
-Case 1: $x-2 = 3 \Rightarrow x = 5$
-Case 2: $x-2 = -3 \Rightarrow x = -1$
-
-Solutions: $x = 5$ or $x = -1$.
-
----
-
-**30.**
-$|2x+1| < 5 \Rightarrow -5 < 2x+1 < 5$.
-
-Left: $-5 < 2x+1 \Rightarrow -6 < 2x \Rightarrow -3 < x$.
-Right: $2x+1 < 5 \Rightarrow 2x < 4 \Rightarrow x < 2$.
-
-Intersection: $-3 < x < 2$.
-
----
-
-**31.**
-$y = |\cos x|$ on $[0, 2\pi]$:
-- $[0, \frac{\pi}{2}]$: $\cos x \geq 0$, decreasing from $(0,1)$ to $(\frac{\pi}{2}, 0)$
-- $[\frac{\pi}{2}, \frac{3\pi}{2}]$: $\cos x \leq 0$, reflected upward: from $(\frac{\pi}{2}, 0)$ up to $(\pi, 1)$ then down to $(\frac{3\pi}{2}, 0)$
-- $[\frac{3\pi}{2}, 2\pi]$: $\cos x \geq 0$, increasing from $(\frac{3\pi}{2}, 0)$ to $(2\pi, 1)$
-
-Period is $\pi$. Cusps at $x = \dfrac{\pi}{2}, \dfrac{3\pi}{2}$, etc.
-
----
-
-**32.**
-$x^2 - 5x + 6 = (x-2)(x-3)$.
-
-Case 1: $x^2 - 5x + 6 = 2 \Rightarrow x^2 - 5x + 4 = 0 \Rightarrow (x-1)(x-4) = 0 \Rightarrow x = 1$ or $x = 4$.
-Check: $x=1$ gives $1-5+6=2>0$, valid. $x=4$ gives $16-20+6=2>0$, valid.
-
-Case 2: $x^2 - 5x + 6 = -2 \Rightarrow x^2 - 5x + 8 = 0$.
-$\Delta = 25 - 32 = -7 < 0$, no real solutions.
-
-Solutions: $x = 1$ or $x = 4$.
-
----
-
-**33.**
-$|x+2| \geq 3 \Rightarrow x+2 \leq -3$ or $x+2 \geq 3$.
-
-$x+2 \leq -3 \Rightarrow x \leq -5$.
-$x+2 \geq 3 \Rightarrow x \geq 1$.
-
-Solution: $x \leq -5$ or $x \geq 1$.
-
----
-
-**34.**
-Geometric interpretation: $|x-2|$ is the distance from $x$ to $2$, $|x+1| = |x-(-1)|$ is the distance from $x$ to $-1$. $f(x)$ is the sum of these two distances.
-
-The distance on the number line from $-1$ to $2$ is $3$. When $x$ lies between $[-1, 2]$, the sum of the two distances is always $3$. When $x < -1$ or $x > 2$, the sum is greater than $3$.
-
-Therefore the minimum value is $3$, attained for $x \in [-1, 2]$.
-
-Algebraic verification:
-
-$$
-f(x) = \begin{cases}
--(x-2) - (x+1) = -2x + 1, & x < -1 \\
--(x-2) + (x+1) = 3, & -1 \leq x \leq 2 \\
-(x-2) + (x+1) = 2x - 1, & x > 2
-\end{cases}
-$$
-
-When $x < -1$, $f(x) = -2x + 1 > 3$.
-When $-1 \leq x \leq 2$, $f(x) = 3$.
-When $x > 2$, $f(x) = 2x - 1 > 3$.
-
-The minimum value is $3$.
-
----
-
-### VI. Trigonometric Absolute Values
-
-**35.**
-$y = 2\cos x + 1$ on $[0, 2\pi]$:
-- Maximum: $2(1) + 1 = 3$ ($x = 0, 2\pi$)
-- Minimum: $2(-1) + 1 = -1$ ($x = \pi$)
-- Zeros: $2\cos x + 1 = 0 \Rightarrow \cos x = -\dfrac12 \Rightarrow x = \dfrac{2\pi}{3}, \dfrac{4\pi}{3}$
-
-After taking absolute value:
-- On $[\frac{2\pi}{3}, \frac{4\pi}{3}]$, $2\cos x + 1 \leq 0$, reflected upward
-- Remaining parts unchanged
-- Cusps: $x = \dfrac{2\pi}{3}$ and $x = \dfrac{4\pi}{3}$
-- After reflection, the maximum occurs at $x = \pi$: $|2\cos\pi + 1| = |-2+1| = 1$
-- Original maxima at $x = 0$ (value $3$) and $x = 2\pi$ (value $3$) remain unchanged
-
-Range: $[0, 3]$.
-
----
-
-**36.**
-$y = |\tan x|$ on $(-\frac{\pi}{2}, \frac{\pi}{2})$:
-
-- $(-\frac{\pi}{2}, 0)$: $\tan x < 0$, reflected upward, $|\tan x| = -\tan x$
-- $(0, \frac{\pi}{2})$: $\tan x > 0$, unchanged, $|\tan x| = \tan x$
-- $x = 0$: $\tan 0 = 0$, cusp
-
-**Asymptotes**: $x = -\dfrac{\pi}{2}$ and $x = \dfrac{\pi}{2}$ are still vertical asymptotes (absolute value does not change the position of asymptotes).
-
-Graph features:
-- Cusp at $x = 0$
-- As $x \to \pm\frac{\pi}{2}$, $|\tan x| \to \infty$
-- Range: $[0, \infty)$
-- Graph is symmetric about $x = 0$ (even function), because $|\tan(-x)| = |-\tan x| = |\tan x|$
-
----
-
-**37.**
-$f(x) = |3\sin 2x - 2|$, $x \in [0, \pi]$.
-
-First analyse $y = 3\sin 2x - 2$:
-- Amplitude $3$, period $\pi$, shifted down by $2$
-- Maximum: $3(1) - 2 = 1$, minimum: $3(-1) - 2 = -5$
-- Zeros: $3\sin 2x - 2 = 0 \Rightarrow \sin 2x = \dfrac23$
-  $2x = \arcsin\dfrac23$ or $2x = \pi - \arcsin\dfrac23$
-  Let $\alpha = \dfrac12\arcsin\dfrac23 \approx 0.364$ radians
-  Then $x = \alpha$ or $x = \dfrac{\pi}{2} - \alpha$
-
-On $[0, \pi]$, $3\sin 2x - 2$ is negative on $[\alpha, \frac{\pi}{2} - \alpha]$, so this part is reflected upward.
-
-Maximum: after reflection, the original minimum $-5$ (at $x = \dfrac{3\pi}{4}$) becomes $5$. So the maximum of $f(x)$ is $5$.
-Minimum: $0$ (at the zeros $x = \alpha$ and $x = \dfrac{\pi}{2} - \alpha$).
-
-Therefore $f(x)$ on $[0, \pi]$ has maximum $5$ and minimum $0$.
-
----
-
-### VII. Domain Restrictions and Existence of Composite Functions
-
-**38.**
-$f(x) = \sqrt{x-2}$, domain $[2, \infty)$.
-$g(x) = \dfrac{1}{\sqrt{5-x}}$, domain $x < 5$.
-
-$gf(x) = g(f(x)) = \dfrac{1}{\sqrt{5 - \sqrt{x-2}}}$.
-
-Domain conditions:
-1. $f$'s domain: $x \geq 2$
-2. $f(x)$ must be in $g$'s domain:
-   - $5 - \sqrt{x-2} > 0$ (denominator radicand must be positive)
-   - $\sqrt{x-2} < 5 \Rightarrow x-2 < 25 \Rightarrow x < 27$
-   - $5 - \sqrt{x-2} \neq 0$ is already guaranteed by $>0$
-
-Intersection: $2 \leq x < 27$.
-
-Verification $\text{Domain}(gf) \subseteq \text{Domain}(f)$:
-$\text{Domain}(f) = [2, \infty)$, $\text{Domain}(gf) = [2, 27) \subset [2, \infty)$. $\checkmark$
-
----
-
-> **Study tips**: Functions are the cornerstone of IGCSE 0606 Additional Mathematics — differentiation, integration, curve sketching, and kinematics are all built upon the concept of functions. The key points of this chapter are:
->
-> 1. Master the calculation of domain and range (especially when roots, denominators, and logarithms appear together)
-> 2. Deeply understand the inverse relationship between exponentials and logarithms ($a^{\log_a x} = x$, $\log_a(a^x) = x$)
-> 3. Master the flexible use of logarithm laws (especially the change of base formula $\log_a M = \dfrac{\log_b M}{\log_b a}$)
-> 4. Be proficient in finding inverse functions and composite functions, paying attention to changes in domain
-> 5. Be able to sketch transformed graphs of $|f(x)|$ (linear, quadratic, cubic, trigonometric of the forms $a\sin bx + c$, $a\cos bx + c$, $a\tan bx + c$)
-> 6. Be able to explain in words why a function has no inverse (Syllabus 1.5)
-> 7. Understand $\text{Domain}(gf) \subseteq \text{Domain}(f)$ and $\text{Range}(gf) \subseteq \text{Range}(g)$ (Syllabus 1.2)
+1. Let length be $x$, width be $y$, $2x + 2y = 120$, $y = 60 - x$
+   $A = xy = x(60-x) = 60x - x^2$
+   $A'(x) = 60 - 2x = 0$ → $x = 30$, $y = 30$
+   $A''(x) = -2 < 0$ → maximum
+   Maximum area $= 30 \times 30 = 900$ m²
+
+2. $d^2 = x^2 + (x^2 - 4x + 5)^2$
+   Let $g(x) = d^2$, differentiate and find the minimum.
+   
+   Simpler approach: let $h(x) = x^2 + (x^2-4x+5)^2$
+   $h'(x) = 2x + 2(x^2-4x+5)(2x-4)$
+   $= 2x + 2(x^2-4x+5)(2)(x-2)$
+   $= 2x + 4(x^2-4x+5)(x-2)$
+   
+   Set $h'(x) = 0$, we can find $x = 2$.
+   $d^2 = 2^2 + (4-8+5)^2 = 4 + 1 = 5$, $d = \sqrt{5}$
+
+3. Surface area $S = \pi r^2 + 2\pi rh$, volume $V = \pi r^2 h$ (constant), $h = \frac{V}{\pi r^2}$
+   $S = \pi r^2 + 2\pi r\left(\frac{V}{\pi r^2}\right) = \pi r^2 + \frac{2V}{r}$
+   $S'(r) = 2\pi r - \frac{2V}{r^2} = 0$ → $2\pi r = \frac{2V}{r^2}$ → $\pi r^3 = V$ → $r^3 = \frac{V}{\pi}$
+   And $V = \pi r^2 h$, so $\pi r^3 = \pi r^2 h$ → $r = h$
+   **Answer**: $r : h = 1 : 1$, i.e., the base radius equals the height for minimum surface area.
 
 ---
 ---
