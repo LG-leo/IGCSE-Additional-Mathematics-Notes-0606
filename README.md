@@ -119,9 +119,8 @@ To view the formulas properly:
 | Platform | Link |
 | :--- | :--- |
 | **GitHub** | [LG-leo/IGCSE-Additional-Mathematics-Notes-0606](https://github.com/LG-leo/IGCSE-Additional-Mathematics-Notes-0606) |
-| **GitCode (China mirror)** | `stop update` [gitcode.com/.../IG0606ADD_NOTEwithCAMcoursebook](https://gitcode.com/oiiioiiiooiiioio/IG0606ADD_NOTEwithCAMcoursebook) |
+| **GitCode (China mirror)** | [gitcode.com/.../IG0606ADD_NOTEwithCAMcoursebook](https://gitcode.com/oiiioiiiooiiioio/IG0606ADD_NOTEwithCAMcoursebook) |
 
-* Gitcode cannot get the later( than May 2026) updates because ERROR425.
 
 ---
 
