@@ -1728,7 +1728,7 @@ $$
 
 The opposite of composition: breaking a velocity vector into two perpendicular components (usually horizontal and vertical) is called **resolution of velocities**.
 
-##### Why Decompose Velocity?
+#### Why Decompose Velocity?
 
 In practical problems, we often need to analyse motion in different directions separately:
 
@@ -1738,7 +1738,7 @@ In practical problems, we often need to analyse motion in different directions s
 
 The core idea: **a vector can be uniquely represented by two perpendicular components**, whose effects are independent of each other and can be analysed separately before being recombined.
 
-##### Standard Decomposition: Horizontal and Vertical
+#### Standard Decomposition: Horizontal and Vertical
 
 Let the magnitude of velocity $\mathbf{v}$ be $v$ (speed), and let the angle it makes with the horizontal be $\theta$. Then:
 
@@ -1781,7 +1781,7 @@ where $v_x = v\cos\theta$ is the horizontal component and $v_y = v\sin\theta$ is
 > > - **$\sin$ connects to the vertical** (wall)
 > > - The angle $\theta$ is measured from the horizontal (floor)
 
-##### Sign of Components by Quadrant
+#### Sign of Components by Quadrant
 
 The sign of each component depends on which quadrant the angle $\theta$ lies in:
 
@@ -1794,7 +1794,7 @@ The sign of each component depends on which quadrant the angle $\theta$ lies in:
 
 > **Mnemonic**: "Right positive, left negative; up positive, down negative." $+\mathbf{i}$ points right, $-\mathbf{i}$ points left; $+\mathbf{j}$ points up, $-\mathbf{j}$ points down.
 
-##### From Components Back to Magnitude and Direction
+#### From Components Back to Magnitude and Direction
 
 The reverse process — given components $v_x$ and $v_y$, find the magnitude and direction:
 
@@ -1812,7 +1812,7 @@ $$
 > $$
 > If $v_x = 0$: $v_y > 0 \implies \theta = 90^\circ$; $v_y < 0 \implies \theta = 270^\circ$ (or $-90^\circ$).
 
-##### Quick-Reference Table of Common Angles
+#### Quick-Reference Table of Common Angles
 
 | $\theta$ | $\cos\theta$ | $\sin\theta$ | $v_x$ | $v_y$ |
 |:---:|:---:|:---:|:---:|:---:|
@@ -1829,7 +1829,7 @@ $$
 
 Collision problems are a direct application of velocity composition and decomposition. They appear everywhere in real life — from missile interception and air traffic control to maritime search and rescue and autonomous driving. All these problems share the same core: determining whether two moving objects will arrive at the **same position at the same time**.
 
-##### 1. Core Logic — The "GPS Tracking" Analogy
+#### 1. Core Logic — The "GPS Tracking" Analogy
 
 Imagine opening a map app on your phone. Two pedestrians' live locations are moving:
 
@@ -1849,7 +1849,7 @@ For constant-velocity linear motion, the position formula $\mathbf{r}(t) = \math
 >
 > Every second, the $x$-coordinate increases by 3 and the $y$-coordinate increases by 4 — the velocity vector $(3, 4)$ tells us "how to move per second."
 
-##### 2. The Mathematical Condition — "Same Time, Same Place"
+#### 2. The Mathematical Condition — "Same Time, Same Place"
 
 Two moving objects collide if and only if there exists some time $t$ at which their position vectors are **equal**:
 
@@ -1867,7 +1867,7 @@ $$
 \mathbf{r}_{01} + \mathbf{v}_1 t = \mathbf{r}_{02} + \mathbf{v}_2 t
 $$
 
-##### 3. Why Two Component Equations? — "Two Locks, One Key"
+#### 3. Why Two Component Equations? — "Two Locks, One Key"
 
 A position vector $\mathbf{r}$ is a **2D coordinate** $(x, y)$. Two vectors being equal means **each component must match** — like two locks that need the same key to open simultaneously:
 
@@ -1895,7 +1895,7 @@ $$
 >
 > Only when **both** conditions are satisfied will the two objects reach the **same point in the plane at the same instant**.
 
-##### 4. Exam Three-Step Framework
+#### 4. Exam Three-Step Framework
 
 **Step 1: Decompose velocity** 🔧
 
@@ -1923,7 +1923,7 @@ $$
 | $t_1 \neq t_2$ | — | ❌ **No collision** | $x$ and $y$ align at different times — they miss each other |
 | No solution | — | ❌ **No collision** | They can never align in one of the directions (e.g., parallel motion) |
 
-##### 5. ⚠️ Common Exam Traps
+#### 5. ⚠️ Common Exam Traps
 
 **Trap 1: Shortest distance follow-up**
 

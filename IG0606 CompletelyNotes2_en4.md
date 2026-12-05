@@ -30,2175 +30,2089 @@ Each chapter follows the structure: **Concept Definition → Formula Derivation 
 
 ---
 
-# Chapter 5: Functions (Linear, Cubic, Exponential, Logarithmic)
+# Chapter 4: Equations and Inequalities (Graphical Methods)
 
-## Syllabus Mapping
+## Introduction
 
-This chapter covers all content from **Topic 1: Functions** and **Topic 6: Logarithmic and Exponential Functions** of the IGCSE 0606 Additional Mathematics (2028–2030) syllabus.
+In previous chapters, we learned algebraic methods for solving equations and inequalities — factorisation, the quadratic formula, completing the square, etc. However, many equations and inequalities are difficult to handle purely algebraically, especially those involving absolute values, cubic polynomials, and complex substitutions. **Graphical methods** provide a powerful alternative approach: using the visual representation of functions to intuitively understand the solutions of equations and the solution sets of inequalities. Graphical methods do not always give exact values, but they help us quickly grasp the overall structure of the solution and provide geometric intuition for algebraic operations.
 
-| Syllabus Ref | Corresponding Section |
-|---------|---------|
-| **1.1** Understand functions (including vertical line test), domain, range, one-one (horizontal line test), many-one, inverse functions, composite functions; explain whether a relation is a function | §4.1, §4.4 |
-| **1.2** Find the domain and range of functions (including inverse and composite functions); understand domain restrictions for the existence of inverse/composite functions; understand $\text{Domain}(gf) \subseteq \text{Domain}(f)$, $\text{Range}(gf) \subseteq \text{Range}(g)$ | §4.1, §4.4 |
-| **1.3** Recognise and use function notation: $f(x)$, $f:x \mapsto$, $f^{-1}(x)$, $fg(x)$, $f^2(x)$ ($f^2$ not used for trigonometric functions) | §4.1 |
-| **1.4** Understand the relationship between $y=f(x)$ and $y=|f(x)|$, where $f(x)$ can be linear, quadratic, cubic or trigonometric (of the form $a\sin bx+c$, $a\cos bx+c$, $a\tan bx+c$) | §4.5 |
-| **1.5** Explain in words why a given function does not have an inverse | §4.4 |
-| **1.6** Find the inverse of a one-one function (e.g., inverse of $f(x)=e^{2x}$ is $\frac12\ln x$) | §4.4 |
-| **1.7** Construct and use composite functions, understanding that $fg$ is generally not equal to $gf$ | §4.4 |
-| **1.8** Sketch the relationship between a function and its inverse being symmetrical about $y=x$ | §4.4 |
-| **6.1** Know and use the properties and graphs of logarithmic and exponential functions (including $\ln x$ and $e^x$, asymptotes) | §4.3 |
-| **6.2** Know and use the laws of logarithms (including the change of base formula) | §4.3 |
-| **6.3** Solve equations of the form $a^x = b$ | §4.3 |
-
-> **Learning path**: §4.1 (Conceptual foundations) → §4.2 (Linear and cubic) → §4.3 (Exponential and logarithmic) → §4.4 (Inverse and composite) → §4.5 (Absolute value graphs) → Practice problems
+In this chapter, we will integrate knowledge from previous chapters — particularly the **discriminant and factorisation from Chapter 3 (Quadratic Functions)**, **absolute value function graphs from Chapter 4 (Functions)**, and **differentiation tools from Chapter 5 (Differentiation)** — to systematically handle five types of problems: absolute value equations, absolute value inequalities, substitution to reduce to quadratic equations, cubic polynomial graphs and inequalities, and graphical solutions of simultaneous equations.
 
 ---
 
-## 5.1 Fundamental Concepts of Functions
+## Syllabus Mapping (Cambridge IGCSE Additional Mathematics 0606, 2028–2030)
 
-### 5.1.1 What is a Function?
-
-A function is a special type of relation: it maps **each** input value $x$ in the **domain** to **exactly one** output value $y = f(x)$. We say $y$ is the **image** of $x$.
-
-$$
-f: D \to \mathbb{R}, \quad x \mapsto f(x)
-$$
-
-where $D$ is the domain, and the **range (image set)** is the set of all possible output values $f(x)$.
-
-**Required condition for a function**: For every $x$ in the domain, there must be one and only one corresponding $y$. This is the **vertical line test** — any vertical line intersects the graph of a function at most once.
-
-**How to explain whether a relation is a function** (Syllabus 1.1):
-
-For each value of $x$ in the domain, the relation gives exactly one value of $y$.
-
-- $y = x^2$ **is** a function: each $x$ corresponds to exactly one $y$.
-- $x = y^2$ **is not** a function: e.g., when $x=4$, $y$ can be $2$ or $-2$, one $x$ corresponds to two $y$'s.
-- $y = \pm\sqrt{x}$ **is not** a function: each positive $x$ corresponds to two $y$ values.
-
-### 5.1.2 One–One (Injective) and Many–One Functions
-
-- **One–one function (injective)**: Different $x$ values in the domain correspond to different $y$ values. That is: if $x_1 \neq x_2$, then $f(x_1) \neq f(x_2)$. Test method — **horizontal line test**: any horizontal line intersects the graph at most once.
-
-- **Many–one function**: Different $x$ values can correspond to the same $y$ value. For example $f(x) = x^2$, $f(2) = f(-2) = 4$. The horizontal line $y=4$ intersects the graph at two points.
-
-> ⚠️ **Only one–one functions have inverses**. This is because the inverse function needs to uniquely map each output value back to an input value — if the original function is many–one, the inverse would be one–many, which violates the definition of a function.
-
-### 5.1.3 Function Notation
-
-Function notation used in IGCSE 0606 includes:
-
-- **$f(x)$**: The most common notation, e.g., $f(x) = 2e^x$
-- **$f: x \mapsto$**: Mapping notation, e.g., $f: x \mapsto \lg x$, meaning "$f$ maps $x$ to $\lg x$"
-- **$f^{-1}(x)$**: Inverse function notation
-- **$fg(x)$**: Composite function notation, $fg(x) = f(g(x))$
-- **$f^2(x)$**: Denotes $f(f(x))$, i.e., $f$ composed with itself
-
-> ⚠️ **Important**: The notation $f^2(x)$ **does not apply to trigonometric functions**. For example, $\sin^2 x$ means $(\sin x)^2$, not $\sin(\sin x)$.
-
-### 5.1.4 Finding Domain and Range
-
-Restrictions to consider when finding the domain:
-
-1. **Denominator not zero**: $f(x) = \dfrac{1}{g(x)} \Rightarrow g(x) \neq 0$
-2. **Even root radicand non-negative**: $f(x) = \sqrt{g(x)} \Rightarrow g(x) \geq 0$
-3. **Logarithm argument positive**: $f(x) = \log_a(g(x)) \Rightarrow g(x) > 0$
-
-**Methods for finding range**:
-
-**Method 1 — Completing the square** (for quadratic functions):
-Write $f(x) = ax^2 + bx + c$ in the form $a(x-h)^2 + k$.
-- If $a > 0$, minimum is $k$, range is $[k, \infty)$
-- If $a < 0$, maximum is $k$, range is $(-\infty, k]$
-
-**Method 2 — Observation** (for monotonic functions):
-If the function is strictly increasing or decreasing on its domain, the range is the interval between the function values at the endpoints.
-
-**Method 3 — Inverse function method**:
-If the function has an inverse, the range of the original function equals the domain of the inverse.
+| Syllabus Ref | Content | Corresponding Section |
+|---------|------|---------|
+| 4.1 | Solve equations of the form $|ax+b| = c \;(c \ge 0)$, $|ax+b| = cx+d$, $|ax+b| = |cx+d|$, $|ax^2+bx+c| = d$ (algebraic or graphical methods) | 6.1 |
+| 4.2 | Solve inequalities of the form $k|ax+b| > c\;(c\ge0)$, $k|ax+b| \le c\;(c>0)$, $k|ax+b| \le |cx+d|\;(k>0)$, $|ax+b| \le cx+d$, $|ax^2+bx+c| > d$, $|ax^2+bx+c| \le d$ | 6.2 |
+| 4.3 | Construct and solve quadratic equations using substitution | 6.3 |
+| 4.4 | Sketch graphs of cubic polynomials (products of three linear factors) and their absolute values | 6.4 |
+| 4.5 | Solve cubic inequalities of the form $f(x) \ge d$, $f(x) > d$, $f(x) \le d$, $f(x) < d$ using graphical methods | 6.4 |
+| 5.1 | Solve simultaneous linear equations in two variables by elimination or substitution | 6.5 |
 
 ---
 
-### Worked Examples 4.1 (Domain and Range)
+## Prerequisite Knowledge: Sets and Interval Notation
 
-**Example 1** (Basic — root and denominator): Find the domain of $f(x) = \sqrt{x-2} + \dfrac{1}{x-3}$.
+> When solving inequalities, we usually use **intervals** or **sets** to express the solution set. This section reviews basic set notation and interval representation, which form the foundation for all content in this chapter.
+
+### Basic Concepts of Sets
+
+A **set** is a collection of distinct, well-defined objects. The objects in a set are called **elements**.
+
+- $a \in A$: $a$ belongs to set $A$ ($a$ is an element of $A$)
+- $a \notin A$: $a$ does not belong to set $A$
+
+**Common number sets**:
+
+- $\mathbb{N} = \{1, 2, 3, 4, \dots\}$: Natural numbers
+- $\mathbb{Z} = \{\dots, -2, -1, 0, 1, 2, \dots\}$: Integers
+- $\mathbb{Q}$: Rational numbers (numbers that can be expressed as fractions)
+- $\mathbb{R}$: Real numbers (including rational and irrational numbers)
+- $\mathbb{R}^+$: Positive real numbers
+- $\emptyset$: Empty set (a set containing no elements)
+
+**Representation of sets**:
+
+**Roster form**: $A = \{1, 2, 3, 4, 5\}$
+
+**Set-builder form**: $A = \{x \mid x \text{ is an integer greater than 0 and less than 6}\}$, or more generally $A = \{x \in \mathbb{R} \mid x^2 < 4\}$ (representing all real numbers $x$ satisfying $x^2 < 4$).
+
+### Interval Notation
+
+An interval is a subset of the real numbers, represented by a continuous segment on the number line.
+
+| Type | Inequality | Interval Notation | Number Line |
+|---------|-----------|---------|---------|
+| Closed interval | $a \le x \le b$ | $[a, b]$ | Solid dots at both ends |
+| Open interval | $a < x < b$ | $(a, b)$ | Open dots at both ends |
+| Left-closed right-open | $a \le x < b$ | $[a, b)$ | Solid left, open right |
+| Left-open right-closed | $a < x \le b$ | $(a, b]$ | Open left, solid right |
+| Infinite interval | $x \ge a$ | $[a, \infty)$ | Extends rightward |
+| Infinite interval | $x > a$ | $(a, \infty)$ | Extends rightward |
+| Infinite interval | $x \le b$ | $(-\infty, b]$ | Extends leftward |
+| Infinite interval | $x < b$ | $(-\infty, b)$ | Extends leftward |
+| All real numbers | $x \in \mathbb{R}$ | $(-\infty, \infty)$ | Entire number line |
+
+> ⚠️ **Note**: $\infty$ (infinity) is not a number but a concept representing "unbounded extension." Therefore the end involving $\infty$ is always written with a round bracket (open interval).
+
+### Set Operations
+
+**Union** $A \cup B = \{x \mid x \in A \text{ or } x \in B\}$: All elements belonging to $A$ **or** $B$.
+
+**Intersection** $A \cap B = \{x \mid x \in A \text{ and } x \in B\}$: All elements belonging to both $A$ **and** $B$.
+
+**Example**: Let $A = \{x \mid x < 1\}$, $B = \{x \mid x \ge -2\}$.
+
+- $A \cap B = \{x \mid -2 \le x < 1\} = [-2, 1)$
+- $A \cup B = \mathbb{R} = (-\infty, \infty)$
+
+**Example**: Solving $x^2 - 5x + 6 > 0$ gives $x < 2$ or $x > 3$, with solution set expressed in interval notation as $(-\infty, 2) \cup (3, \infty)$. Here $\cup$ represents the "union" of the two intervals — $x$ can satisfy either one.
+
+---
+
+## 4.1 Absolute Value Equations
+
+### 4.1.1 Definition and Geometric Meaning of Absolute Value
+
+Geometrically, the absolute value $|A|$ represents the **distance** from point $A$ to the origin on the number line. Algebraically, it is defined as:
+
+$$
+|x| = \begin{cases}
+x, & x \ge 0 \\
+-x, & x < 0
+\end{cases}
+$$
+
+Important properties of absolute value:
+- $|A| \ge 0$ for all real numbers $A$
+- $|A|^2 = A^2$
+- $|AB| = |A| \cdot |B|$
+- $\left|\dfrac{A}{B}\right| = \dfrac{|A|}{|B|}$ ($B \neq 0$)
+
+The core idea behind solving absolute value equations is **removing the absolute value sign**, usually achieved through case analysis or squaring both sides.
+
+### 4.1.2 Type $|ax + b| = c \quad (c \ge 0)$
+
+This is the simplest absolute value equation. By definition, $|ax + b| = c$ is equivalent to:
+
+$$
+ax + b = c \quad \text{or} \quad ax + b = -c
+$$
+
+---
+
+**Example 1**: Solve $|3x - 7| = 5$.
 
 **Solution**:
 
-**Step 1** (root condition): $x-2 \geq 0 \Rightarrow x \geq 2$.
+$$
+3x - 7 = 5 \quad \text{or} \quad 3x - 7 = -5
+$$
 
-**Step 2** (denominator condition): $x-3 \neq 0 \Rightarrow x \neq 3$.
+$$
+3x = 12 \quad \text{or} \quad 3x = 2
+$$
 
-**Step 3** (intersection): Domain is $[2, 3) \cup (3, \infty)$.
+$$
+x = 4 \quad \text{or} \quad x = \frac{2}{3}
+$$
+
+Verification: $|3(4) - 7| = |12 - 7| = 5$ ✓, $|3(\frac{2}{3}) - 7| = |2 - 7| = 5$ ✓.
 
 ---
 
-**Example 2** (Composite — separating constant to find range): Function $f(x) = \dfrac{2x+1}{x-1}$, $x \neq 1$.
-
-(i) Find the range;
-(ii) Determine whether $f$ is one–one.
+**Example 2**: Solve $|5 - 2x| = 9$.
 
 **Solution**:
 
-(i) **Separate the constant**: Rewrite the numerator in terms of the denominator.
-
 $$
-f(x) = \frac{2x+1}{x-1} = \frac{2(x-1) + 3}{x-1}
+5 - 2x = 9 \quad \text{or} \quad 5 - 2x = -9
 $$
 
-The idea: the denominator is $x-1$, we want $x-1$ in the numerator to simplify. Write $2x$ as $2(x-1) + 2$, plus the $1$ from the original numerator, giving $2(x-1) + 3$.
-
-Continuing:
-
 $$
-f(x) = \frac{2(x-1)}{x-1} + \frac{3}{x-1} = 2 + \frac{3}{x-1}
+-2x = 4 \quad \text{or} \quad -2x = -14
 $$
 
-Since $\dfrac{3}{x-1} \neq 0$ for all $x \neq 1$, $f(x)$ can never equal $2$.
-
-**Range is $\mathbb{R} \setminus \{2\}$**.
-
-(ii) Check one–one: Suppose $f(a) = f(b)$:
-
 $$
-2 + \frac{3}{a-1} = 2 + \frac{3}{b-1}
+x = -2 \quad \text{or} \quad x = 7
 $$
 
-Subtract 2 from both sides:
-
-$$
-\frac{3}{a-1} = \frac{3}{b-1}
-$$
-
-Take reciprocals: $a-1 = b-1 \Rightarrow a = b$.
-
-Therefore $f$ is one–one. Geometrically, $y = 2 + \dfrac{3}{x-1}$ is a reciprocal function after translation; each horizontal line (except $y=2$) intersects exactly once.
+Verification: $|5 - 2(-2)| = |5 + 4| = 9$ ✓, $|5 - 2(7)| = |5 - 14| = 9$ ✓.
 
 ---
 
-**Example 3** (Semi-circular range): Given $f(x) = \sqrt{4 - x^2}$.
-
-(i) Find the domain and range;
-(ii) Determine whether $f$ has an inverse.
+**Example 3**: Solve $|4x + 3| = 0$.
 
 **Solution**:
 
-(i) **Domain**: $4 - x^2 \geq 0 \Rightarrow x^2 \leq 4 \Rightarrow -2 \leq x \leq 2$. Domain is $[-2, 2]$.
+$$
+4x + 3 = 0
+$$
 
-**Range**: Let $y = \sqrt{4 - x^2}$, then $y \geq 0$ and $y^2 = 4 - x^2$, i.e., $x^2 + y^2 = 4$ ($y \geq 0$).
+$$
+x = -\frac{3}{4}
+$$
 
-This is the **upper semicircle** with centre at the origin and radius $2$. The minimum $y$ occurs at $x = \pm 2$, $y = 0$; the maximum occurs at $x = 0$, $y = 2$. Therefore the range is $[0, 2]$.
-
-(ii) $f$ is not one–one because e.g., $f(-1) = f(1) = \sqrt{3}$. The horizontal line $y = \sqrt{3}$ intersects the upper semicircle at $(\pm 1, \sqrt{3})$, two points. Therefore $f$ has no inverse.
-
-> However, if we restrict the domain to $x \in [0, 2]$, $f$ becomes one–one, and its inverse is $f^{-1}(x) = \sqrt{4 - x^2}$ (domain $[0, 2]$).
+Note: When $c = 0$, there is only one solution, because $4x + 3$ equals both $0$ and $-0$ (the same). Verification: $|4(-\frac{3}{4}) + 3| = |-3 + 3| = 0$ ✓.
 
 ---
 
-**Example 4** (Logarithm and fraction composite domain): Find the domain of $f(x) = \ln(3x - 6) + \dfrac{1}{\sqrt{8 - 2x}}$.
+### 4.1.3 Type $|ax + b| = cx + d$
+
+When the right-hand side also contains a variable, we cannot simply split into two equations — we must ensure the right-hand side is non-negative (absolute value is always non-negative, so the right-hand side must also be non-negative).
+
+**Method 1: Case analysis** (based on the sign of $ax + b$).
+
+**Method 2: Squaring both sides** to obtain a quadratic equation, then checking the solutions.
+
+---
+
+**Example 4**: Solve $|2x - 3| = x + 1$.
+
+**Solution (Case analysis)**:
+
+**Case 1**: $2x - 3 \ge 0$, i.e., $x \ge \frac{3}{2}$.
+Then $|2x - 3| = 2x - 3$, and the equation becomes:
+
+$$
+2x - 3 = x + 1 \Rightarrow x = 4
+$$
+
+Check the condition: $4 \ge \frac{3}{2}$ ✓.
+
+**Case 2**: $2x - 3 < 0$, i.e., $x < \frac{3}{2}$.
+Then $|2x - 3| = -(2x - 3) = -2x + 3$, and the equation becomes:
+
+$$
+-2x + 3 = x + 1 \Rightarrow -3x = -2 \Rightarrow x = \frac{2}{3}
+$$
+
+Check the condition: $\frac{2}{3} < \frac{3}{2}$ ✓.
+
+Therefore the solutions are $x = 4$ and $x = \frac{2}{3}$.
+
+**Solution (Squaring and checking)**:
+
+Square both sides: $(2x - 3)^2 = (x + 1)^2$
+
+$$
+4x^2 - 12x + 9 = x^2 + 2x + 1
+$$
+
+$$
+3x^2 - 14x + 8 = 0
+$$
+
+$$
+(3x - 2)(x - 4) = 0
+$$
+
+$$
+x = \frac{2}{3} \quad \text{or} \quad x = 4
+$$
+
+Verification: For $x = 4$, the right-hand side $4 + 1 = 5 > 0$ ✓; for $x = \frac{2}{3}$, the right-hand side $\frac{2}{3} + 1 = \frac{5}{3} > 0$ ✓. Both solutions are valid.
+
+---
+
+**Example 5**: Solve $|x + 2| = 2x - 1$.
 
 **Solution**:
 
-**Condition 1** (logarithm argument > 0): $3x - 6 > 0 \Rightarrow x > 2$.
+**Case 1**: $x + 2 \ge 0$, i.e., $x \ge -2$.
 
-**Condition 2** (denominator radicand > 0 — since denominator cannot be zero and the root is in the denominator): $8 - 2x > 0 \Rightarrow x < 4$.
+$$
+x + 2 = 2x - 1 \Rightarrow 3 = x \Rightarrow x = 3
+$$
 
-**Intersection**: $x > 2$ and $x < 4$, i.e., $(2, 4)$.
+Check: $3 \ge -2$ ✓. Verify the right-hand side: $2(3) - 1 = 5 > 0$ ✓.
+
+**Case 2**: $x + 2 < 0$, i.e., $x < -2$.
+
+$$
+-(x + 2) = 2x - 1 \Rightarrow -x - 2 = 2x - 1 \Rightarrow -1 = 3x \Rightarrow x = -\frac{1}{3}
+$$
+
+Check the condition: $-\frac{1}{3} < -2$? No! $-\frac{1}{3} > -2$, so this solution is invalid.
+
+Therefore the only solution is $x = 3$.
 
 ---
 
-**Example 5** (Determining whether a relation is a function — Syllabus 1.1 requirement): Determine whether each relation is a function, and explain why.
-
-(i) $y = \pm \sqrt{x}$, $x \geq 0$
-(ii) $y = x^3 - 2x + 1$
-(iii) $x^2 + y^2 = 25$
+**Example 6**: Solve $|3x + 1| = 2 - x$.
 
 **Solution**:
 
-(i) **Not a function**. For the same $x$ (e.g., $x=4$), the relation gives two $y$ values: $y = 2$ and $y = -2$. This violates the definition that **each input corresponds to exactly one output**. The vertical line $x=4$ intersects the graph at two points.
+**Case 1**: $3x + 1 \ge 0$, i.e., $x \ge -\frac{1}{3}$.
 
-(ii) **Is a function**. For every real number $x$, $x^3 - 2x + 1$ computes exactly one real number $y$. The vertical line test passes at every $x$.
+$$
+3x + 1 = 2 - x \Rightarrow 4x = 1 \Rightarrow x = \frac{1}{4}
+$$
 
-(iii) **Not a function**. For example, when $x=0$, $y^2 = 25 \Rightarrow y = \pm 5$, one $x$ corresponds to two $y$ values. The vertical line $x=0$ intersects the circle at $(0,5)$ and $(0,-5)$, two points.
+Check: $\frac{1}{4} \ge -\frac{1}{3}$ ✓. Right-hand side: $2 - \frac{1}{4} = \frac{7}{4} > 0$ ✓.
+
+**Case 2**: $3x + 1 < 0$, i.e., $x < -\frac{1}{3}$.
+
+$$
+-(3x + 1) = 2 - x \Rightarrow -3x - 1 = 2 - x \Rightarrow -2x = 3 \Rightarrow x = -\frac{3}{2}
+$$
+
+Check: $-\frac{3}{2} < -\frac{1}{3}$ ✓. Right-hand side: $2 - (-\frac{3}{2}) = \frac{7}{2} > 0$ ✓.
+
+Therefore the solutions are $x = \frac{1}{4}$ and $x = -\frac{3}{2}$.
 
 ---
 
-## 5.2 Linear Functions and Cubic Functions
+### 4.1.4 Type $|ax + b| = |cx + d|$
 
-### 5.2.1 Linear Functions $f(x) = mx + c$
-
-Linear functions are the simplest type of function. Their graph is a straight line.
-
-**Geometric meaning of slope $m$**: For each $1$ unit increase in $x$, $y$ increases by $m$ units. If $m > 0$, the line slopes upward to the right; $m < 0$, slopes downward to the right; $m = 0$, horizontal line.
-
-**Intercept $c$**: The $y$-coordinate of the point where the line crosses the $y$-axis, i.e., the value of $f(0)$.
-
-**Rate of change characteristic**: The rate of change of a linear function is **constant** — at any point, the instantaneous rate of change equals $m$. This is the most important property that distinguishes linear functions from other types.
-
-Finding slope from two points $(x_1, y_1)$ and $(x_2, y_2)$:
+When two absolute values are equal, it means the two expressions are either equal or opposites. No case analysis conditions are needed.
 
 $$
-m = \frac{y_2 - y_1}{x_2 - x_1}
+|ax + b| = |cx + d| \quad \Longleftrightarrow \quad ax + b = cx + d \quad \text{or} \quad ax + b = -(cx + d)
 $$
-
-The reasoning: the vertical change between the two points is $y_2 - y_1$, the horizontal change is $x_2 - x_1$, and the slope is the "rise over run."
-
-**Point-slope form**: The equation of a line through point $(x_0, y_0)$ with slope $m$ is:
-
-$$
-y - y_0 = m(x - x_0)
-$$
-
-### 5.2.2 Cubic Functions $f(x) = ax^3 + bx^2 + cx + d$ ($a \neq 0$)
-
-The graph of a cubic function has an S-shape (or inverted S-shape). Its derivative $f'(x) = 3ax^2 + 2bx + c$ is a quadratic function, which may have two zeros (corresponding to local extreme points), or only one, or no real zeros.
-
-**Two basic forms of cubic functions**:
-
-1. **Product of three linear factors**: $f(x) = a(x - p)(x - q)(x - r)$, intersecting the $x$-axis at $x = p, q, r$.
-2. **Product of one linear factor and one quadratic factor**: $f(x) = (x - p)(Ax^2 + Bx + C)$, which may have only one real root.
-
-**End behaviour (leading term test)**:
-- If $a > 0$: as $x \to -\infty$, $f(x) \to -\infty$; as $x \to \infty$, $f(x) \to \infty$.
-- If $a < 0$: as $x \to -\infty$, $f(x) \to \infty$; as $x \to \infty$, $f(x) \to -\infty$.
 
 ---
 
-### Worked Examples 4.2 (Linear and Cubic Functions)
-
-**Example 1** (Linear function parameter finding): Line $L$ passes through points $A(2, 5)$ and $B(4, 11)$.
-
-(i) Find the equation of $L$;
-(ii) Find the $x$-intercept and $y$-intercept of $L$.
+**Example 7**: Solve $|2x + 5| = |x - 3|$.
 
 **Solution**:
 
-(i) **Find the slope**:
-
 $$
-m = \frac{11 - 5}{4 - 2} = \frac{6}{2} = 3
+2x + 5 = x - 3 \quad \text{or} \quad 2x + 5 = -(x - 3)
 $$
 
-**Write the equation**: Using point-slope form with $A(2, 5)$:
+**Equation 1**: $2x + 5 = x - 3 \Rightarrow x = -8$
 
-$$
-y - 5 = 3(x - 2)
-$$
+**Equation 2**: $2x + 5 = -x + 3 \Rightarrow 3x = -2 \Rightarrow x = -\frac{2}{3}$
 
-Simplifying:
+Therefore the solutions are $x = -8$ and $x = -\frac{2}{3}$.
 
-$$
-y - 5 = 3x - 6 \Rightarrow y = 3x - 1
-$$
-
-(ii) **$y$-intercept**: Set $x = 0$, $y = 3(0) - 1 = -1$, i.e., $(0, -1)$.
-
-**$x$-intercept**: Set $y = 0$, $0 = 3x - 1 \Rightarrow x = \dfrac{1}{3}$, i.e., $\left(\dfrac{1}{3}, 0\right)$.
+Verification: $|2(-8) + 5| = |-11| = 11$, $|(-8) - 3| = |-11| = 11$ ✓.
+$|2(-\frac{2}{3}) + 5| = |-\frac{4}{3} + 5| = |\frac{11}{3}| = \frac{11}{3}$, $|-\frac{2}{3} - 3| = |-\frac{11}{3}| = \frac{11}{3}$ ✓.
 
 ---
 
-**Example 2** (Cubic function graph and extreme values): Given $f(x) = x^3 - 3x^2 + 2$.
-
-(i) Find $f'(x)$ and solve $f'(x) = 0$;
-(ii) Determine the type of stationary points;
-(iii) Find the intercepts of $f$ with the coordinate axes.
+**Example 8**: Solve $|5x - 2| = |3x + 4|$.
 
 **Solution**:
 
-(i) **Differentiate**:
-
 $$
-f'(x) = \frac{d}{dx}(x^3) - \frac{d}{dx}(3x^2) + \frac{d}{dx}(2) = 3x^2 - 6x
+5x - 2 = 3x + 4 \quad \text{or} \quad 5x - 2 = -(3x + 4)
 $$
 
-Factorise: $f'(x) = 3x(x - 2)$.
+**Equation 1**: $5x - 2 = 3x + 4 \Rightarrow 2x = 6 \Rightarrow x = 3$
 
-Set $f'(x) = 0$: $3x(x-2) = 0$, giving $x = 0$ or $x = 2$.
+**Equation 2**: $5x - 2 = -3x - 4 \Rightarrow 8x = -2 \Rightarrow x = -\frac{1}{4}$
 
-(ii) Use the first derivative sign test to check monotonicity around each stationary point:
-
-**At $x = 0$**:
-- Take $x = -1$ (to the left): $f'(-1) = 3(-1)(-3) = 9 > 0$, increasing
-- Take $x = 1$ (to the right): $f'(1) = 3(1)(-1) = -3 < 0$, decreasing
-- Left to right: increasing → decreasing → **local maximum**. $f(0) = 2$.
-
-**At $x = 2$**:
-- Take $x = 1$ (to the left): $f'(1) = -3 < 0$, decreasing
-- Take $x = 3$ (to the right): $f'(3) = 3(3)(1) = 9 > 0$, increasing
-- Left to right: decreasing → increasing → **local minimum**. $f(2) = 8 - 12 + 2 = -2$.
-
-(iii) **$y$-intercept**: $f(0) = 2$, i.e., $(0, 2)$.
-
-**$x$-intercept**: Solve $x^3 - 3x^2 + 2 = 0$.
-
-Try rational roots. Test $x = 1$: $f(1) = 1 - 3 + 2 = 0$, so $x-1$ is a factor.
-
-Factorise by synthetic division:
-
-$$
-\begin{array}{c|ccc}
-1 & 1 & -3 & 0 & 2 \\
-  &   & 1  & -2 & -2 \\
-\hline
-  & 1 & -2 & -2 & 0
-\end{array}
-$$
-
-The quotient is $x^2 - 2x - 2$. Use the quadratic formula:
-
-$$
-x = \frac{2 \pm \sqrt{4 - 4(1)(-2)}}{2(1)} = \frac{2 \pm \sqrt{4 + 8}}{2} = \frac{2 \pm \sqrt{12}}{2} = \frac{2 \pm 2\sqrt{3}}{2} = 1 \pm \sqrt{3}
-$$
-
-Three $x$-intercepts: $x = 1$, $x = 1 + \sqrt{3}$, $x = 1 - \sqrt{3}$.
+Therefore the solutions are $x = 3$ and $x = -\frac{1}{4}$.
 
 ---
 
-**Example 3** (Sign analysis and inequalities of cubic functions): Given $f(x) = (x+2)(x-1)(x-3)$.
-
-(i) Find the solutions of $f(x) = 0$;
-(ii) Solve $f(x) > 0$;
-(iii) Sketch the graph of $y = f(x)$.
+**Example 9**: Solve $|x + 1| = |2x - 5|$.
 
 **Solution**:
 
-(i) Set each linear factor to zero: $x = -2$, $x = 1$, $x = 3$.
+$$
+x + 1 = 2x - 5 \quad \text{or} \quad x + 1 = -(2x - 5)
+$$
 
-(ii) Divide the real number line into four intervals using the three zeros. Pick a test point in each interval, determine the sign of each factor, and multiply the three signs to get the sign of $f(x)$:
+**Equation 1**: $x + 1 = 2x - 5 \Rightarrow 6 = x \Rightarrow x = 6$
 
-| Interval | Test point | $(x+2)$ | $(x-1)$ | $(x-3)$ | Product sign |
-|------|--------|---------|---------|---------|---------|
-| $x < -2$ | $x = -3$ | $-1$ (negative) | $-4$ (negative) | $-6$ (negative) | neg × neg × neg = **negative** |
-| $-2 < x < 1$ | $x = 0$ | $2$ (positive) | $-1$ (negative) | $-3$ (negative) | pos × neg × neg = **positive** |
-| $1 < x < 3$ | $x = 2$ | $4$ (positive) | $1$ (positive) | $-1$ (negative) | pos × pos × neg = **negative** |
-| $x > 3$ | $x = 4$ | $6$ (positive) | $3$ (positive) | $1$ (positive) | pos × pos × pos = **positive** |
+**Equation 2**: $x + 1 = -2x + 5 \Rightarrow 3x = 4 \Rightarrow x = \frac{4}{3}$
 
-Therefore $f(x) > 0$ for $-2 < x < 1$ or $x > 3$.
-
-(iii) Sketch key points:
-- $x$-intercepts: $(-2, 0)$, $(1, 0)$, $(3, 0)$
-- $y$-intercept: $f(0) = (2)(-1)(-3) = 6$
-- End behaviour: $a = 1 > 0$, so as $x \to -\infty$, $f \to -\infty$; as $x \to \infty$, $f \to \infty$
-- The graph crosses the $x$-axis at each of the three zeros
+Therefore the solutions are $x = 6$ and $x = \frac{4}{3}$.
 
 ---
 
-**Example 4** (Factor theorem and cubic factorisation): Given that $f(x) = x^3 + kx^2 - 4x - 4$ is exactly divisible by $x+1$, find $k$ and fully factorise $f(x)$.
+### 4.1.5 Type $|ax^2 + bx + c| = d$
+
+When the expression inside the absolute value is a quadratic function, the approach is the same: removing the absolute value gives two quadratic equations.
+
+---
+
+**Example 10**: Solve $|x^2 - 4x + 3| = 3$.
 
 **Solution**:
 
-**Step 1** (Apply the factor theorem): If $x+1$ is a factor, then $f(-1) = 0$.
-
 $$
-f(-1) = (-1)^3 + k(-1)^2 - 4(-1) - 4 = -1 + k + 4 - 4 = k - 1
+x^2 - 4x + 3 = 3 \quad \text{or} \quad x^2 - 4x + 3 = -3
 $$
 
-Set $f(-1) = 0$: $k - 1 = 0 \Rightarrow k = 1$.
+**Equation 1**: $x^2 - 4x = 0 \Rightarrow x(x - 4) = 0 \Rightarrow x = 0$ or $x = 4$
 
-**Step 2** (Synthetic division): $f(x) = x^3 + x^2 - 4x - 4$.
+**Equation 2**: $x^2 - 4x + 6 = 0$
 
-Divide by $(x+1)$:
+Discriminant $\Delta = (-4)^2 - 4(1)(6) = 16 - 24 = -8 < 0$, no real solutions.
 
-$$
-\begin{array}{c|ccc}
--1 & 1 & 1 & -4 & -4 \\
-   &   & -1 & 0 & 4 \\
-\hline
-   & 1 & 0 & -4 & 0
-\end{array}
-$$
-
-The quotient is $x^2 - 4 = (x-2)(x+2)$.
-
-**Step 3** (Write the complete factorisation):
-
-$$
-f(x) = (x+1)(x-2)(x+2)
-$$
+Therefore the solutions are $x = 0$ and $x = 4$.
 
 ---
 
-## 5.3 Exponential Functions and Logarithmic Functions
-
-> **Prerequisite Knowledge**: If you are already familiar with exponential operations (e.g., $2^3 = 8$) and logarithms (e.g., $\log_2 8 = 3$), you can skip ahead directly to §4.3.1. If this is your first encounter, the following content will help you build an intuitive understanding.
-
-**Exponents** and **logarithms** are like a pair of "opposites" — one asks "what is the result?", the other asks "how many times was it used?"
-
----
-
-**🔢 Exponents — Repeated Multiplication**
-
-The exponential operation $a^n$ means "multiply $a$ by itself $n$ times":
-
-$$
-2^3 = 2 \times 2 \times 2 = 8
-$$
-
-Here $a$ is called the **base**, $n$ is called the **exponent**, and the result $8$ is called the **power**.
-
-A classic example of **exponential growth**: fold a sheet of paper once and it becomes 2 layers, fold twice and it becomes 4 layers. After $x$ folds, the number of layers is $2^x$. This is why exponential growth is so astonishing — after 10 folds, it exceeds 1000 layers.
-
----
-
-**🔄 Logarithms — The "Reverse Operation" of Exponents**
-
-A logarithm answers: **"How many times must the base $a$ be multiplied to obtain $x$?"**
-
-$$
-\log_2 8 = 3 \quad\Longleftrightarrow\quad 2^3 = 8
-$$
-
-Read as: "the logarithm of $8$ to the base $2$ is $3$", meaning "$2$ needs to be multiplied $3$ times to get $8$".
-
-| Exponential form | Logarithmic form | How to read it |
-|:---|:---|:---|
-| $2^3 = 8$ | $\log_2 8 = 3$ | The logarithm of 8 to the base 2 is 3 |
-| $10^2 = 100$ | $\log_{10} 100 = 2$ | The logarithm of 100 to the base 10 is 2 |
-| $e^1 = e$ | $\ln e = 1$ | The natural logarithm of $e$ is 1 |
-
-**Key insight**: Exponents and logarithms are **inverse operations** — just like addition and subtraction, multiplication and division.
-
-$$
-\underbrace{2^3 = 8}_{\text{Exponential: given base and exponent, find the power}} \quad \Longleftrightarrow \quad \underbrace{\log_2 8 = 3}_{\text{Logarithm: given base and power, find the exponent}}
-$$
-
----
-
-**📊 Why Are They So Important?**
-
-Exponential functions describe processes that "grow faster and faster":
-- Bacterial reproduction (doubles every 20 minutes)
-- Compound interest (interest earning interest)
-- Radioactive decay (substance decreasing over time)
-
-Logarithmic functions "compress" this explosive growth into a readable scale:
-- The Richter scale for earthquakes ($\log$ scale)
-- Decibels for sound ($\log$ scale)
-- pH values ($\log$ scale)
-
----
-
-**🗺️ Learning Path for This Section**
-
-```
-Exponential function $a^x$         Logarithmic function $\log_a x$
-       ↓                                  ↑
-       ├── Basic properties ────────────┤ Mutually inverse
-       ├── Natural base $e$              └── Laws (product, quotient, power, change of base)
-       └── Graphs and asymptotes              └── Solving exponential equations $a^x = b$
-```
-
----
-
-### 5.3.1 Exponential Functions $f(x) = a^x$ ($a > 0$, $a \neq 1$)
-
-The core characteristic of an exponential function is that the rate of growth (or decay) is proportional to the function value itself.
-
-**Graph properties** (taking $a > 1$ as an example):
-- Domain: $\mathbb{R}$ (all real numbers)
-- Range: $(0, \infty)$ (always positive)
-- Always passes through $(0, 1)$, because $a^0 = 1$
-- When $a > 1$, the function is strictly increasing; when $0 < a < 1$, strictly decreasing
-- **Horizontal asymptote**: $y = 0$ (the $x$-axis). When $a > 1$, approaches $y=0$ as $x \to -\infty$; when $0 < a < 1$, approaches $y=0$ as $x \to \infty$
-
-**More general form**: $y = k e^{nx} + a$
-- Horizontal asymptote is $y = a$
-- $k$ controls vertical stretch and direction ($k > 0$ means the graph is above the asymptote, $k < 0$ means below)
-
-**Why is $e$ so important?**
-
-$$
-\frac{d}{dx}e^x = e^x
-$$
-
-$e^x$ is the **only function whose derivative equals itself**. For a general base $a$:
-
-$$
-\frac{d}{dx}a^x = a^x \ln a
-$$
-
-When $a = e$, $\ln e = 1$, and the derivative simplifies to $e^x$ itself.
-
-### 5.3.2 Detailed Derivation of the Natural Exponential Function $e^x$
-
-**Question**: Does there exist a number $e$ such that the derivative of $e^x$ equals $e^x$?
-
-Start from the general exponential function $f(x) = a^x$. By the definition of the derivative:
-
-$$
-f'(x) = \lim_{h \to 0} \frac{a^{x+h} - a^x}{h}
-$$
-
-**Step 1**: Factor out $a^x$:
-
-$$
-f'(x) = \lim_{h \to 0} \frac{a^x(a^h - 1)}{h} = a^x \cdot \lim_{h \to 0} \frac{a^h - 1}{h}
-$$
-
-**Step 2**: Denote $L(a) = \displaystyle\lim_{h \to 0} \frac{a^h - 1}{h}$. This limit depends on $a$. So:
-
-$$
-f'(x) = a^x \cdot L(a) = f(x) \cdot L(a)
-$$
-
-**Step 3**: We want $L(a) = 1$, so that $f'(x) = f(x)$. Solving $L(a) = 1$ numerically:
-
-| $a$ | $L(a) \approx \dfrac{a^{0.001} - 1}{0.001}$ |
-|-----|-------------------------------------------|
-| $2$ | $\approx 0.693$ |
-| $2.7$ | $\approx 0.993$ |
-| $2.71$ | $\approx 0.996$ |
-| $2.718$ | $\approx 0.999$ |
-| $2.71828$ | $\approx 1.000$ |
-
-This special number is $e \approx 2.71828$, which can also be defined as a limit:
-
-$$
-e = \lim_{n \to \infty} \left(1 + \frac{1}{n}\right)^n
-$$
-
-**Numerical verification**:
-- $n = 1$: $(1+1)^1 = 2$
-- $n = 10$: $(1.1)^{10} \approx 2.594$
-- $n = 100$: $(1.01)^{100} \approx 2.705$
-- $n = 10000$: $(1.0001)^{10000} \approx 2.718$
-
-### 5.3.3 Logarithmic Functions $f(x) = \log_a x$ ($a > 0$, $a \neq 1$)
-
-The logarithmic function is the **inverse** of the exponential function:
-
-$$
-y = \log_a x \iff a^y = x \quad (x > 0)
-$$
-
-**Graph properties** (taking $a > 1$ as an example):
-- Domain: $(0, \infty)$ (the argument must be positive)
-- Range: $\mathbb{R}$
-- Always passes through $(1, 0)$, because $\log_a 1 = 0$
-- When $a > 1$, the function is strictly increasing; when $0 < a < 1$, strictly decreasing
-- **Vertical asymptote**: $x = 0$ (the $y$-axis). When $a > 1$, as $x \to 0^+$, $\log_a x \to -\infty$
-
-**More general form**: $y = k \ln(ax + b)$
-- Vertical asymptote at $ax + b = 0$, i.e., $x = -\dfrac{b}{a}$
-- Domain is $x > -\dfrac{b}{a}$
-
-**Two important special bases**:
-- **Common logarithm** (base $10$): $\log_{10} x$, sometimes written as $\lg x$
-- **Natural logarithm** (base $e$): $\log_e x$, written as $\ln x$
-
-**Exponential and logarithmic functions are inverses of each other**:
-
-$$
-y = a^x \quad \stackrel{\text{inverse}}{\longleftrightarrow} \quad y = \log_a x
-$$
-
-**Derivation of symmetry**:
-Suppose point $(p, q)$ lies on $y = a^x$, then $q = a^p$.
-By the definition of the logarithm, $p = \log_a q$, so point $(q, p)$ lies on $y = \log_a x$.
-Point $(p, q)$ reflected across the line $y = x$ is exactly $(q, p)$ (because the coordinates are swapped).
-Therefore the graphs of the two functions are symmetrical about $y = x$.
-
-### 5.3.4 Detailed Derivation of Logarithmic Laws
-
-The essence of logarithm laws is **downgrading** the operation — multiplication becomes addition, division becomes subtraction, and exponents become coefficients.
-
-**Law 1 — Logarithm of a product**: $\log_a (MN) = \log_a M + \log_a N$
-
-*Derivation*:
-Let $\log_a M = x$, $\log_a N = y$.
-By definition of the logarithm: $a^x = M$, $a^y = N$.
-Then $MN = a^x \cdot a^y = a^{x+y}$.
-By the definition of the logarithm again: $\log_a (MN) = x + y = \log_a M + \log_a N$. $\square$
-
-**Law 2 — Logarithm of a quotient**: $\log_a \left(\dfrac{M}{N}\right) = \log_a M - \log_a N$
-
-*Derivation*:
-Let $\log_a M = x$, $\log_a N = y$.
-Then $\dfrac{M}{N} = \dfrac{a^x}{a^y} = a^{x-y}$.
-Therefore $\log_a \left(\dfrac{M}{N}\right) = x - y = \log_a M - \log_a N$. $\square$
-
-**Law 3 — Logarithm of a power**: $\log_a (M^k) = k \log_a M$
-
-*Derivation*:
-Let $\log_a M = x$, then $a^x = M$.
-Then $M^k = (a^x)^k = a^{kx}$.
-By definition: $\log_a (M^k) = kx = k \log_a M$. $\square$
-
-**Law 4 — Change of base formula**: $\log_a M = \dfrac{\log_b M}{\log_b a}$
-
-*Derivation*:
-Let $y = \log_a M$, then $a^y = M$.
-Take the logarithm to base $b$ of both sides:
-$\log_b (a^y) = \log_b M$
-$y \log_b a = \log_b M$
-$y = \dfrac{\log_b M}{\log_b a}$
-Therefore $\log_a M = \dfrac{\log_b M}{\log_b a}$. $\square$
-
-The two most common applications of the change of base formula:
-
-$$
-\log_a M = \frac{\log M}{\log a} \quad \text{(change to common logarithm)},
-\qquad
-\log_a M = \frac{\ln M}{\ln a} \quad \text{(change to natural logarithm)}
-$$
-
-**Inverse identities** (directly from the definition of inverse functions):
-
-$$
-a^{\log_a x} = x \quad (x > 0), \qquad \log_a (a^x) = x \quad (x \in \mathbb{R})
-$$
-
-### 5.3.5 Solving Exponential Equations $a^x = b$
-
-**Basic method**: Take logarithms of both sides, then use the power law to bring the exponent down as a coefficient.
-
-$$
-a^x = b \quad \Rightarrow \quad \ln(a^x) = \ln b \quad \Rightarrow \quad x \ln a = \ln b \quad \Rightarrow \quad x = \frac{\ln b}{\ln a}
-$$
-
-Common logarithms can also be used: $x = \dfrac{\log b}{\log a}$.
-
-> ⚠️ **Note**: The equation has a real solution only when $b > 0$. If $b \leq 0$, the equation $a^x = b$ has no real solution (since the range of the exponential function is $(0, \infty)$).
-
----
-
-### Worked Examples 4.3 (Exponential and Logarithmic Functions)
-
-**Example 1** (Logarithm simplification and evaluation): Simplify $\log_2 24 - \log_2 3 + \log_2 \dfrac{1}{2}$.
+**Example 11**: Solve $|2x^2 - 5x - 3| = 2$.
 
 **Solution**:
 
-**Step 1** (Use the quotient law to combine the first two terms):
-
 $$
-\log_2 24 - \log_2 3 = \log_2 \frac{24}{3} = \log_2 8
+2x^2 - 5x - 3 = 2 \quad \text{or} \quad 2x^2 - 5x - 3 = -2
 $$
 
-**Step 2** (Use the product law to continue):
+**Equation 1**: $2x^2 - 5x - 5 = 0$
 
 $$
-\log_2 8 + \log_2 \frac{1}{2} = \log_2 \left(8 \times \frac{1}{2}\right) = \log_2 4
+x = \frac{5 \pm \sqrt{25 - 4(2)(-5)}}{2(2)} = \frac{5 \pm \sqrt{25 + 40}}{4} = \frac{5 \pm \sqrt{65}}{4}
 $$
 
-**Step 3** (Evaluate): $\log_2 4 = 2$, because $2^2 = 4$.
+**Equation 2**: $2x^2 - 5x - 1 = 0$
 
-Therefore the value of the expression is $2$.
+$$
+x = \frac{5 \pm \sqrt{25 - 4(2)(-1)}}{4} = \frac{5 \pm \sqrt{25 + 8}}{4} = \frac{5 \pm \sqrt{33}}{4}
+$$
+
+Therefore there are four solutions: $x = \frac{5 \pm \sqrt{65}}{4}$ and $x = \frac{5 \pm \sqrt{33}}{4}$.
 
 ---
 
-**Example 2** (Change of base and logarithmic equations):
-
-(i) Express $\log_5 20$ in terms of natural logarithms and simplify;
-(ii) Solve $\log_2 (x+1) + \log_2 (x-1) = 3$.
+**Example 12**: Solve $|x^2 - 9| = 7$.
 
 **Solution**:
 
-(i) Using the change of base formula:
-
 $$
-\log_5 20 = \frac{\ln 20}{\ln 5}
+x^2 - 9 = 7 \quad \text{or} \quad x^2 - 9 = -7
 $$
 
-Factor $20 = 4 \times 5$, so $\ln 20 = \ln(4 \times 5) = \ln 4 + \ln 5 = \ln(2^2) + \ln 5 = 2\ln 2 + \ln 5$.
+**Equation 1**: $x^2 = 16 \Rightarrow x = \pm 4$
 
-Therefore:
+**Equation 2**: $x^2 = 2 \Rightarrow x = \pm \sqrt{2}$
 
-$$
-\log_5 20 = \frac{2\ln 2 + \ln 5}{\ln 5} = \frac{2\ln 2}{\ln 5} + 1
-$$
-
-(ii) **Step 1** (Combine the logarithms):
-
-$$
-\log_2[(x+1)(x-1)] = 3 \Rightarrow \log_2(x^2 - 1) = 3
-$$
-
-**Step 2** (Remove the logarithm — exponentiate both sides base $2$):
-
-$$
-x^2 - 1 = 2^3 = 8
-$$
-
-**Step 3** (Solve the quadratic):
-
-$$
-x^2 = 9 \Rightarrow x = \pm 3
-$$
-
-**Step 4** (Check the domain): The arguments of logarithms must be positive.
-
-$x+1 > 0 \Rightarrow x > -1$, $x-1 > 0 \Rightarrow x > 1$. Intersection gives $x > 1$.
-
-$x = 3 > 1$, valid. $x = -3$ does not satisfy $x > 1$, rejected.
-
-Therefore $x = 3$.
+Therefore the solutions are $x = 4, -4, \sqrt{2}, -\sqrt{2}$.
 
 ---
 
-**Example 3** (Solving exponential equations and exponential–logarithmic composites):
+## 4.2 Absolute Value Inequalities
 
-(i) Solve $3^{2x-1} = 7$, giving the result in terms of natural logarithms;
-(ii) Given $f(x) = \ln(e^{2x} + 1)$, find $f(0)$.
+The core idea of absolute value inequalities: **transform the absolute value inequality into a system of inequalities without absolute value**, then solve using the number line or graphs.
+
+### 4.2.1 Basic Types $|ax + b| > c$ and $|ax + b| \le c$
+
+**Core rules** ($c > 0$):
+
+$$
+|ax + b| > c \quad \Longleftrightarrow \quad ax + b < -c \quad \text{or} \quad ax + b > c
+$$
+
+$$
+|ax + b| \le c \quad \Longleftrightarrow \quad -c \le ax + b \le c
+$$
+
+> Memory aid: "**Greater than → outside, less than → middle**."
+
+For $k|ax + b| > c$ ($k > 0$, $c \ge 0$), first divide both sides by $k$ to get the standard form: $|ax + b| > \frac{c}{k}$.
+
+---
+
+**Example 1**: Solve $|2x - 5| > 3$.
 
 **Solution**:
 
-(i) Take natural logarithms of both sides:
+"Greater than → outside":
 
 $$
-\ln(3^{2x-1}) = \ln 7
+2x - 5 < -3 \quad \text{or} \quad 2x - 5 > 3
 $$
 
-Use the power law to bring the exponent down:
-
 $$
-(2x - 1)\ln 3 = \ln 7
+2x < 2 \quad \text{or} \quad 2x > 8
 $$
 
-Solve for $x$:
-
 $$
-2x - 1 = \frac{\ln 7}{\ln 3} \Rightarrow 2x = 1 + \frac{\ln 7}{\ln 3} \Rightarrow x = \frac{1}{2}\left(1 + \frac{\ln 7}{\ln 3}\right)
+x < 1 \quad \text{or} \quad x > 4
 $$
 
-(ii) Substitute $x = 0$:
+Solution set: $x \in (-\infty, 1) \cup (4, \infty)$.
+
+---
+
+**Example 2**: Solve $3|2x + 1| \le 15$.
+
+**Solution**:
+
+First divide by $3$: $|2x + 1| \le 5$
+
+"Less than → middle":
 
 $$
-f(0) = \ln(e^{0} + 1) = \ln(1 + 1) = \ln 2
+-5 \le 2x + 1 \le 5
+$$
+
+Left: $-5 \le 2x + 1 \Rightarrow -6 \le 2x \Rightarrow x \ge -3$
+Right: $2x + 1 \le 5 \Rightarrow 2x \le 4 \Rightarrow x \le 2$
+
+Therefore the solution set is $-3 \le x \le 2$, i.e., $x \in [-3, 2]$.
+
+---
+
+**Example 3**: Solve $2|4 - x| > 10$.
+
+**Solution**:
+
+Divide by $2$: $|4 - x| > 5$
+
+"Greater than → outside":
+
+$$
+4 - x < -5 \quad \text{or} \quad 4 - x > 5
+$$
+
+$$
+-x < -9 \quad \text{or} \quad -x > 1
+$$
+
+$$
+x > 9 \quad \text{or} \quad x < -1
+$$
+
+Solution set: $x \in (-\infty, -1) \cup (9, \infty)$.
+
+---
+
+### 4.2.2 Type $k|ax + b| \le |cx + d| \quad (k > 0)$
+
+When both sides have absolute values, the most reliable method is **squaring both sides**, using the property $|A|^2 = A^2$ to obtain an inequality without absolute values.
+
+---
+
+**Example 4**: Solve $|2x - 1| \le |x + 3|$.
+
+**Solution**:
+
+Square both sides (the inequality sign remains unchanged since both sides are non-negative):
+
+$$
+(2x - 1)^2 \le (x + 3)^2
+$$
+
+$$
+4x^2 - 4x + 1 \le x^2 + 6x + 9
+$$
+
+$$
+3x^2 - 10x - 8 \le 0
+$$
+
+Solve $3x^2 - 10x - 8 = 0$:
+
+$$
+x = \frac{10 \pm \sqrt{100 + 96}}{6} = \frac{10 \pm \sqrt{196}}{6} = \frac{10 \pm 14}{6}
+$$
+
+$$
+x = \frac{24}{6} = 4 \quad \text{or} \quad x = \frac{-4}{6} = -\frac{2}{3}
+$$
+
+The coefficient of $x^2$ is $3 > 0$, so the parabola opens upward, and $3x^2 - 10x - 8 \le 0$ is satisfied between the roots:
+
+$$
+-\frac{2}{3} \le x \le 4
+$$
+
+i.e., $x \in \left[-\frac{2}{3}, 4\right]$.
+
+---
+
+**Example 5**: Solve $2|x + 2| > |3x - 1|$.
+
+**Solution**:
+
+Square both sides:
+
+$$
+4(x + 2)^2 > (3x - 1)^2
+$$
+
+$$
+4(x^2 + 4x + 4) > 9x^2 - 6x + 1
+$$
+
+$$
+4x^2 + 16x + 16 > 9x^2 - 6x + 1
+$$
+
+$$
+0 > 5x^2 - 22x - 15
+$$
+
+$$
+5x^2 - 22x - 15 < 0
+$$
+
+Solve $5x^2 - 22x - 15 = 0$:
+
+$$
+x = \frac{22 \pm \sqrt{484 + 300}}{10} = \frac{22 \pm \sqrt{784}}{10} = \frac{22 \pm 28}{10}
+$$
+
+$$
+x = \frac{50}{10} = 5 \quad \text{or} \quad x = \frac{-6}{10} = -\frac{3}{5}
+$$
+
+The coefficient of $x^2$ is $5 > 0$, so the solution of $5x^2 - 22x - 15 < 0$ is:
+
+$$
+-\frac{3}{5} < x < 5
+$$
+
+i.e., $x \in \left(-\frac{3}{5}, 5\right)$.
+
+---
+
+**Example 6**: Solve $3|x - 1| \le 2|x + 2|$.
+
+**Solution**:
+
+Square both sides:
+
+$$
+9(x - 1)^2 \le 4(x + 2)^2
+$$
+
+$$
+9(x^2 - 2x + 1) \le 4(x^2 + 4x + 4)
+$$
+
+$$
+9x^2 - 18x + 9 \le 4x^2 + 16x + 16
+$$
+
+$$
+5x^2 - 34x - 7 \le 0
+$$
+
+Solve $5x^2 - 34x - 7 = 0$:
+
+$$
+x = \frac{34 \pm \sqrt{1156 + 140}}{10} = \frac{34 \pm \sqrt{1296}}{10} = \frac{34 \pm 36}{10}
+$$
+
+$$
+x = \frac{70}{10} = 7 \quad \text{or} \quad x = \frac{-2}{10} = -\frac{1}{5}
+$$
+
+The coefficient of $x^2$ is $5 > 0$, so the solution of $5x^2 - 34x - 7 \le 0$ is:
+
+$$
+-\frac{1}{5} \le x \le 7
+$$
+
+i.e., $x \in \left[-\frac{1}{5}, 7\right]$.
+
+---
+
+### 4.2.3 Type $|ax + b| \le cx + d$
+
+The right-hand side of this type of inequality is a linear expression. There are two methods: algebraic case analysis and graphical method.
+
+**Algebraic case analysis**: Discuss based on the sign of $ax + b$, solve and check whether it satisfies the condition.
+
+**Graphical method**: Draw the graphs of $y = |ax + b|$ and $y = cx + d$, and find the intervals where the former lies below (or above) the latter.
+
+---
+
+**Example 7**: Solve $|x - 3| \le 2x + 1$.
+
+**Solution (Algebraic case analysis)**:
+
+**Case 1**: $x - 3 \ge 0$, i.e., $x \ge 3$.
+
+$$
+x - 3 \le 2x + 1 \Rightarrow -4 \le x
+$$
+
+Combining with $x \ge 3$ gives $x \ge 3$.
+
+**Case 2**: $x - 3 < 0$, i.e., $x < 3$.
+
+$$
+-(x - 3) \le 2x + 1 \Rightarrow -x + 3 \le 2x + 1 \Rightarrow 2 \le 3x \Rightarrow x \ge \frac{2}{3}
+$$
+
+Combining with $x < 3$ gives $\frac{2}{3} \le x < 3$.
+
+Taking the union of both cases: $x \ge \frac{2}{3}$, i.e., $x \in \left[\frac{2}{3}, \infty\right)$.
+
+---
+
+**Example 8**: Solve $|2x + 5| > x + 4$.
+
+**Solution**:
+
+**Case 1**: $2x + 5 \ge 0$, i.e., $x \ge -\frac{5}{2}$.
+
+$$
+2x + 5 > x + 4 \Rightarrow x > -1
+$$
+
+Combining with $x \ge -\frac{5}{2}$ gives $x > -1$.
+
+**Case 2**: $2x + 5 < 0$, i.e., $x < -\frac{5}{2}$.
+
+$$
+-(2x + 5) > x + 4 \Rightarrow -2x - 5 > x + 4 \Rightarrow -3x > 9 \Rightarrow x < -3
+$$
+
+Combining with $x < -\frac{5}{2}$ gives $x < -3$.
+
+Solution set: $x \in (-\infty, -3) \cup (-1, \infty)$.
+
+---
+
+**Example 9**: Solve $|x + 2| \le 3x - 1$.
+
+**Solution**:
+
+**Case 1**: $x + 2 \ge 0$, i.e., $x \ge -2$.
+
+$$
+x + 2 \le 3x - 1 \Rightarrow 3 \le 2x \Rightarrow x \ge \frac{3}{2}
+$$
+
+Combining with $x \ge -2$ gives $x \ge \frac{3}{2}$.
+
+**Case 2**: $x + 2 < 0$, i.e., $x < -2$.
+
+$$
+-(x + 2) \le 3x - 1 \Rightarrow -x - 2 \le 3x - 1 \Rightarrow -1 \le 4x \Rightarrow x \ge -\frac{1}{4}
+$$
+
+But the condition is $x < -2$, and $-\frac{1}{4} > -2$, so there is no valid solution.
+
+Therefore the solution set is $x \ge \frac{3}{2}$, i.e., $x \in \left[\frac{3}{2}, \infty\right)$.
+
+---
+
+### 4.2.4 Type $|ax^2 + bx + c| > d$ and $|ax^2 + bx + c| \le d$
+
+Approach: Remove the absolute value to obtain two quadratic inequalities, solve each separately, then take the union or intersection.
+
+---
+
+**Example 10**: Solve $|x^2 - 3x| \le 4$.
+
+**Solution**:
+
+From $|f(x)| \le 4$ we get $-4 \le x^2 - 3x \le 4$.
+
+**Left inequality**: $x^2 - 3x \ge -4$
+
+$$
+x^2 - 3x + 4 \ge 0
+$$
+
+Discriminant $\Delta = 9 - 16 = -7 < 0$, and the coefficient of $x^2$ is $1 > 0$, so $x^2 - 3x + 4 > 0$ holds for all $x$. The left inequality is automatically satisfied.
+
+**Right inequality**: $x^2 - 3x \le 4$
+
+$$
+x^2 - 3x - 4 \le 0
+$$
+
+$$
+(x - 4)(x + 1) \le 0
+$$
+
+Solution: $-1 \le x \le 4$.
+
+Therefore the solution set of the original inequality is $x \in [-1, 4]$.
+
+---
+
+**Example 11**: Solve $|x^2 - 2x - 3| > 3$.
+
+**Solution**:
+
+From $|f(x)| > 3$ we get $x^2 - 2x - 3 < -3$ or $x^2 - 2x - 3 > 3$.
+
+**Inequality 1**: $x^2 - 2x - 3 < -3$
+
+$$
+x^2 - 2x < 0 \Rightarrow x(x - 2) < 0 \Rightarrow 0 < x < 2
+$$
+
+**Inequality 2**: $x^2 - 2x - 3 > 3$
+
+$$
+x^2 - 2x - 6 > 0
+$$
+
+Solve $x^2 - 2x - 6 = 0$:
+
+$$
+x = \frac{2 \pm \sqrt{4 + 24}}{2} = \frac{2 \pm \sqrt{28}}{2} = \frac{2 \pm 2\sqrt{7}}{2} = 1 \pm \sqrt{7}
+$$
+
+The coefficient of $x^2$ is $1 > 0$, so $x^2 - 2x - 6 > 0$ holds for:
+
+$$
+x < 1 - \sqrt{7} \quad \text{or} \quad x > 1 + \sqrt{7}
+$$
+
+where $1 - \sqrt{7} \approx 1 - 2.646 = -1.646$, $1 + \sqrt{7} \approx 3.646$.
+
+The solution set of the original inequality is the union of the two inequality solution sets:
+
+$$
+x \in (-\infty, 1 - \sqrt{7}) \cup (0, 2) \cup (1 + \sqrt{7}, \infty)
 $$
 
 ---
 
-**Example 4** (Exponential equation — substitution method): Solve $4^x - 5 \cdot 2^x + 4 = 0$.
+**Example 12**: Solve $|2x^2 + x - 1| \le 5$.
 
 **Solution**:
 
-**Step 1** (Identify the structure): Note that $4^x = (2^2)^x = 2^{2x} = (2^x)^2$.
+From $-5 \le 2x^2 + x - 1 \le 5$.
 
-**Step 2** (Substitute): Let $u = 2^x$, noting $u > 0$ (since the exponential function is always positive).
+**Left inequality**: $2x^2 + x - 1 \ge -5$
 
-The equation becomes:
+$$
+2x^2 + x + 4 \ge 0
+$$
+
+Discriminant $\Delta = 1 - 32 = -31 < 0$, coefficient of $x^2$ is $2 > 0$, always true.
+
+**Right inequality**: $2x^2 + x - 1 \le 5$
+
+$$
+2x^2 + x - 6 \le 0
+$$
+
+Solve $2x^2 + x - 6 = 0$:
+
+$$
+x = \frac{-1 \pm \sqrt{1 + 48}}{4} = \frac{-1 \pm \sqrt{49}}{4} = \frac{-1 \pm 7}{4}
+$$
+
+$$
+x = \frac{6}{4} = \frac{3}{2} \quad \text{or} \quad x = \frac{-8}{4} = -2
+$$
+
+The coefficient of $x^2$ is $2 > 0$, so $2x^2 + x - 6 \le 0$ holds for:
+
+$$
+-2 \le x \le \frac{3}{2}
+$$
+
+Therefore the solution set is $x \in \left[-2, \frac{3}{2}\right]$.
+
+---
+
+## 4.3 Substitution to Reduce to a Quadratic Equation
+
+Some equations do not initially look like quadratic equations, but through clever **substitution** they can be transformed into familiar quadratic equations. The core of the substitution method is identifying a repeated structure in the expression, letting $u$ represent it, thereby simplifying the original equation.
+
+### 4.3.1 Exponential Substitution
+
+Equations of the form $a^{2x} + b \cdot a^x + c = 0$ can be solved by letting $u = a^x$ ($u > 0$), then $a^{2x} = (a^x)^2 = u^2$.
+
+For equations like $3e^x = 12 - 5e^{-x}$, multiply both sides by $e^x$ and then let $u = e^x$.
+
+---
+
+**Example 1**: Solve $4^x - 5 \cdot 2^x + 4 = 0$.
+
+**Solution**:
+
+Note that $4^x = (2^2)^x = (2^x)^2$. Let $u = 2^x > 0$, then:
 
 $$
 u^2 - 5u + 4 = 0
 $$
 
-**Step 3** (Solve the quadratic):
-
 $$
-(u-1)(u-4) = 0 \Rightarrow u = 1 \text{ or } u = 4
+(u - 1)(u - 4) = 0
 $$
 
-**Step 4** (Back-substitute):
+$$
+u = 1 \quad \text{or} \quad u = 4
+$$
 
-- $2^x = 1 \Rightarrow x = \log_2 1 = 0$
-- $2^x = 4 \Rightarrow x = \log_2 4 = 2$
+Back-substitute $u = 2^x$:
 
-Both solutions satisfy the domain, so $x = 0$ or $x = 2$.
+- $2^x = 1 \Rightarrow x = 0$ (since $2^0 = 1$)
+- $2^x = 4 \Rightarrow x = 2$ (since $2^2 = 4$)
+
+Therefore the solutions are $x = 0$ and $x = 2$.
 
 ---
 
-**Example 5** (Logarithmic equation — change of base leading to a quadratic): Solve $\log_3 x + \log_x 3 = 2$.
+**Example 2**: Solve $2e^x = 7 - 3e^{-x}$.
 
 **Solution**:
 
-**Step 1** (Change of base): Use the change of base formula to express $\log_x 3$ in base $3$:
+Multiply both sides by $e^x$ ($e^x > 0$, so no extraneous roots are introduced):
 
 $$
-\log_x 3 = \frac{\log_3 3}{\log_3 x} = \frac{1}{\log_3 x}
+2e^{2x} = 7e^x - 3
 $$
 
-**Step 2** (Substitute): Let $u = \log_3 x$ (note $x > 0$ and $x \neq 1$, otherwise $\log_x 3$ is undefined).
+$$
+2e^{2x} - 7e^x + 3 = 0
+$$
 
-The equation becomes:
+Let $u = e^x > 0$, then:
+
+$$
+2u^2 - 7u + 3 = 0
+$$
+
+$$
+(2u - 1)(u - 3) = 0
+$$
+
+$$
+u = \frac{1}{2} \quad \text{or} \quad u = 3
+$$
+
+Back-substitute $u = e^x$:
+
+- $e^x = \frac{1}{2} \Rightarrow x = \ln \frac{1}{2} = -\ln 2$
+- $e^x = 3 \Rightarrow x = \ln 3$
+
+Therefore the solutions are $x = -\ln 2$ and $x = \ln 3$.
+
+---
+
+**Example 3**: Solve $3^{2x+1} - 10 \cdot 3^x + 3 = 0$.
+
+**Solution**:
+
+Note that $3^{2x+1} = 3 \cdot 3^{2x} = 3(3^x)^2$. Let $u = 3^x > 0$, then:
+
+$$
+3u^2 - 10u + 3 = 0
+$$
+
+$$
+(3u - 1)(u - 3) = 0
+$$
+
+$$
+u = \frac{1}{3} \quad \text{or} \quad u = 3
+$$
+
+Back-substitute $u = 3^x$:
+
+- $3^x = \frac{1}{3} = 3^{-1} \Rightarrow x = -1$
+- $3^x = 3 \Rightarrow x = 1$
+
+Therefore the solutions are $x = -1$ and $x = 1$.
+
+---
+
+### 4.3.2 Logarithmic Substitution
+
+Equations of the form $(\ln x)^2 + a \ln x + b = 0$ or $2(\ln 5x)^2 + \ln 5x - 6 = 0$ can be solved by letting $u = \ln(g(x))$.
+
+---
+
+**Example 4**: Solve $(\ln x)^2 - 3\ln x + 2 = 0$.
+
+**Solution**:
+
+Let $u = \ln x$, then:
+
+$$
+u^2 - 3u + 2 = 0
+$$
+
+$$
+(u - 1)(u - 2) = 0
+$$
+
+$$
+u = 1 \quad \text{or} \quad u = 2
+$$
+
+Back-substitute $u = \ln x$:
+
+- $\ln x = 1 \Rightarrow x = e^1 = e$
+- $\ln x = 2 \Rightarrow x = e^2$
+
+Therefore the solutions are $x = e$ and $x = e^2$.
+
+---
+
+**Example 5**: Solve $2(\ln 5x)^2 + \ln 5x - 6 = 0$.
+
+**Solution**:
+
+Let $u = \ln 5x$, then:
+
+$$
+2u^2 + u - 6 = 0
+$$
+
+Factorise:
+
+$$
+2u^2 + 4u - 3u - 6 = 0
+$$
+
+$$
+2u(u + 2) - 3(u + 2) = 0
+$$
+
+$$
+(u + 2)(2u - 3) = 0
+$$
+
+$$
+u = -2 \quad \text{or} \quad u = \frac{3}{2}
+$$
+
+Back-substitute $u = \ln 5x$:
+
+- $\ln 5x = -2 \Rightarrow 5x = e^{-2} \Rightarrow x = \frac{1}{5}e^{-2}$
+- $\ln 5x = \frac{3}{2} \Rightarrow 5x = e^{3/2} \Rightarrow x = \frac{1}{5}e^{3/2}$
+
+Therefore the solutions are $x = \frac{1}{5}e^{-2}$ and $x = \frac{1}{5}e^{3/2}$.
+
+---
+
+**Example 6**: Solve $\log_3 x + \log_x 3 = 2$.
+
+**Solution**:
+
+Use the change of base formula: $\log_x 3 = \frac{\log_3 3}{\log_3 x} = \frac{1}{\log_3 x}$.
+
+Let $u = \log_3 x$ (note $x > 0$ and $x \neq 1$, so $u \neq 0$), then:
 
 $$
 u + \frac{1}{u} = 2
 $$
 
-**Step 3** (Clear denominators): Multiply both sides by $u$ ($u \neq 0$):
-
 $$
-u^2 + 1 = 2u \Rightarrow u^2 - 2u + 1 = 0 \Rightarrow (u-1)^2 = 0
+u^2 + 1 = 2u
 $$
 
-**Step 4** (Back-substitute): $u = 1 \Rightarrow \log_3 x = 1 \Rightarrow x = 3^1 = 3$.
+$$
+u^2 - 2u + 1 = 0
+$$
 
-**Verification**: $\log_3 3 = 1$, $\log_3 3 = 1$, $1 + 1 = 2$. $\checkmark$
+$$
+(u - 1)^2 = 0
+$$
+
+$$
+u = 1
+$$
+
+Back-substitute: $\log_3 x = 1 \Rightarrow x = 3^1 = 3$.
+
+Verification: $\log_3 3 + \log_3 3 = 1 + 1 = 2$ ✓.
 
 ---
 
-**Example 6** (Exponential inequality — taking logarithms of both sides): Solve $2^x < 5$.
+### 4.3.3 Radical Substitution
+
+For equations of the form $x - 6\sqrt{x} + 8 = 0$, let $u = \sqrt{x}$ ($u \ge 0$), then $x = u^2$.
+
+More generally, for equations like $x^{\frac{2}{3}} - 4x^{\frac{1}{3}} + 2 = 0$, let $u = x^{\frac{1}{3}}$, then $x^{\frac{2}{3}} = u^2$.
+
+---
+
+**Example 7**: Solve $x - 7\sqrt{x} + 12 = 0$.
 
 **Solution**:
 
-Take natural logarithms of both sides. Since $\ln$ is an increasing function, the direction of the inequality **does not change**:
+Let $u = \sqrt{x} \ge 0$, then $x = u^2$.
 
 $$
-\ln(2^x) < \ln 5
+u^2 - 7u + 12 = 0
 $$
 
-Use the power law:
-
 $$
-x \ln 2 < \ln 5
+(u - 3)(u - 4) = 0
 $$
 
-Since $\ln 2 > 0$, dividing both sides by $\ln 2$ does not change the inequality direction:
-
 $$
-x < \frac{\ln 5}{\ln 2}
+u = 3 \quad \text{or} \quad u = 4
 $$
 
-So the solution is $x < \dfrac{\ln 5}{\ln 2}$ (approximately $x < 2.322$).
+Back-substitute $u = \sqrt{x}$:
 
-> ⚠️ **Note**: If the base $a$ satisfies $0 < a < 1$, the inequality direction reverses when taking logarithms (because $\ln a < 0$). For example, solving $\left(\dfrac12\right)^x < 3$:
->
-> $x\ln\frac12 < \ln 3$, since $\ln\frac12 < 0$, dividing both sides gives $x > \dfrac{\ln 3}{\ln(1/2)}$.
+- $\sqrt{x} = 3 \Rightarrow x = 9$
+- $\sqrt{x} = 4 \Rightarrow x = 16$
+
+Verification: $9 - 7\sqrt{9} + 12 = 9 - 21 + 12 = 0$ ✓, $16 - 7\sqrt{16} + 12 = 16 - 28 + 12 = 0$ ✓.
 
 ---
 
-**Example 7** (Expressing unknown logarithms in terms of known ones): Given $\log_a 2 = p$, $\log_a 5 = q$. Express in terms of $p$ and $q$:
-
-(i) $\log_a 20$;
-(ii) $\log_a 0.4$.
+**Example 8**: Solve $x^{\frac{2}{3}} - 4x^{\frac{1}{3}} + 3 = 0$.
 
 **Solution**:
 
-(i) $20 = 2^2 \times 5$, so:
+Let $u = x^{\frac{1}{3}}$, then $x^{\frac{2}{3}} = u^2$.
 
 $$
-\log_a 20 = \log_a (2^2 \times 5) = \log_a 2^2 + \log_a 5 = 2\log_a 2 + \log_a 5 = 2p + q
+u^2 - 4u + 3 = 0
 $$
 
-(ii) $0.4 = \dfrac{2}{5}$, so:
+$$
+(u - 1)(u - 3) = 0
+$$
 
 $$
-\log_a 0.4 = \log_a \frac{2}{5} = \log_a 2 - \log_a 5 = p - q
+u = 1 \quad \text{or} \quad u = 3
 $$
+
+Back-substitute $u = x^{\frac{1}{3}}$:
+
+- $x^{\frac{1}{3}} = 1 \Rightarrow x = 1^3 = 1$
+- $x^{\frac{1}{3}} = 3 \Rightarrow x = 3^3 = 27$
+
+Verification: $1^{\frac{2}{3}} - 4(1)^{\frac{1}{3}} + 3 = 1 - 4 + 3 = 0$ ✓, $27^{\frac{2}{3}} - 4(27)^{\frac{1}{3}} + 3 = 9 - 12 + 3 = 0$ ✓.
 
 ---
 
-**Example 8** (Asymptotes and transformations of exponential function graphs — Syllabus 6.1): Function $f(x) = 3e^{2x} - 4$.
-
-(i) Find the horizontal asymptote of $f(x)$;
-(ii) Find the intercepts of $f(x)$ with the coordinate axes;
-(iii) Describe the domain and range of $f$.
+**Example 9**: Solve $2x + 3\sqrt{x} - 2 = 0$.
 
 **Solution**:
 
-(i) As $x \to -\infty$, $e^{2x} \to 0$, so $3e^{2x} - 4 \to -4$.
-
-Thus the horizontal asymptote is $y = -4$.
-
-(ii) **$y$-intercept**: Set $x = 0$, $f(0) = 3e^{0} - 4 = 3 - 4 = -1$, i.e., $(0, -1)$.
-
-**$x$-intercept**: Set $f(x) = 0$:
+Let $u = \sqrt{x} \ge 0$, then $x = u^2$.
 
 $$
-3e^{2x} - 4 = 0 \Rightarrow e^{2x} = \frac{4}{3}
+2u^2 + 3u - 2 = 0
 $$
 
-Take natural logarithms of both sides: $2x = \ln\frac{4}{3} \Rightarrow x = \dfrac12\ln\frac{4}{3}$.
+$$
+(2u - 1)(u + 2) = 0
+$$
 
-The $x$-intercept is $\left(\dfrac12\ln\frac{4}{3}, 0\right)$.
+$$
+u = \frac{1}{2} \quad \text{or} \quad u = -2
+$$
 
-(iii) **Domain**: $\mathbb{R}$ (all real numbers).
+$u = \sqrt{x} \ge 0$, so $u = -2$ is invalid.
 
-**Range**: Since $e^{2x} > 0$ for all real $x$, $3e^{2x} > 0$, $3e^{2x} - 4 > -4$. Range is $(-4, \infty)$.
+Back-substitute: $\sqrt{x} = \frac{1}{2} \Rightarrow x = \frac{1}{4}$.
+
+Verification: $2(\frac{1}{4}) + 3\sqrt{\frac{1}{4}} - 2 = \frac{1}{2} + \frac{3}{2} - 2 = 0$ ✓.
 
 ---
 
-**Example 9** (Asymptotes of logarithmic function graphs — Syllabus 6.1): Function $g(x) = 2\ln(x-1) + 3$.
+### 4.3.4 Fraction Substitution
 
-(i) Find the domain and vertical asymptote of $g(x)$;
-(ii) Find the intercepts of $g(x)$ with the coordinate axes.
+For equations of the form $x^2 + \frac{1}{x^2} + a\left(x + \frac{1}{x}\right) + b = 0$, use the relationship $(x + \frac{1}{x})^2 = x^2 + 2 + \frac{1}{x^2}$ and let $u = x + \frac{1}{x}$.
+
+---
+
+**Example 10**: Solve $x^2 + \frac{1}{x^2} - 5\left(x + \frac{1}{x}\right) + 6 = 0$.
 
 **Solution**:
 
-(i) **Domain**: The argument must be positive: $x-1 > 0 \Rightarrow x > 1$. Domain is $(1, \infty)$.
+Let $u = x + \frac{1}{x}$, then $u^2 = x^2 + 2 + \frac{1}{x^2}$, so $x^2 + \frac{1}{x^2} = u^2 - 2$.
 
-**Vertical asymptote**: Occurs where the argument is zero: $x-1 = 0 \Rightarrow x = 1$. As $x \to 1^+$, $\ln(x-1) \to -\infty$, $g(x) \to -\infty$.
-
-Therefore the vertical asymptote is $x = 1$.
-
-(ii) **$y$-intercept**: $x = 0$ is not in the domain, so there is no $y$-intercept.
-
-**$x$-intercept**: Set $g(x) = 0$:
+The original equation becomes:
 
 $$
-2\ln(x-1) + 3 = 0 \Rightarrow \ln(x-1) = -\frac{3}{2}
+(u^2 - 2) - 5u + 6 = 0
 $$
 
-Exponentiate both sides: $x - 1 = e^{-3/2} \Rightarrow x = 1 + e^{-3/2}$.
+$$
+u^2 - 5u + 4 = 0
+$$
 
-The $x$-intercept is $(1 + e^{-3/2}, 0)$ (approximately $(1.223, 0)$).
+$$
+(u - 1)(u - 4) = 0
+$$
+
+$$
+u = 1 \quad \text{or} \quad u = 4
+$$
+
+**Back-substitute $u = 1$**: $x + \frac{1}{x} = 1$
+
+Multiply both sides by $x$ ($x \neq 0$): $x^2 + 1 = x \Rightarrow x^2 - x + 1 = 0$.
+
+Discriminant $\Delta = 1 - 4 = -3 < 0$, no real solutions.
+
+**Back-substitute $u = 4$**: $x + \frac{1}{x} = 4$
+
+$$
+x^2 + 1 = 4x \Rightarrow x^2 - 4x + 1 = 0
+$$
+
+$$
+x = \frac{4 \pm \sqrt{16 - 4}}{2} = \frac{4 \pm \sqrt{12}}{2} = \frac{4 \pm 2\sqrt{3}}{2} = 2 \pm \sqrt{3}
+$$
+
+Therefore the solutions are $x = 2 + \sqrt{3}$ and $x = 2 - \sqrt{3}$.
 
 ---
 
-## 5.4 Inverse Functions and Composite Functions
+### 4.3.5 Trigonometric Substitution (Using Identities)
 
-### 5.4.1 Inverse Functions
-
-**Definition**: If a function $f$ is one–one (injective), then it has an inverse $f^{-1}$, satisfying:
-
-$$
-f^{-1}(y) = x \iff f(x) = y
-$$
-
-**Core properties**:
-
-$$
-f^{-1}(f(x)) = x, \qquad f(f^{-1}(x)) = x
-$$
-
-**Geometric meaning**: The graphs of $y = f(x)$ and $y = f^{-1}(x)$ are symmetrical about the line $y = x$.
-
-**Detailed derivation of symmetry**:
-
-Let point $(a, b)$ lie on $y = f(x)$, i.e., $b = f(a)$.
-By the definition of the inverse, $a = f^{-1}(b)$, so point $(b, a)$ lies on $y = f^{-1}(x)$.
-Point $(a, b)$ reflected across the line $y = x$ is exactly $(b, a)$ (because the coordinates are swapped).
-Therefore the graphs of $f$ and $f^{-1}$ are mirror images of each other across $y = x$.
-
-**Example**: For $f(x) = 2^x$ and $f^{-1}(x) = \log_2 x$:
-- $f$ passes through $(0, 1)$, $(1, 2)$, $(2, 4)$
-- $f^{-1}$ passes through $(1, 0)$, $(2, 1)$, $(4, 2)$
-- Each pair of points is symmetrical about $y = x$
-
-**Why do only one–one functions have inverses?**
-
-If $f$ is not one–one (i.e., there exist $x_1 \neq x_2$ such that $f(x_1) = f(x_2) = y_0$), then the inverse $f^{-1}$ would need to return two different values — $x_1$ and $x_2$ — at $x = y_0$, which violates the definition of a function. Therefore non–one–one functions have no inverses.
-
-**How to explain in words why a function has no inverse** (Syllabus 1.5 standard wording):
-
-"The function $f$ is not one–one because different $x$ values correspond to the same $y$ value. For example, $f(a) = f(b)$ but $a \neq b$. The horizontal line $y = f(a)$ intersects the graph of $y = f(x)$ at more than one point. Therefore $f$ has no inverse."
-
-**Steps for finding the inverse**:
-1. Write $y = f(x)$ as an equation.
-2. Solve for $x$ in terms of $y$.
-3. Swap the roles of $x$ and $y$ to obtain the expression $y = f^{-1}(x)$.
-4. State the domain of the inverse function (which is the range of the original function).
-
-**Relationship between the domain and range of a function and its inverse**:
-- Domain of $f$ = Range of $f^{-1}$
-- Range of $f$ = Domain of $f^{-1}$
-
-> ⚠️ **Key point**: Sometimes the domain of the original function must be **restricted** to make $f$ one–one, so that an inverse exists. For example, $f(x) = x^2$ is not one–one on all of $\mathbb{R}$, but restricting to $x \geq 0$ makes it one–one, and the inverse becomes $\sqrt{x}$.
-
-### 5.4.2 Composite Functions
-
-**Definition**: $(f \circ g)(x) = f(g(x))$, read as "$f$ composed with $g$", also written as $fg(x)$.
-
-**Order of composition**: Apply $g$ first, then apply $f$ to the result. The order is usually not commutative — generally $f(g(x)) \neq g(f(x))$.
-
-**Domain of a composite function**: Two conditions must be satisfied:
-1. $x$ must be in the domain of $g$
-2. $g(x)$ must be in the domain of $f$
-
-**Important relationships** (Syllabus 1.2):
-
-$$
-\text{Domain}(gf) \subseteq \text{Domain}(f), \qquad \text{Range}(gf) \subseteq \text{Range}(g)
-$$
-
-> Explanation: To compute $gf(x) = g(f(x))$, $x$ must first be in the domain of $f$, and $f(x)$ must be in the domain of $g$. Therefore the domain of $gf$ is a subset of the domain of $f$. The output of $gf$ comes from $g$, so its range is a subset of the range of $g$.
-
-**Further explanation of domain restrictions for the existence of composite functions**:
-
-Sometimes the domain of $f$ needs to be restricted for $gf$ to exist. This is because $f(x)$ must lie within the domain of $g$.
-
-*Example*: Given $f(x) = x^2$ (domain $\mathbb{R}$), $g(x) = \sqrt{1 - x^2}$ (domain $|x| \leq 1$).
-
-$gf(x) = g(f(x)) = \sqrt{1 - (x^2)^2} = \sqrt{1 - x^4}$.
-
-The domain of $gf$ requires $1 - x^4 \geq 0 \Rightarrow |x| \leq 1$.
-
-So $\text{Domain}(gf) = [-1, 1] \subset \mathbb{R} = \text{Domain}(f)$.
+For equations of the form $\sin^2 x + \sin x - 2 = 0$, let $u = \sin x$, but note the domain restriction $u \in [-1, 1]$.
 
 ---
 
-### Worked Examples 4.4 (Inverse Functions and Composite Functions)
-
-**Example 1** (Finding the inverse — linear function): Find the inverse of $f(x) = \dfrac{2x - 3}{5}$.
+**Example 11**: Solve $2\cos^2 x + 3\sin x - 3 = 0$, $x \in [0, 2\pi)$.
 
 **Solution**:
 
-**Step 1** (Write the equation): $y = \dfrac{2x - 3}{5}$
-
-**Step 2** (Solve for $x$):
+Use the identity $\cos^2 x = 1 - \sin^2 x$:
 
 $$
-5y = 2x - 3 \Rightarrow 2x = 5y + 3 \Rightarrow x = \frac{5y + 3}{2}
+2(1 - \sin^2 x) + 3\sin x - 3 = 0
 $$
 
-**Step 3** (Swap $x$ and $y$):
-
 $$
-f^{-1}(x) = \frac{5x + 3}{2}
+2 - 2\sin^2 x + 3\sin x - 3 = 0
 $$
 
-**Step 4** (Domain): The domain of the inverse is $\mathbb{R}$ (the range of the original function is $\mathbb{R}$).
+$$
+-2\sin^2 x + 3\sin x - 1 = 0
+$$
 
-**Verification**:
+Multiply by $-1$:
 
 $$
-f(f^{-1}(x)) = f\left(\frac{5x+3}{2}\right) = \frac{2\cdot\frac{5x+3}{2} - 3}{5} = \frac{5x+3-3}{5} = x
+2\sin^2 x - 3\sin x + 1 = 0
 $$
+
+Let $u = \sin x$, $u \in [-1, 1]$:
+
+$$
+2u^2 - 3u + 1 = 0
+$$
+
+$$
+(2u - 1)(u - 1) = 0
+$$
+
+$$
+u = \frac{1}{2} \quad \text{or} \quad u = 1
+$$
+
+Back-substitute:
+
+- $\sin x = \frac{1}{2}$: on $[0, 2\pi)$, $x = \frac{\pi}{6}$ or $x = \frac{5\pi}{6}$
+- $\sin x = 1$: on $[0, 2\pi)$, $x = \frac{\pi}{2}$
+
+Therefore the solutions are $x = \frac{\pi}{6}, \frac{\pi}{2}, \frac{5\pi}{6}$.
 
 ---
 
-**Example 2** (Finding the inverse — with domain restriction): Given $f(x) = x^2 - 4x + 3$, $x \geq 2$. Find $f^{-1}(x)$ and its domain.
+## 4.4 Cubic Polynomial Graphs and Inequalities
+
+### 4.4.1 Graph Features of Products of Three Linear Factors
+
+A cubic polynomial $f(x) = (x - a)(x - b)(x - c)$ (where $a < b < c$) has the following graph features:
+
+- **$x$-intercepts**: $x = a, x = b, x = c$ (three real roots)
+- **End behaviour**: If the leading coefficient is positive, as $x \to \infty$, $f(x) \to \infty$; as $x \to -\infty$, $f(x) \to -\infty$
+- **Graph shape**: Enters from the third quadrant, crosses through $x = a, x = b, x = c$ in sequence, and enters the first quadrant
+- **Sign in each interval**:
+
+| Interval | $(-\infty, a)$ | $(a, b)$ | $(b, c)$ | $(c, \infty)$ |
+|------|--------|--------|--------|--------|
+| $(x-a)$ | − | + | + | + |
+| $(x-b)$ | − | − | + | + |
+| $(x-c)$ | − | − | − | + |
+| $f(x)$ sign | − | + | − | + |
+
+---
+
+**Example 1**: Sketch the graph of $f(x) = (x + 2)(x - 1)(x - 3)$.
 
 **Solution**:
 
-**Step 1** (Complete the square to find the vertex and range):
+**$x$-intercepts**: $f(x) = 0 \Rightarrow x = -2, 1, 3$
 
-$$
-f(x) = x^2 - 4x + 3 = (x^2 - 4x + 4) - 4 + 3 = (x-2)^2 - 1
-$$
+**$y$-intercept**: $f(0) = (0 + 2)(0 - 1)(0 - 3) = 2 \times (-1) \times (-3) = 6$, point $(0, 6)$
 
-The vertex is at $(2, -1)$. Since $a = 1 > 0$ and the domain is $x \geq 2$ (to the right of the vertex), the function is strictly increasing. The range is $[-1, \infty)$.
+**End behaviour**: Expanding, the leading term is $x^3$, coefficient positive. As $x \to -\infty$, $f(x) \to -\infty$; as $x \to \infty$, $f(x) \to \infty$.
 
-**Step 2** (Solve for $x$): Let $y = (x-2)^2 - 1$.
+**Sign table**:
 
-$$
-y + 1 = (x-2)^2 \Rightarrow x - 2 = \pm \sqrt{y+1}
-$$
+| Interval | $(-\infty, -2)$ | $(-2, 1)$ | $(1, 3)$ | $(3, \infty)$ |
+|------|-------|-------|-------|-------|
+| $f(x)$ | − | + | − | + |
 
-Since $x \geq 2$, take the positive root: $x = 2 + \sqrt{y+1}$.
-
-**Step 3** (Swap $x$ and $y$):
-
-$$
-f^{-1}(x) = 2 + \sqrt{x+1}
-$$
-
-**Step 4** (Domain): The domain of the inverse is the range of the original function, i.e., $[-1, \infty)$.
-
-**Verification**:
-
-$$
-f(f^{-1}(x)) = f(2 + \sqrt{x+1}) = (2+\sqrt{x+1} - 2)^2 - 1 = (x+1) - 1 = x
-$$
+The graph enters from the third quadrant, crosses the $x$-axis at $x = -2$ going upward, passes through $(0, 6)$, crosses the $x$-axis at $x = 1$ going downward, reaches a local minimum, then rises to cross the $x$-axis for the third time at $x = 3$, and finally extends to the top-right.
 
 ---
 
-**Example 3** (Composite function and its domain — detailed derivation): Given $f(x) = \sqrt{x-1}$, $g(x) = \dfrac{1}{x-2}$.
-
-(i) Find $fg(x)$ and its domain;
-(ii) Find $gf(x)$ and its domain.
+**Example 2**: Sketch the graph of $f(x) = (2x - 1)(x + 1)(x - 2)$.
 
 **Solution**:
 
-(i) $fg(x) = f(g(x)) = \sqrt{\dfrac{1}{x-2} - 1}$
+**$x$-intercepts**: $(2x - 1)(x + 1)(x - 2) = 0 \Rightarrow x = \frac{1}{2}, -1, 2$
 
-**Domain analysis**:
+In order: $x = -1, \frac{1}{2}, 2$
 
-**Condition 1**: $g(x)$ must be defined. Denominator non-zero: $x \neq 2$.
+**$y$-intercept**: $f(0) = (0 - 1)(0 + 1)(0 - 2) = (-1) \times 1 \times (-2) = 2$, point $(0, 2)$
 
-**Condition 2**: $g(x)$ must lie in the domain of $f$. $f$'s domain requires the radicand $\geq 0$, i.e.:
+**End behaviour**: Leading term is $2x \cdot x \cdot x = 2x^3$, coefficient positive ($2 > 0$).
 
-$$
-\frac{1}{x-2} - 1 \geq 0
-$$
+**Sign table**:
 
-Solve this inequality. This is the key step — consider cases:
-
-*Case A*: $x > 2$. Multiply both sides by the positive number $(x-2)$, the inequality sign stays the same:
-
-$$
-1 \geq x - 2 \Rightarrow x \leq 3
-$$
-
-Combining with $x > 2$, we get $2 < x \leq 3$.
-
-*Case B*: $x < 2$. Multiply both sides by the negative number $(x-2)$, the inequality sign reverses:
-
-$$
-1 \leq x - 2 \Rightarrow x \geq 3
-$$
-
-Combining with $x < 2$, there is no solution.
-
-Therefore condition 2 gives $2 < x \leq 3$.
-
-**Intersection**: $x \neq 2$ and $2 < x \leq 3$, the domain is $(2, 3]$.
-
-**Simplify the expression**:
-
-$$
-\frac{1}{x-2} - 1 = \frac{1 - (x-2)}{x-2} = \frac{3 - x}{x-2}
-$$
-
-Therefore:
-
-$$
-fg(x) = \sqrt{\frac{3 - x}{x - 2}}, \quad x \in (2, 3]
-$$
-
-(ii) $gf(x) = g(f(x)) = \dfrac{1}{\sqrt{x-1} - 2}$
-
-**Domain analysis**:
-
-**Condition 1**: $f(x)$ must be defined. Radicand non-negative: $x - 1 \geq 0 \Rightarrow x \geq 1$.
-
-**Condition 2**: $f(x)$ must lie in $g$'s domain. $g$'s denominator cannot be zero: $\sqrt{x-1} - 2 \neq 0$.
-
-$$
-\sqrt{x-1} \neq 2 \Rightarrow x-1 \neq 4 \Rightarrow x \neq 5
-$$
-
-**Intersection**: $x \geq 1$ and $x \neq 5$, the domain is $[1, 5) \cup (5, \infty)$.
+| Interval | $(-\infty, -1)$ | $(-1, \frac{1}{2})$ | $(\frac{1}{2}, 2)$ | $(2, \infty)$ |
+|------|---------|-------------|------------|--------|
+| $(2x-1)$ | − | − | + | + |
+| $(x+1)$ | − | + | + | + |
+| $(x-2)$ | − | − | − | + |
+| $f(x)$ | − | + | − | + |
 
 ---
 
-**Example 4** (Range of composite functions and $fg \neq gf$): $f(x) = 2^x$, $g(x) = x^2$. Find expressions for $fg(x)$ and $gf(x)$, and find the range of $fg(x)$.
+**Example 3**: Sketch the graph of $f(x) = -(x + 3)(x - 1)(x - 4)$.
 
 **Solution**:
 
-**$fg(x)$**: $fg(x) = f(g(x)) = 2^{x^2}$
+Note the leading coefficient is negative: $-(x)(x)(x) = -x^3$. $x$-intercepts are $-3, 1, 4$.
 
-**$gf(x)$**: $gf(x) = g(f(x)) = (2^x)^2 = 2^{2x} = 4^x$
+**End behaviour**: As $x \to -\infty$, $f(x) \to \infty$ (because a negative cubic term means it enters from the second quadrant); as $x \to \infty$, $f(x) \to -\infty$.
 
-Note that $fg(x) = 2^{x^2} \neq 4^x = gf(x)$, showing that the order of composition matters.
+**$y$-intercept**: $f(0) = -(3)(-1)(-4) = -(3)(-1)(-4) = -(12) = -12$, point $(0, -12)$
 
-**Find the range of $fg(x)$**:
-- $g(x) = x^2$ has range $[0, \infty)$
-- $f(u) = 2^u$ is strictly increasing on $[0, \infty)$
-- Minimum: when $u = 0$, $2^0 = 1$
-- Upper bound: as $u \to \infty$, $2^u \to \infty$
+**Sign table**:
 
-Therefore the range of $fg(x)$ is $[1, \infty)$.
-
----
-
-**Example 5** (Explaining in words why a function has no inverse — Syllabus 1.5):
-
-(i) $f(x) = x^2$, domain $\mathbb{R}$.
-(ii) $f(x) = \cos x$, domain $[0, 2\pi]$.
-
-**Solution**:
-
-(i) $f(x) = x^2$ **is not one–one** because different $x$ values correspond to the same $y$ value. For example, $f(2) = 4$ and $f(-2) = 4$, i.e., $2 \neq -2$ but $f(2) = f(-2)$. The horizontal line $y = 4$ intersects the graph of $y = x^2$ at $(2, 4)$ and $(-2, 4)$, two points. Therefore $f$ has no inverse.
-
-> However, if we restrict the domain to $x \geq 0$, then $f$ becomes one–one, and the inverse is $f^{-1}(x) = \sqrt{x}$.
-
-(ii) $f(x) = \cos x$ **is not one–one** on $[0, 2\pi]$. For example, $\cos(\frac{\pi}{3}) = \frac12$ and $\cos(\frac{5\pi}{3}) = \frac12$, but $\frac{\pi}{3} \neq \frac{5\pi}{3}$. The horizontal line $y = \frac12$ intersects the graph at two points. Therefore $f$ has no inverse.
-
-> However, if we restrict the domain to $[0, \pi]$, $\cos x$ is strictly decreasing, and the inverse is $\arccos x$.
+| Interval | $(-\infty, -3)$ | $(-3, 1)$ | $(1, 4)$ | $(4, \infty)$ |
+|------|---------|--------|--------|--------|
+| $-(x+3)$ | + (neg × neg) | − (neg × pos) | − | − |
+| $(x-1)$ | − | − | + | + |
+| $(x-4)$ | − | − | − | + |
+| $f(x)$ | + | − | + | − |
 
 ---
 
-**Example 6** (Sketching the symmetrical relationship between a function and its inverse about $y=x$ — Syllabus 1.8): Given $f(x) = e^x$.
+### 4.4.2 Graphs of Absolute Value Cubic Functions $y = |f(x)|$
 
-(i) Find $f^{-1}(x)$;
-(ii) Describe the relationship between $y = f(x)$, $y = f^{-1}(x)$ and $y = x$ on the same coordinate axes.
-
-**Solution**:
-
-(i) $y = e^x \Rightarrow x = \ln y \Rightarrow f^{-1}(x) = \ln x$ (domain $x > 0$).
-
-(ii) **Symmetry**: The graphs of $y = e^x$ and $y = \ln x$ are symmetrical about the line $y = x$.
-
-Corresponding points:
-- $e^x$ passes through $(0, 1)$ → $\ln x$ passes through $(1, 0)$
-- $e^x$ passes through $(1, e)$ → $\ln x$ passes through $(e, 1)$
-- $e^x$ passes through $(-1, e^{-1})$ → $\ln x$ passes through $(e^{-1}, -1)$
-
-Each curve is the mirror image of the other in $y = x$.
-
-**Asymptote relationship**:
-- $y = e^x$ has a horizontal asymptote $y = 0$ (the $x$-axis)
-- $y = \ln x$ has a vertical asymptote $x = 0$ (the $y$-axis)
-- This pair of asymptotes is also symmetrical about $y = x$
-
----
-
-**Example 7** (The importance of order in composite functions $fg \neq gf$ — Syllabus 1.7): $f(x) = 3x + 1$, $g(x) = x^2$. Find $fg(x)$ and $gf(x)$ and compare.
-
-**Solution**:
-
-$fg(x) = f(g(x)) = f(x^2) = 3x^2 + 1$
-
-$gf(x) = g(f(x)) = g(3x+1) = (3x+1)^2 = 9x^2 + 6x + 1$
-
-Clearly $fg(x) \neq gf(x)$, so the order of composition is crucial.
-
----
-
-**Example 8** (Integrated application of inverse and composite functions): Given $f(x) = 2x + 3$, $g(x) = \dfrac{1}{x-1}$, $x \neq 1$.
-
-(i) Find $f^{-1}(x)$;
-(ii) Find $gf^{-1}(x)$ and its domain.
-
-**Solution**:
-
-(i) $y = 2x + 3 \Rightarrow 2x = y - 3 \Rightarrow x = \dfrac{y-3}{2}$
-Swap: $f^{-1}(x) = \dfrac{x-3}{2}$, domain $\mathbb{R}$.
-
-(ii) $gf^{-1}(x) = g\left(\dfrac{x-3}{2}\right) = \dfrac{1}{\dfrac{x-3}{2} - 1}$
-
-Simplify the denominator: $\dfrac{x-3}{2} - 1 = \dfrac{x-3 - 2}{2} = \dfrac{x-5}{2}$
-
-Therefore:
-
-$$
-gf^{-1}(x) = \frac{1}{\frac{x-5}{2}} = \frac{2}{x-5}
-$$
-
-**Domain**:
-- $f^{-1}(x)$ has domain $\mathbb{R}$ (no restriction)
-- $g$'s domain requires the denominator non-zero: $\dfrac{x-3}{2} - 1 \neq 0 \Rightarrow \dfrac{x-5}{2} \neq 0 \Rightarrow x \neq 5$
-
-Therefore the domain is $\mathbb{R} \setminus \{5\}$.
-
----
-
-**Example 9** (Syllabus 1.6 specified example — inverse of an exponential function): Given $f(x) = e^{2x}$, find $f^{-1}(x)$.
-
-**Solution**:
-
-Let $y = e^{2x}$. Take natural logarithms of both sides:
-
-$$
-\ln y = \ln(e^{2x}) = 2x \cdot \ln e = 2x
-$$
-
-Since $\ln e = 1$, we have $2x = \ln y \Rightarrow x = \frac12\ln y$.
-
-Swap $x$ and $y$:
-
-$$
-f^{-1}(x) = \frac12\ln x
-$$
-
-**Domain**: The range of the original function $f(x) = e^{2x}$ is $(0, \infty)$, so the domain of $f^{-1}$ is $(0, \infty)$.
-
-**Verification**:
-
-$$
-f(f^{-1}(x)) = e^{2 \cdot \frac12\ln x} = e^{\ln x} = x \quad (x > 0)
-$$
-
----
-
-**Example 10** (Verifying $\text{Domain}(gf) \subseteq \text{Domain}(f)$ — Syllabus 1.2): $f(x) = \sqrt{x}$, $g(x) = \dfrac{1}{x-3}$. Find the domain of $gf(x)$ and verify $\text{Domain}(gf) \subseteq \text{Domain}(f)$.
-
-**Solution**:
-
-$gf(x) = g(f(x)) = \dfrac{1}{\sqrt{x} - 3}$
-
-**Condition 1**: $f$'s domain: $x \geq 0$.
-**Condition 2**: $f(x)$ must be in $g$'s domain: $\sqrt{x} - 3 \neq 0 \Rightarrow \sqrt{x} \neq 3 \Rightarrow x \neq 9$.
-
-Intersection: $x \geq 0$ and $x \neq 9$, i.e., $[0, 9) \cup (9, \infty)$.
-
-Verifying $\text{Domain}(gf) \subseteq \text{Domain}(f)$:
-$\text{Domain}(f) = [0, \infty)$, $\text{Domain}(gf) = [0, 9) \cup (9, \infty) \subset [0, \infty)$. $\checkmark$
-
----
-
-## 5.5 Graphs of Absolute Value Functions $y = |f(x)|$
-
-### 5.5.1 Basic Principles
-
-$y = |f(x)|$ is defined as:
+The graph of $y = |f(x)|$ is obtained by reflecting the parts of $y = f(x)$ that lie below the $x$-axis upward about the $x$-axis:
 
 $$
 |f(x)| = \begin{cases}
-f(x), & f(x) \geq 0 \\
+f(x), & f(x) \ge 0 \\
 -f(x), & f(x) < 0
 \end{cases}
 $$
 
-**Graph transformation rule**: Take the graph of $y = f(x)$, **reflect** the parts below the $x$-axis **upwards** across the $x$-axis (i.e., take the absolute value of the $y$-coordinate), while the parts above and on the $x$-axis remain unchanged.
-
-**Key observations**:
-- After reflection, all $y$ values are non-negative ($|f(x)| \geq 0$).
-- At points where $f(x) = 0$ (i.e., $x$-intercepts), the absolute value graph forms **cusps** — because the slope suddenly changes sign on either side.
-- The range of $|f(x)|$ is $[0, \infty)$ (if the original function can take arbitrarily large positive values) or $[0, \text{finite maximum}]$.
-
-### 5.5.2 Characteristics of Absolute Value Graphs for Different Function Types
-
-| Original function type | Features of $|f(x)|$ |
-|-----------|----------------|
-| **Linear** $|mx + c|$ | V-shape, cusp at $x = -c/m$ |
-| **Quadratic** $|ax^2+bx+c|$ | Cusps at $x$-intercepts, portions of parabola below $x$-axis reflected upward |
-| **Cubic** $|(x-p)(x-q)(x-r)|$ | Cusps at all three $x$-intercepts |
-| **Trigonometric** $|a\sin bx + c|$ | Period halved (for $\sin$, from $2\pi$ to $\pi$), troughs become peaks |
-| **Trigonometric** $|a\cos bx + c|$ | Period halved (for $\cos$, from $2\pi$ to $\pi$), troughs become peaks |
-| **Trigonometric** $|a\tan bx + c|$ | Vertical asymptotes unchanged, graph reflected to make $y \geq 0$ |
-| **Exponential** $|a^x|$ | Same as $a^x$ (since $a^x > 0$) |
-| **Logarithmic** $|\log_a x|$ | Cusp at $x$-intercept, part where $x < 1$ reflected upward |
-
-### 5.5.3 Solving Absolute Value Equations and Inequalities
-
-**Equation $|f(x)| = k$ ($k > 0$)**: Equivalent to $f(x) = k$ or $f(x) = -k$.
-
-**Inequality $|f(x)| < k$ ($k > 0$)**: Equivalent to $-k < f(x) < k$.
-
-**Inequality $|f(x)| > k$ ($k > 0$)**: Equivalent to $f(x) > k$ or $f(x) < -k$.
-
 ---
 
-### Worked Examples 4.5 (Absolute Value Functions)
-
-**Example 1** (Absolute value of a linear function — V-shape): Sketch the graph of $y = |2x - 3|$ and find the values of $x$ for which $y = 5$.
+**Example 4**: Sketch the graph of $y = |(x + 2)(x - 1)(x - 3)|$.
 
 **Solution**:
 
-**Sketch**:
+First sketch the graph of $f(x) = (x + 2)(x - 1)(x - 3)$.
 
-$f(x) = 2x - 3$, $f(x) = 0$ when $x = 1.5$.
+$f(x)$ is negative on the intervals $(-\infty, -2)$ and $(1, 3)$.
 
-When $x \geq 1.5$, $2x - 3 \geq 0$, so $|2x-3| = 2x-3$ (straight line, slope $2$).
-When $x < 1.5$, $2x - 3 < 0$, so $|2x-3| = -(2x-3) = -2x+3$ (straight line, slope $-2$).
+Reflect these parts upward about the $x$-axis.
 
-The graph is V-shaped, with the cusp at $(1.5, 0)$.
-
-**Solve $|2x-3| = 5$**:
-
-Case 1: $2x-3 = 5 \Rightarrow 2x = 8 \Rightarrow x = 4$
-Case 2: $2x-3 = -5 \Rightarrow 2x = -2 \Rightarrow x = -1$
-
-Solutions are $x = 4$ or $x = -1$.
+Final graph features:
+- $x$-intercepts remain the same: $x = -2, 1, 3$ (at these points the graph "touches" the $x$-axis but does not cross)
+- The entire graph lies above or on the $x$-axis
+- The troughs on $(-\infty, -2)$ and $(1, 3)$ become peaks
+- The peak on $(-2, 1)$ remains above
 
 ---
 
-**Example 2** (Absolute value of a quadratic function): Sketch the graph of $y = |x^2 - 4x + 3|$.
+**Example 5**: Sketch the graph of $y = |(x - 1)(x - 2)(x - 4)|$ and label the axis intercepts.
 
 **Solution**:
 
-**Step 1** (Sketch the original function): $y = x^2 - 4x + 3 = (x-1)(x-3)$.
+$f(x) = (x - 1)(x - 2)(x - 4)$ has $x$-intercepts at $1, 2, 4$.
 
-- $x$-intercepts: $x = 1$ and $x = 3$
-- Vertex: $x = 2$, $y = 4 - 8 + 3 = -1$, i.e., $(2, -1)$
-- Opens upward ($a = 1 > 0$)
+Sign of $f(x)$:
 
-**Step 2** (Take absolute value): On the interval $[1, 3]$, the original function $f(x) \leq 0$; this part is reflected upward. For $x < 1$ and $x > 3$, $f(x) > 0$, so these parts remain unchanged.
+| Interval | $(-\infty, 1)$ | $(1, 2)$ | $(2, 4)$ | $(4, \infty)$ |
+|------|-------|-------|-------|-------|
+| $f(x)$ | − | + | − | + |
 
-**Step 3** (Mark key points): Cusps at $x = 1$ and $x = 3$. After reflection, the original vertex $(2, -1)$ becomes $(2, 1)$.
+$f(x)$ is negative on $(-\infty, 1)$ and $(2, 4)$. Reflect these parts upward.
 
-Range is $[0, \infty)$.
+$y$-intercept: $|f(0)| = |(-1)(-2)(-4)| = |-8| = 8$, point $(0, 8)$.
 
 ---
 
-**Example 3** (Absolute value graph and sign analysis of a cubic function): Given $f(x) = (x+1)(x-1)(x-2)$.
-
-(i) Sketch the graph of $y = |f(x)|$;
-(ii) Discuss the number of intersection points between $|f(x)|$ and $y = 2$.
+**Example 6**: Discuss how the number of solutions of $|(x + 1)(x - 2)(x - 5)| = k$ ($k > 0$) varies with $k$.
 
 **Solution**:
 
-(i) **Sign analysis**:
+Sketch the graph of $y = |(x + 1)(x - 2)(x - 5)|$. $x$-intercepts are $-1, 2, 5$.
 
-| Interval | Test point | $(x+1)$ | $(x-1)$ | $(x-2)$ | Sign of $f(x)$ | $|f(x)|$ |
-|------|--------|---------|---------|---------|------------|----------|
-| $x < -1$ | $x=-2$ | neg | neg | neg | **neg** | reflected to positive |
-| $-1 < x < 1$ | $x=0$ | pos | neg | neg | **pos** | unchanged |
-| $1 < x < 2$ | $x=1.5$ | pos | pos | neg | **neg** | reflected to positive |
-| $x > 2$ | $x=3$ | pos | pos | pos | **pos** | unchanged |
+Sign of $f(x) = (x + 1)(x - 2)(x - 5)$:
 
-$x$-intercepts: $x = -1, 1, 2$ (all cusps).
-$y$-intercept: $f(0) = (1)(-1)(-2) = 2$.
+| Interval | $(-\infty, -1)$ | $(-1, 2)$ | $(2, 5)$ | $(5, \infty)$ |
+|------|--------|--------|--------|--------|
+| $f(x)$ | − | + | − | + |
 
-(ii) Intersections of $y = 2$ with $|f(x)|$:
-- On $(-1, 1)$: $f(0) = 2$, one intersection.
-- In the reflected region $x < -1$: $|f(x)| = -f(x)$. $f(-2) = (-1)(-3)(-4) = -12$, $|f(-2)| = 12$, $f(-1) = 0$. By continuity, $y = 2$ intersects once in this region.
-- In the reflected region $(1, 2)$: similarly intersects once.
+Negative intervals (reflected upward): $(-\infty, -1)$ and $(2, 5)$.
 
-Therefore there are **3 intersection points** in total.
+Let $M_1$ be the maximum value of $f(x)$ on $(-1, 2)$, and $M_2$ be the maximum value of $|f(x)|$ on $(2, 5)$ (i.e., the absolute value of the minimum of $f(x)$ on $(2,5)$).
+
+- If $0 < k < \min(M_1, M_2)$: 6 solutions (6 intersections of the horizontal line with the graph)
+- If $k = M_1$ or $k = M_2$: some intersections coincide, the number of solutions decreases
+- If $k > \max(M_1, M_2)$: 2 solutions
+
+> **Note**: This type of problem usually appears in more difficult questions and requires combining derivatives to find local extreme values.
 
 ---
 
-**Example 4** (Form $|a\sin bx + c|$ — Syllabus 1.4 specified): Sketch the graph of $y = |\sin x|$ on $[0, 2\pi]$.
+### 4.4.3 Graphical Solution of Cubic Inequalities
 
-**Solution**:
+For $f(x) \ge d$ (or $>, \le, <$), where $f(x)$ is the product of three linear factors:
 
-First sketch $y = \sin x$:
-- On $[0, \pi]$, $\sin x \geq 0$ (on or above the $x$-axis)
-- On $[\pi, 2\pi]$, $\sin x \leq 0$ (below the $x$-axis)
+**Graphical solution steps**:
 
-Take absolute value:
-- $[0, \pi]$: unchanged
-- $[\pi, 2\pi]$: reflected upward ($|\sin x| = -\sin x$)
-
-Graph features:
-- Two identical "arches": $(0,0)\to(\frac{\pi}{2},1)\to(\pi,0)$ and $(\pi,0)\to(\frac{3\pi}{2},1)\to(2\pi,0)$
-- **Period**: $\pi$ (the original $\sin x$ has period $2\pi$; after reflection, it repeats every $\pi$)
-- **Range**: $[0, 1]$
-- **Cusps**: at $x = 0, \pi, 2\pi$, etc.
+1. Sketch the graph of $y = f(x)$ (label the three $x$-intercepts and the $y$-intercept)
+2. Draw the horizontal line $y = d$
+3. Find the intervals where $f(x)$ is above the line (for $f(x) > d$) or below the line (for $f(x) < d$)
+4. Find the intersection points if necessary
 
 ---
 
-**Example 5** (Form $|a\cos bx + c|$ — Syllabus 1.4 specified): Sketch the graph of $y = |3\cos 2x - 1|$ on $[0, \pi]$.
+**Example 7**: Solve $(x + 1)(x - 2)(x - 4) \ge 0$.
 
 **Solution**:
 
-**Step 1** (Sketch the original function $y = 3\cos 2x - 1$):
-- Amplitude $3$, period $\dfrac{2\pi}{2} = \pi$, shifted down by $1$ unit
-- Maximum: $3(1) - 1 = 2$, minimum: $3(-1) - 1 = -4$
-- Zeros: $3\cos 2x - 1 = 0 \Rightarrow \cos 2x = \dfrac13$
-  $2x = \arccos\dfrac13$ or $2x = 2\pi - \arccos\dfrac13$
-  i.e., $x = \dfrac12\arccos\dfrac13$ or $x = \pi - \dfrac12\arccos\dfrac13$
-  Let $\alpha = \dfrac12\arccos\dfrac13 \approx 0.615$ radians
+$f(x) = (x + 1)(x - 2)(x - 4)$, $d = 0$ (i.e., comparing with the $x$-axis).
 
-**Step 2** (Take absolute value):
-- On the interval between the two zeros ($\alpha < x < \pi - \alpha$), $3\cos 2x - 1 \leq 0$, this part is reflected upward
-- The remaining parts are unchanged
+The three roots are $-1, 2, 4$, and the leading coefficient is positive.
 
-**Step 3** (Mark key points):
-- Cusps: at $x = \alpha$ and $x = \pi - \alpha$
-- Reflected "peak": the original minimum at $x = \dfrac{\pi}{2}$, where $3\cos\pi - 1 = -4$, becomes $4$
-- Original maxima at $x = 0$ (value $2$) and $x = \pi$ (value $2$) remain unchanged
+Sign table:
 
-**Final graph features**:
-- Range: $[0, 4]$
-- Number of cusps (in one period): 2
-- Asymptotes: none
+| Interval | $(-\infty, -1)$ | $(-1, 2)$ | $(2, 4)$ | $(4, \infty)$ |
+|------|---------|--------|--------|--------|
+| $f(x)$ | − | + | − | + |
+
+$f(x) \ge 0$ holds for $x \in [-1, 2] \cup [4, \infty)$.
 
 ---
 
-**Example 6** (Form $|a\tan bx + c|$ — Syllabus 1.4 specified): Sketch the graph of $y = |\tan x - 1|$ on $\left(-\dfrac{\pi}{2}, \dfrac{\pi}{2}\right)$.
+**Example 8**: Solve $(x - 1)(x - 3)(x - 5) < 0$.
 
 **Solution**:
 
-**Step 1** (Sketch the original function $y = \tan x - 1$):
-- $\tan x$ has period $\pi$, shifted down by $1$ unit
-- Vertical asymptotes: $x = -\dfrac{\pi}{2}$ and $x = \dfrac{\pi}{2}$
-- Zero: $\tan x - 1 = 0 \Rightarrow \tan x = 1 \Rightarrow x = \dfrac{\pi}{4}$ (within $(-\frac{\pi}{2}, \frac{\pi}{2})$)
-- As $x \to \dfrac{\pi}{2}^-$, $\tan x \to \infty$, $\tan x - 1 \to \infty$
-- As $x \to -\dfrac{\pi}{2}^+$, $\tan x \to -\infty$, $\tan x - 1 \to -\infty$
+The three roots are $1, 3, 5$, and the leading coefficient is positive.
 
-**Step 2** (Take absolute value):
-- When $x < \dfrac{\pi}{4}$, $\tan x - 1 < 0$, reflect upward
-- When $x > \dfrac{\pi}{4}$, $\tan x - 1 > 0$, unchanged
-- When $x = \dfrac{\pi}{4}$, $\tan\dfrac{\pi}{4} - 1 = 0$, cusp
+Sign table:
 
-**Step 3** (Analyse behaviour after reflection):
-- In the region $x < \dfrac{\pi}{4}$, $|\tan x - 1| = -(\tan x - 1) = 1 - \tan x$
-  As $x \to -\dfrac{\pi}{2}^+$, $\tan x \to -\infty$, $1 - \tan x \to \infty$
-- In the region $x > \dfrac{\pi}{4}$, $|\tan x - 1| = \tan x - 1$
-  As $x \to \dfrac{\pi}{2}^-$, $\tan x \to \infty$, $\tan x - 1 \to \infty$
+| Interval | $(-\infty, 1)$ | $(1, 3)$ | $(3, 5)$ | $(5, \infty)$ |
+|------|------|------|------|------|
+| $f(x)$ | − | + | − | + |
 
-**Final graph features**:
-- Vertical asymptotes still at $x = -\dfrac{\pi}{2}$ and $x = \dfrac{\pi}{2}$ (absolute value does not change the position of asymptotes)
-- Cusp at $x = \dfrac{\pi}{4}$
-- The graph tends to infinity on both sides of the cusp
-- Range: $[0, \infty)$ (minimum value $0$ at $x = \dfrac{\pi}{4}$)
+$f(x) < 0$ holds for $x \in (-\infty, 1) \cup (3, 5)$.
 
 ---
 
-**Example 7** (Absolute value equation — quadratic type): Solve $|x^2 - 3x + 2| = 2$.
+**Example 9**: Given $f(x) = (2x + 1)(x - 2)(x - 3)$, solve $f(x) \le 0$.
 
 **Solution**:
 
-Original quadratic: $x^2 - 3x + 2 = (x-1)(x-2)$, roots at $x = 1, 2$.
+Zeros: $2x + 1 = 0 \Rightarrow x = -\frac{1}{2}$, and $x = 2, x = 3$.
 
-**Case 1**: $x^2 - 3x + 2 = 2$
+In order: $-\frac{1}{2}, 2, 3$.
 
-$$
-x^2 - 3x = 0 \Rightarrow x(x-3) = 0 \Rightarrow x = 0 \text{ or } x = 3
-$$
+Leading coefficient: $2x \cdot x \cdot x = 2x^3$, coefficient positive.
 
-Check: $x = 0$ gives $0 - 0 + 2 = 2 > 0$ (in the non-negative region), valid. $x = 3$ gives $9 - 9 + 2 = 2 > 0$, valid.
+Sign table:
 
-**Case 2**: $x^2 - 3x + 2 = -2$
+| Interval | $(-\infty, -\frac{1}{2})$ | $(-\frac{1}{2}, 2)$ | $(2, 3)$ | $(3, \infty)$ |
+|------|-------------|-----------|--------|--------|
+| $(2x+1)$ | − | + | + | + |
+| $(x-2)$ | − | − | + | + |
+| $(x-3)$ | − | − | − | + |
+| $f(x)$ | − | + | − | + |
 
-$$
-x^2 - 3x + 4 = 0
-$$
-
-Discriminant $\Delta = 9 - 16 = -7 < 0$, no real solutions.
-
-Therefore the solutions are $x = 0$ or $x = 3$.
+$f(x) \le 0$ holds for $x \in (-\infty, -\frac{1}{2}] \cup [2, 3]$.
 
 ---
 
-**Example 8** (Absolute value inequality — squaring technique): Solve $|x-1| > |2x+3|$.
+## 4.5 Simultaneous Equations
 
-**Solution**:
+### 4.5.1 Graphical Meaning of Simultaneous Equations
 
-Both sides are non-negative, so we can square both sides without changing the inequality direction:
+The solution to two simultaneous equations $\begin{cases} y = f(x) \\ y = g(x) \end{cases}$ is the coordinates of the **intersection points** of the two function graphs.
 
-$$
-(x-1)^2 > (2x+3)^2
-$$
+### 4.5.2 Line with Line
 
-Expand:
-
-$$
-x^2 - 2x + 1 > 4x^2 + 12x + 9
-$$
-
-Rearrange:
-
-$$
-0 > 3x^2 + 14x + 8 \Rightarrow 3x^2 + 14x + 8 < 0
-$$
-
-Find roots:
-
-$$
-x = \frac{-14 \pm \sqrt{196 - 96}}{6} = \frac{-14 \pm 10}{6}
-$$
-
-$x = \dfrac{-14 + 10}{6} = -\dfrac{4}{6} = -\dfrac{2}{3}$, $x = \dfrac{-14 - 10}{6} = -\dfrac{24}{6} = -4$.
-
-Since the coefficient of $x^2$ is $3 > 0$, the parabola opens upward, and the inequality holds between the roots:
-
-$$
--4 < x < -\frac{2}{3}
-$$
+The most common methods for solving systems of two linear equations are **elimination** and **substitution**.
 
 ---
 
-**Example 9** (Extreme values of absolute value functions — geometric interpretation): Function $f(x) = |x-1| + |x-3|$, find the minimum value of $f(x)$.
+**Example 1**: Solve $\begin{cases} 3x + 2y = 7 \\ 5x - 3y = 37 \end{cases}$.
 
-**Solution**:
+**Solution (Elimination method)**:
 
-**Geometric interpretation**: $|x-1|$ is the distance from $x$ to $1$ on the number line, $|x-3|$ is the distance from $x$ to $3$. $f(x)$ is the sum of these two distances.
-
-When $x$ lies between $[1, 3]$, the sum of the two distances is always equal to the segment length $2$.
-When $x < 1$ or $x > 3$, the sum is greater than $2$.
-
-Therefore the minimum value of $f(x)$ is $2$, attained for $x \in [1, 3]$.
-
-**Algebraic verification** — piecewise analysis:
+Multiply the first equation by $3$ and the second by $2$:
 
 $$
-f(x) = \begin{cases}
--(x-1) - (x-3) = -2x + 4, & x < 1 \\
-(x-1) - (x-3) = 2, & 1 \leq x \leq 3 \\
-(x-1) + (x-3) = 2x - 4, & x > 3
+\begin{cases}
+9x + 6y = 21 \\
+10x - 6y = 74
 \end{cases}
 $$
 
-When $x < 1$, $f(x) = -2x + 4 > 2$ (since $-2x > -2$).
-When $1 \leq x \leq 3$, $f(x) = 2$.
-When $x > 3$, $f(x) = 2x - 4 > 2$.
+Adding: $19x = 95 \Rightarrow x = 5$
 
-The minimum value is $2$.
+Substitute into the first equation: $3(5) + 2y = 7 \Rightarrow 15 + 2y = 7 \Rightarrow 2y = -8 \Rightarrow y = -4$
+
+Therefore the solution is $(x, y) = (5, -4)$.
 
 ---
 
-## Chapter Practice Problems
+**Example 2**: Solve $\begin{cases} 2x - 5y = 3 \\ 4x + y = 17 \end{cases}$.
 
-### I. Domain and Range (6 questions)
+**Solution (Substitution method)**:
 
-1. Find the domain of $f(x) = \dfrac{\sqrt{x+3}}{x-5}$.
+From the second equation: $y = 17 - 4x$.
 
-2. Given $f(x) = x^2 - 6x + 10$, $x \in \mathbb{R}$. Find the minimum value of $f(x)$ and its range.
+Substitute into the first equation:
 
-3. Find the domain and range of $f(x) = \ln(4 - x^2)$.
+$$
+2x - 5(17 - 4x) = 3
+$$
 
-4. Find the domain of $f(x) = \dfrac{1}{\sqrt{2x-1}} + \ln(5-x)$.
+$$
+2x - 85 + 20x = 3
+$$
 
-5. Determine whether $y = \pm \sqrt{9 - x^2}$ ($|x| \leq 3$) is a function, and explain why.
+$$
+22x = 88
+$$
 
-6. Given $f(x) = \dfrac{3x-1}{x+2}$, find the range of $f$ and determine whether $f$ is one–one.
+$$
+x = 4
+$$
 
-### II. Linear and Cubic Functions (5 questions)
+Substitute back: $y = 17 - 4(4) = 1$
 
-7. Line $L$ passes through $(2, -1)$ and is parallel to $y = 3x + 2$. Find the equation of $L$.
+Therefore the solution is $(x, y) = (4, 1)$.
 
-8. Given $f(x) = x^3 - 2x^2 - 5x + 6$.
-   (i) Verify that $x = 1$ is a root of $f(x)$ and fully factorise $f(x)$;
-   (ii) Find all solutions of $f(x) = 0$.
+---
 
-9. Given the cubic function $f(x) = x^3 - 3x^2 - 9x + 11$, find $f'(x)$ and solve $f'(x) = 0$, determining the type of stationary points.
+**Example 3**: Solve $\begin{cases} \dfrac{x}{2} + \dfrac{y}{3} = 4 \\ \dfrac{x}{4} - \dfrac{y}{2} = 0 \end{cases}$.
 
-10. Solve the cubic inequality $(x+1)(x-2)(x-4) > 0$.
+**Solution**:
 
-11. Given that $f(x) = x^3 + kx^2 - 5x - 6$ is exactly divisible by $x+2$, find $k$ and fully factorise $f(x)$.
+First clear denominators. Multiply the first equation by $6$ and the second by $4$:
 
-### III. Exponentials and Logarithms (9 questions)
+$$
+\begin{cases}
+3x + 2y = 24 \\
+x - 2y = 0
+\end{cases}
+$$
 
-12. Simplify: $\log_3 54 - \log_3 2 + \log_3 \dfrac13$.
+Adding the two equations: $4x = 24 \Rightarrow x = 6$
 
-13. Solve $2^{x+1} = 5$, giving the result in terms of natural logarithms.
+Substitute into $x - 2y = 0 \Rightarrow 6 - 2y = 0 \Rightarrow y = 3$
 
-14. Solve $\log_3 (x+2) + \log_3 (x-4) = 2$.
+Therefore the solution is $(x, y) = (6, 3)$.
 
-15. Solve $3^{2x} - 10 \cdot 3^x + 9 = 0$.
+---
 
-16. Compute: $\log_2 3 \cdot \log_3 4 \cdot \log_4 5 \cdot \log_5 2$.
+### 4.5.3 Line with Curve
 
-17. Function $f(x) = 2e^{x} - 3$. Find the horizontal asymptote, $y$-intercept and $x$-intercept of $f(x)$.
+The general method is **substitution**: solve for one variable from the linear equation and substitute into the quadratic equation, obtaining a quadratic equation in one variable. The discriminant $\Delta$ determines the number of intersection points:
 
-18. Solve $3^x < 7$.
+- $\Delta > 0$: Two distinct intersection points (intersect at two points)
+- $\Delta = 0$: One intersection point (tangent)
+- $\Delta < 0$: No intersection points (do not meet)
 
-19. Given $\log_a 3 = p$, $\log_a 7 = q$. Express $\log_a 21$ and $\log_a \dfrac73$ in terms of $p$ and $q$.
+---
 
-20. Solve $\log_2 x + \log_4 x = 3$. (Hint: Use the change of base formula to convert $\log_4 x$ to base $2$.)
+**Example 4**: Find the intersection points of the line $y = 2x - 1$ and the curve $y = x^2 - 2x + 2$.
 
-### IV. Inverse Functions and Composite Functions (8 questions)
+**Solution**:
 
-21. Find the inverse $f^{-1}(x)$ of $f(x) = \dfrac{3x - 2}{4}$.
+Set $2x - 1 = x^2 - 2x + 2$:
 
-22. Given $f(x) = x^2 + 2x$, $x \geq -1$. Find $f^{-1}(x)$ and its domain.
+$$
+0 = x^2 - 4x + 3
+$$
 
-23. Given $f(x) = 2x + 1$, $g(x) = \dfrac1x$. Find $fg(x)$ and $gf(x)$, and find the domain of $gf(x)$.
+$$
+(x - 1)(x - 3) = 0
+$$
 
-24. Given $f(x) = e^{3x}$, find $f^{-1}(x)$.
+$$
+x = 1 \quad \text{or} \quad x = 3
+$$
 
-25. Given $f(x) = \ln(x+2)$, $x > -2$. Find $f^{-1}(x)$.
+Substitute into $y = 2x - 1$:
 
-26. Explain in words why $f(x) = x^4$ (domain $\mathbb{R}$) has no inverse.
+- $x = 1$: $y = 1$, intersection point $(1, 1)$
+- $x = 3$: $y = 5$, intersection point $(3, 5)$
 
-27. $f(x) = \sqrt{x+1}$, $g(x) = x^2 - 4$. Find $fg(x)$ and its domain.
+---
 
-28. Given $f(x) = x^2$, $x \geq 0$, $g(x) = 2x + 1$. Verify $\text{Domain}(gf) \subseteq \text{Domain}(f)$.
+**Example 5**: Find the value of $k$ such that the line $y = 3x + k$ is tangent to the curve $y = x^2 - 4x + 7$.
 
-### V. Absolute Value Functions (6 questions)
+**Solution**:
 
-29. Sketch the graph of $y = |x-2|$ and solve $|x-2| = 3$.
+Set $3x + k = x^2 - 4x + 7$:
 
-30. Solve $|2x+1| < 5$.
+$$
+0 = x^2 - 7x + 7 - k
+$$
 
-31. Sketch the graph of $y = |\cos x|$ on $[0, 2\pi]$ and state its period.
+Tangency condition: $\Delta = 0$
 
-32. Solve $|x^2 - 5x + 6| = 2$.
+$$
+\Delta = (-7)^2 - 4(1)(7 - k) = 49 - 28 + 4k = 21 + 4k = 0
+$$
 
-33. Solve $|x+2| \geq 3$.
+$$
+k = -\frac{21}{4}
+$$
 
-34. Function $f(x) = |x-2| + |x+1|$, find the minimum value of $f(x)$.
+When $k = -\frac{21}{4}$, the line is tangent to the curve.
 
-### VI. Trigonometric Absolute Values (3 new questions — Syllabus 1.4 specified)
+Point of tangency: $x^2 - 7x + 7 - (-\frac{21}{4}) = x^2 - 7x + 7 + \frac{21}{4} = x^2 - 7x + \frac{49}{4} = (x - \frac{7}{2})^2 = 0$
 
-35. Sketch the key features of $y = |2\cos x + 1|$ on $[0, 2\pi]$, labelling key points and the positions of cusps.
+So $x = \frac{7}{2}$, $y = 3(\frac{7}{2}) - \frac{21}{4} = \frac{42}{4} - \frac{21}{4} = \frac{21}{4}$.
 
-36. Sketch the graph of $y = |\tan x|$ on $\left(-\dfrac{\pi}{2}, \dfrac{\pi}{2}\right)$, indicating the positions of asymptotes.
+The point of tangency is $(\frac{7}{2}, \frac{21}{4})$.
 
-37. Given $f(x) = |3\sin 2x - 2|$, find the maximum and minimum values of $f(x)$ on $[0, \pi]$.
+---
 
-### VII. Domain Restrictions and Existence of Composite Functions (1 new question — Syllabus 1.2)
+**Example 6**: Determine the relative position of the line $y = 2x + 5$ and the circle $x^2 + (y - 1)^2 = 5$.
 
-38. Given $f(x) = \sqrt{x-2}$, $g(x) = \dfrac{1}{\sqrt{5-x}}$. Find $gf(x)$ and its domain, and verify $\text{Domain}(gf) \subseteq \text{Domain}(f)$.
+**Solution**:
+
+Substitute $y = 2x + 5$:
+
+$$
+x^2 + (2x + 5 - 1)^2 = 5
+$$
+
+$$
+x^2 + (2x + 4)^2 = 5
+$$
+
+$$
+x^2 + 4x^2 + 16x + 16 = 5
+$$
+
+$$
+5x^2 + 16x + 11 = 0
+$$
+
+Discriminant $\Delta = 16^2 - 4(5)(11) = 256 - 220 = 36 > 0$
+
+Therefore the line intersects the circle at two distinct points.
+
+Solve $5x^2 + 16x + 11 = 0$:
+
+$$
+x = \frac{-16 \pm \sqrt{36}}{10} = \frac{-16 \pm 6}{10}
+$$
+
+$$
+x = -1 \quad \text{or} \quad x = -\frac{11}{5}
+$$
+
+Corresponding $y = 2(-1) + 5 = 3$ and $y = 2(-\frac{11}{5}) + 5 = -\frac{22}{5} + 5 = \frac{3}{5}$.
+
+The intersection points are $(-1, 3)$ and $(-\frac{11}{5}, \frac{3}{5})$.
+
+---
+
+### 4.5.4 Curve with Curve
+
+When both equations are quadratic (or of higher degree), substituting may yield a higher-degree equation, but it can usually be simplified through factorisation or clever substitution.
+
+---
+
+**Example 7**: Solve $\begin{cases} x^2 + y^2 = 10 \\ y = 3x \end{cases}$.
+
+**Solution**:
+
+Substitute $y = 3x$ into the circle equation:
+
+$$
+x^2 + (3x)^2 = 10
+$$
+
+$$
+x^2 + 9x^2 = 10
+$$
+
+$$
+10x^2 = 10
+$$
+
+$$
+x^2 = 1
+$$
+
+$$
+x = \pm 1
+$$
+
+Corresponding $y = 3(\pm 1) = \pm 3$.
+
+Solutions: $(1, 3)$ and $(-1, -3)$.
+
+---
+
+**Example 8**: Solve $\begin{cases} x^2 + y^2 = 41 \\ xy = 20 \end{cases}$.
+
+**Solution**:
+
+From $xy = 20$, $y = \frac{20}{x}$ ($x \neq 0$). Substitute into the first equation:
+
+$$
+x^2 + \left(\frac{20}{x}\right)^2 = 41
+$$
+
+$$
+x^2 + \frac{400}{x^2} = 41
+$$
+
+Multiply both sides by $x^2$:
+
+$$
+x^4 + 400 = 41x^2
+$$
+
+$$
+x^4 - 41x^2 + 400 = 0
+$$
+
+Let $u = x^2 \ge 0$:
+
+$$
+u^2 - 41u + 400 = 0
+$$
+
+$$
+(u - 16)(u - 25) = 0
+$$
+
+$$
+u = 16 \quad \text{or} \quad u = 25
+$$
+
+$x^2 = 16 \Rightarrow x = \pm 4$, corresponding $y = \frac{20}{\pm 4} = \pm 5$
+
+$x^2 = 25 \Rightarrow x = \pm 5$, corresponding $y = \frac{20}{\pm 5} = \pm 4$
+
+Therefore the solutions are $(4, 5)$, $(-4, -5)$, $(5, 4)$, $(-5, -4)$.
+
+---
+
+**Example 9**: Solve $\begin{cases} y - x + 3 = 0 \\ x^2 - 3xy + y^2 + 19 = 0 \end{cases}$.
+
+**Solution**:
+
+From the first equation: $y = x - 3$.
+
+Substitute into the second equation:
+
+$$
+x^2 - 3x(x - 3) + (x - 3)^2 + 19 = 0
+$$
+
+$$
+x^2 - 3x^2 + 9x + x^2 - 6x + 9 + 19 = 0
+$$
+
+$$
+-x^2 + 3x + 28 = 0
+$$
+
+Multiply by $-1$:
+
+$$
+x^2 - 3x - 28 = 0
+$$
+
+$$
+(x - 7)(x + 4) = 0
+$$
+
+$$
+x = 7 \quad \text{or} \quad x = -4
+$$
+
+Corresponding $y = 7 - 3 = 4$ and $y = -4 - 3 = -7$.
+
+Solutions: $(7, 4)$ and $(-4, -7)$.
+
+---
+
+## Practice Problems
+
+### Group A: Absolute Value Equations
+
+**A1**: Solve $|4x - 3| = 9$.
+**A2**: Solve $|5 - 3x| = 7$.
+**A3**: Solve $|2x + 1| = x + 5$.
+**A4**: Solve $|x - 4| = 2x - 5$.
+**A5**: Solve $|3x + 2| = |x - 6|$.
+**A6**: Solve $|2x - 5| = |4x + 3|$.
+**A7**: Solve $|x^2 - 5x + 6| = 2$.
+**A8**: Solve $|x^2 - 2x - 3| = 3$.
+
+---
+
+### Group B: Absolute Value Inequalities
+
+**B1**: Solve $|3x + 1| > 7$.
+**B2**: Solve $2|5 - x| \le 8$.
+**B3**: Solve $|2x - 3| \le |x + 2|$.
+**B4**: Solve $2|x + 1| > |3x - 2|$.
+**B5**: Solve $|x + 1| \le 2x + 3$.
+**B6**: Solve $|2x - 3| > x + 1$.
+**B7**: Solve $|x^2 - 4| \le 5$.
+**B8**: Solve $|x^2 - 3x| > 2$.
+
+---
+
+### Group C: Substitution Method
+
+**C1**: Solve $2^{2x} - 6 \cdot 2^x + 8 = 0$.
+**C2**: Solve $e^{2x} - 5e^x + 6 = 0$.
+**C3**: Solve $5e^x = 8 - 3e^{-x}$.
+**C4**: Solve $(\ln x)^2 + \ln x - 6 = 0$.
+**C5**: Solve $2(\log_3 x)^2 - 5\log_3 x + 2 = 0$.
+**C6**: Solve $x - 6\sqrt{x} + 5 = 0$.
+**C7**: Solve $x^{\frac{2}{3}} - 2x^{\frac{1}{3}} - 3 = 0$.
+**C8**: Solve $x^2 + \frac{1}{x^2} - 3\left(x + \frac{1}{x}\right) + 2 = 0$.
+
+---
+
+### Group D: Cubic Polynomial Graphs and Inequalities
+
+**D1**: Sketch the graph of $f(x) = (x + 3)(x - 2)(x - 5)$, labelling the axis intercepts.
+**D2**: Sketch the graph of $f(x) = (2x + 3)(x - 1)(x - 4)$.
+**D3**: Sketch the graph of $y = |(x + 3)(x - 2)(x - 5)|$.
+**D4**: Solve $(x + 2)(x - 1)(x - 4) \ge 0$.
+**D5**: Solve $(x - 1)(x - 3)(x - 6) < 0$.
+**D6**: Given $f(x) = (x + 1)(x - 2)(x - 5)$, solve $f(x) \le 0$.
+
+---
+
+### Group E: Simultaneous Equations
+
+**E1**: Solve $\begin{cases} 2x + 3y = 8 \\ 5x - 2y = 1 \end{cases}$.
+**E2**: Solve $\begin{cases} 4x - 3y = 11 \\ 3x + 2y = 21 \end{cases}$.
+**E3**: Find the intersection points of the line $y = 3x - 2$ and the parabola $y = x^2$.
+**E4**: Find the intersection points of the line $y = 2x + 1$ and the curve $y = x^2 - 3x + 5$.
+**E5**: Find the value of $k$ such that the line $y = x + k$ is tangent to the curve $y = x^2 - 5x + 7$.
+**E6**: Solve $\begin{cases} x^2 + y^2 = 13 \\ y = 2x - 1 \end{cases}$.
+**E7**: Solve $\begin{cases} x^2 + y^2 = 25 \\ xy = 12 \end{cases}$.
+**E8**: Solve $\begin{cases} x^2 - 2xy + y^2 = 1 \\ x + y = 3 \end{cases}$.
 
 ---
 
 ## Answers to Practice Problems
 
-### I. Domain and Range
+### Group A Answers
 
-**1.**
-Condition 1 (root): $x+3 \geq 0 \Rightarrow x \geq -3$.
-Condition 2 (denominator non-zero): $x-5 \neq 0 \Rightarrow x \neq 5$.
-Intersection: $[-3, 5) \cup (5, \infty)$.
+**A1**: $|4x - 3| = 9$
+$4x - 3 = 9$ or $4x - 3 = -9$
+$4x = 12$ or $4x = -6$
+$x = 3$ or $x = -\frac{3}{2}$
 
----
+**A2**: $|5 - 3x| = 7$
+$5 - 3x = 7$ or $5 - 3x = -7$
+$-3x = 2$ or $-3x = -12$
+$x = -\frac{2}{3}$ or $x = 4$
 
-**2.**
-Complete the square:
+**A3**: $|2x + 1| = x + 5$
+Case 1 ($x \ge -\frac{1}{2}$): $2x + 1 = x + 5 \Rightarrow x = 4$ ✓
+Case 2 ($x < -\frac{1}{2}$): $-(2x + 1) = x + 5 \Rightarrow -2x - 1 = x + 5 \Rightarrow -3x = 6 \Rightarrow x = -2$ ✓
+Solutions: $x = 4$ and $x = -2$
 
-$$
-f(x) = (x^2 - 6x + 9) + 1 = (x-3)^2 + 1
-$$
+**A4**: $|x - 4| = 2x - 5$
+Case 1 ($x \ge 4$): $x - 4 = 2x - 5 \Rightarrow -x = -1 \Rightarrow x = 1$, but $1 \ge 4$ is false ✗
+Case 2 ($x < 4$): $-(x - 4) = 2x - 5 \Rightarrow -x + 4 = 2x - 5 \Rightarrow 9 = 3x \Rightarrow x = 3$, $3 < 4$ ✓
+Solution: $x = 3$
 
-Since $(x-3)^2 \geq 0$, $f(x) \geq 1$.
-Minimum at $x = 3$, $f(3) = 1$.
-Range is $[1, \infty)$.
+**A5**: $|3x + 2| = |x - 6|$
+$3x + 2 = x - 6$ or $3x + 2 = -(x - 6)$
+$2x = -8$ or $3x + 2 = -x + 6$
+$x = -4$ or $4x = 4$
+$x = -4$ or $x = 1$
 
----
+**A6**: $|2x - 5| = |4x + 3|$
+$2x - 5 = 4x + 3$ or $2x - 5 = -(4x + 3)$
+$-2x = 8$ or $2x - 5 = -4x - 3$
+$x = -4$ or $6x = 2$
+$x = -4$ or $x = \frac{1}{3}$
 
-**3.**
-Domain: $4 - x^2 > 0 \Rightarrow x^2 < 4 \Rightarrow -2 < x < 2$, i.e., $(-2, 2)$.
+**A7**: $|x^2 - 5x + 6| = 2$
+$x^2 - 5x + 6 = 2$ or $x^2 - 5x + 6 = -2$
+$x^2 - 5x + 4 = 0$ or $x^2 - 5x + 8 = 0$
+$(x - 1)(x - 4) = 0$, $\Delta = 25 - 32 = -7 < 0$, no solution
+$x = 1$ or $x = 4$
 
-Range: Let $u = 4 - x^2$, $x \in (-2, 2)$, then $u \in (0, 4]$.
-$f(x) = \ln u$, $u \in (0, 4]$.
-$\ln u$ is increasing on $(0, 4]$, minimum approaches $-\infty$ (as $u \to 0^+$), maximum is $\ln 4$ (at $u = 4$).
-Range is $(-\infty, \ln 4]$.
-
----
-
-**4.**
-Condition 1 (denominator radicand): $2x-1 > 0$ (strictly greater, as it is in the denominator) $\Rightarrow x > \dfrac12$.
-Condition 2 (logarithm argument): $5 - x > 0 \Rightarrow x < 5$.
-Intersection: $\left(\dfrac12, 5\right)$.
-
----
-
-**5.**
-**Not a function**. For example, when $x = 0$, $y = \pm \sqrt{9 - 0} = \pm 3$, one $x$ corresponds to two $y$ values. The vertical line $x = 0$ intersects the graph at $(0, 3)$ and $(0, -3)$, two points.
-
----
-
-**6.**
-Separate the constant:
-
-$$
-f(x) = \frac{3x-1}{x+2} = \frac{3(x+2) - 7}{x+2} = 3 - \frac{7}{x+2}
-$$
-
-Since $\dfrac{7}{x+2} \neq 0$, $f(x) \neq 3$. Range is $\mathbb{R} \setminus \{3\}$.
-
-One–one test: Suppose $f(a) = f(b)$:
-
-$$
-3 - \frac{7}{a+2} = 3 - \frac{7}{b+2} \Rightarrow \frac{7}{a+2} = \frac{7}{b+2} \Rightarrow a+2 = b+2 \Rightarrow a = b
-$$
-
-Therefore $f$ is one–one.
+**A8**: $|x^2 - 2x - 3| = 3$
+$x^2 - 2x - 3 = 3$ or $x^2 - 2x - 3 = -3$
+$x^2 - 2x - 6 = 0$ or $x^2 - 2x = 0$
+$x = \frac{2 \pm \sqrt{4 + 24}}{2} = 1 \pm \sqrt{7}$ or $x(x - 2) = 0 \Rightarrow x = 0$ or $x = 2$
+Solutions: $x = 1 \pm \sqrt{7}, 0, 2$
 
 ---
 
-### II. Linear and Cubic Functions
+### Group B Answers
 
-**7.**
-Parallel lines have the same slope, $m = 3$.
-Point-slope form: $y - (-1) = 3(x - 2) \Rightarrow y + 1 = 3x - 6 \Rightarrow y = 3x - 7$.
+**B1**: $|3x + 1| > 7$
+$3x + 1 < -7$ or $3x + 1 > 7$
+$3x < -8$ or $3x > 6$
+$x < -\frac{8}{3}$ or $x > 2$
+$x \in (-\infty, -\frac{8}{3}) \cup (2, \infty)$
 
----
+**B2**: $2|5 - x| \le 8$
+$|5 - x| \le 4$
+$-4 \le 5 - x \le 4$
+Left: $-4 \le 5 - x \Rightarrow x \le 9$
+Right: $5 - x \le 4 \Rightarrow -x \le -1 \Rightarrow x \ge 1$
+$x \in [1, 9]$
 
-**8.**
-(i) $f(1) = 1 - 2 - 5 + 6 = 0$, so $x-1$ is a factor.
+**B3**: $|2x - 3| \le |x + 2|$
+$(2x - 3)^2 \le (x + 2)^2$
+$4x^2 - 12x + 9 \le x^2 + 4x + 4$
+$3x^2 - 16x + 5 \le 0$
+$(3x - 1)(x - 5) \le 0$
+$x \in [\frac{1}{3}, 5]$
 
-Synthetic division:
+**B4**: $2|x + 1| > |3x - 2|$
+$4(x + 1)^2 > (3x - 2)^2$
+$4(x^2 + 2x + 1) > 9x^2 - 12x + 4$
+$4x^2 + 8x + 4 > 9x^2 - 12x + 4$
+$0 > 5x^2 - 20x$
+$5x^2 - 20x < 0$
+$5x(x - 4) < 0$
+$0 < x < 4$
+$x \in (0, 4)$
 
-$$
-\begin{array}{c|ccc}
-1 & 1 & -2 & -5 & 6 \\
-  &   & 1  & -1 & -6 \\
-\hline
-  & 1 & -1 & -6 & 0
-\end{array}
-$$
+**B5**: $|x + 1| \le 2x + 3$
+Case 1 ($x \ge -1$): $x + 1 \le 2x + 3 \Rightarrow -2 \le x$, combined with $x \ge -1$ gives $x \ge -1$
+Case 2 ($x < -1$): $-(x + 1) \le 2x + 3 \Rightarrow -x - 1 \le 2x + 3 \Rightarrow -4 \le 3x \Rightarrow x \ge -\frac{4}{3}$
+Combined with $x < -1$ gives $-\frac{4}{3} \le x < -1$
+Union: $x \ge -\frac{4}{3}$, i.e., $x \in [-\frac{4}{3}, \infty)$
 
-Quotient: $x^2 - x - 6 = (x-3)(x+2)$.
+**B6**: $|2x - 3| > x + 1$
+Case 1 ($x \ge \frac{3}{2}$): $2x - 3 > x + 1 \Rightarrow x > 4$, combined gives $x > 4$
+Case 2 ($x < \frac{3}{2}$): $-(2x - 3) > x + 1 \Rightarrow -2x + 3 > x + 1 \Rightarrow 2 > 3x \Rightarrow x < \frac{2}{3}$, combined gives $x < \frac{2}{3}$
+$x \in (-\infty, \frac{2}{3}) \cup (4, \infty)$
 
-Therefore $f(x) = (x-1)(x-3)(x+2)$.
+**B7**: $|x^2 - 4| \le 5$
+$-5 \le x^2 - 4 \le 5$
+Left: $x^2 - 4 \ge -5 \Rightarrow x^2 \ge -1$, always true
+Right: $x^2 - 4 \le 5 \Rightarrow x^2 \le 9 \Rightarrow -3 \le x \le 3$
+$x \in [-3, 3]$
 
-(ii) Solutions of $f(x) = 0$: $x = 1, 3, -2$.
-
----
-
-**9.**
-$f'(x) = 3x^2 - 6x - 9 = 3(x^2 - 2x - 3) = 3(x-3)(x+1)$.
-
-Set $f'(x) = 0$: $x = -1$ or $x = 3$.
-
-Sign test:
-- $x < -1$ (take $x = -2$): $f'(-2) = 3(-5)(-1) = 15 > 0$, increasing
-- $-1 < x < 3$ (take $x = 0$): $f'(0) = 3(-3)(1) = -9 < 0$, decreasing
-- $x > 3$ (take $x = 4$): $f'(4) = 3(1)(5) = 15 > 0$, increasing
-
-$x = -1$: increasing → decreasing → **local maximum**, $f(-1) = -1 - 3 + 9 + 11 = 16$.
-$x = 3$: decreasing → increasing → **local minimum**, $f(3) = 27 - 27 - 27 + 11 = -16$.
-
----
-
-**10.**
-Three roots: $x = -1, 2, 4$. Leading coefficient $a = 1 > 0$.
-
-Sign analysis:
-
-| Interval | $x+1$ | $x-2$ | $x-4$ | Product |
-|------|-------|-------|-------|------|
-| $x < -1$ | neg | neg | neg | **neg** |
-| $-1 < x < 2$ | pos | neg | neg | **pos** |
-| $2 < x < 4$ | pos | pos | neg | **neg** |
-| $x > 4$ | pos | pos | pos | **pos** |
-
-$f(x) > 0$ for $-1 < x < 2$ or $x > 4$.
-
----
-
-**11.**
-By the factor theorem, $f(-2) = 0$:
-
-$$
-f(-2) = (-2)^3 + k(4) - 5(-2) - 6 = -8 + 4k + 10 - 6 = 4k - 4 = 0
-$$
-
-$k = 1$.
-
-Synthetic division by $(x+2)$:
-
-$$
-\begin{array}{c|ccc}
--2 & 1 & 1 & -5 & -6 \\
-   &   & -2 & 2 & 6 \\
-\hline
-   & 1 & -1 & -3 & 0
-\end{array}
-$$
-
-Quotient: $x^2 - x - 3$.
-
-Therefore $f(x) = (x+2)(x^2 - x - 3)$. The quadratic cannot be further factorised over the rationals.
+**B8**: $|x^2 - 3x| > 2$
+$x^2 - 3x < -2$ or $x^2 - 3x > 2$
+Inequality 1: $x^2 - 3x + 2 < 0 \Rightarrow (x - 1)(x - 2) < 0 \Rightarrow 1 < x < 2$
+Inequality 2: $x^2 - 3x - 2 > 0$
+$x = \frac{3 \pm \sqrt{9 + 8}}{2} = \frac{3 \pm \sqrt{17}}{2}$
+$x < \frac{3 - \sqrt{17}}{2}$ or $x > \frac{3 + \sqrt{17}}{2}$
+where $\frac{3 - \sqrt{17}}{2} \approx -0.562$, $\frac{3 + \sqrt{17}}{2} \approx 3.562$
+Solution set: $x \in (-\infty, \frac{3 - \sqrt{17}}{2}) \cup (1, 2) \cup (\frac{3 + \sqrt{17}}{2}, \infty)$
 
 ---
 
-### III. Exponentials and Logarithms
+### Group C Answers
 
-**12.**
+**C1**: $2^{2x} - 6 \cdot 2^x + 8 = 0$
+Let $u = 2^x > 0$: $u^2 - 6u + 8 = 0 \Rightarrow (u - 2)(u - 4) = 0$
+$u = 2$ or $u = 4$
+$2^x = 2 \Rightarrow x = 1$; $2^x = 4 \Rightarrow x = 2$
 
-$$
-\log_3 54 - \log_3 2 = \log_3 \frac{54}{2} = \log_3 27 = 3
-$$
+**C2**: $e^{2x} - 5e^x + 6 = 0$
+Let $u = e^x > 0$: $u^2 - 5u + 6 = 0 \Rightarrow (u - 2)(u - 3) = 0$
+$u = 2$ or $u = 3$
+$e^x = 2 \Rightarrow x = \ln 2$; $e^x = 3 \Rightarrow x = \ln 3$
 
-$$
-3 + \log_3 \frac13 = \log_3 \left(27 \times \frac13\right) = \log_3 9 = 2
-$$
+**C3**: $5e^x = 8 - 3e^{-x}$
+Multiply by $e^x$: $5e^{2x} = 8e^x - 3$
+$5e^{2x} - 8e^x + 3 = 0$
+Let $u = e^x > 0$: $5u^2 - 8u + 3 = 0 \Rightarrow (5u - 3)(u - 1) = 0$
+$u = \frac{3}{5}$ or $u = 1$
+$e^x = \frac{3}{5} \Rightarrow x = \ln \frac{3}{5}$; $e^x = 1 \Rightarrow x = 0$
 
-The value is $2$.
+**C4**: $(\ln x)^2 + \ln x - 6 = 0$
+Let $u = \ln x$: $u^2 + u - 6 = 0 \Rightarrow (u + 3)(u - 2) = 0$
+$u = -3$ or $u = 2$
+$\ln x = -3 \Rightarrow x = e^{-3}$; $\ln x = 2 \Rightarrow x = e^2$
 
----
+**C5**: $2(\log_3 x)^2 - 5\log_3 x + 2 = 0$
+Let $u = \log_3 x$: $2u^2 - 5u + 2 = 0 \Rightarrow (2u - 1)(u - 2) = 0$
+$u = \frac{1}{2}$ or $u = 2$
+$\log_3 x = \frac{1}{2} \Rightarrow x = 3^{1/2} = \sqrt{3}$; $\log_3 x = 2 \Rightarrow x = 3^2 = 9$
 
-**13.**
+**C6**: $x - 6\sqrt{x} + 5 = 0$
+Let $u = \sqrt{x} \ge 0$: $u^2 - 6u + 5 = 0 \Rightarrow (u - 1)(u - 5) = 0$
+$u = 1$ or $u = 5$
+$\sqrt{x} = 1 \Rightarrow x = 1$; $\sqrt{x} = 5 \Rightarrow x = 25$
 
-$$
-2^{x+1} = 5 \Rightarrow \ln(2^{x+1}) = \ln 5 \Rightarrow (x+1)\ln 2 = \ln 5
-$$
+**C7**: $x^{\frac{2}{3}} - 2x^{\frac{1}{3}} - 3 = 0$
+Let $u = x^{\frac{1}{3}}$: $u^2 - 2u - 3 = 0 \Rightarrow (u - 3)(u + 1) = 0$
+$u = 3$ or $u = -1$
+$x^{\frac{1}{3}} = 3 \Rightarrow x = 27$; $x^{\frac{1}{3}} = -1 \Rightarrow x = -1$
 
-$$
-x+1 = \frac{\ln 5}{\ln 2} \Rightarrow x = \frac{\ln 5}{\ln 2} - 1
-$$
-
----
-
-**14.**
-
-$$
-\log_3[(x+2)(x-4)] = 2 \Rightarrow (x+2)(x-4) = 3^2 = 9
-$$
-
-$$
-x^2 - 2x - 8 = 9 \Rightarrow x^2 - 2x - 17 = 0
-$$
-
-$$
-x = \frac{2 \pm \sqrt{4 + 68}}{2} = \frac{2 \pm \sqrt{72}}{2} = \frac{2 \pm 6\sqrt{2}}{2} = 1 \pm 3\sqrt{2}
-$$
-
-Check domain: $x+2 > 0$ and $x-4 > 0 \Rightarrow x > 4$.
-
-$1 + 3\sqrt{2} \approx 5.24 > 4$, valid.
-$1 - 3\sqrt{2} \approx -3.24 < 4$, rejected.
-
-Therefore $x = 1 + 3\sqrt{2}$.
+**C8**: $x^2 + \frac{1}{x^2} - 3\left(x + \frac{1}{x}\right) + 2 = 0$
+Let $u = x + \frac{1}{x}$, then $u^2 = x^2 + 2 + \frac{1}{x^2} \Rightarrow x^2 + \frac{1}{x^2} = u^2 - 2$
+$(u^2 - 2) - 3u + 2 = 0 \Rightarrow u^2 - 3u = 0 \Rightarrow u(u - 3) = 0$
+$u = 0$ or $u = 3$
+$u = 0$: $x + \frac{1}{x} = 0 \Rightarrow x^2 + 1 = 0$, no real solution
+$u = 3$: $x + \frac{1}{x} = 3 \Rightarrow x^2 - 3x + 1 = 0 \Rightarrow x = \frac{3 \pm \sqrt{5}}{2}$
 
 ---
 
-**15.**
-Let $u = 3^x > 0$, then $3^{2x} = (3^x)^2 = u^2$.
+### Group D Answers
 
-$$
-u^2 - 10u + 9 = 0 \Rightarrow (u-1)(u-9) = 0 \Rightarrow u = 1 \text{ or } u = 9
-$$
+**D1**: $f(x) = (x + 3)(x - 2)(x - 5)$
+$x$-intercepts: $-3, 2, 5$
+$y$-intercept: $f(0) = 3 \times (-2) \times (-5) = 30$, point $(0, 30)$
+Leading coefficient positive. As $x \to -\infty$, $f(x) \to -\infty$; as $x \to \infty$, $f(x) \to \infty$
+Sign: $(-\infty, -3)$: −; $(-3, 2)$: +; $(2, 5)$: −; $(5, \infty)$: +
 
-$3^x = 1 \Rightarrow x = 0$.
-$3^x = 9 \Rightarrow x = 2$.
+**D2**: $f(x) = (2x + 3)(x - 1)(x - 4)$
+$x$-intercepts: $-\frac{3}{2}, 1, 4$
+$y$-intercept: $f(0) = 3 \times (-1) \times (-4) = 12$, point $(0, 12)$
+Leading coefficient $2 > 0$, end behaviour same as D1.
+Sign: $(-\infty, -\frac{3}{2})$: −; $(-\frac{3}{2}, 1)$: +; $(1, 4)$: −; $(4, \infty)$: +
 
-Solutions are $x = 0$ or $x = 2$.
+**D3**: $y = |(x + 3)(x - 2)(x - 5)|$
+Reflect the negative parts of $f(x)$ on $(-\infty, -3)$ and $(2, 5)$ upward. $x$-intercepts remain at $-3, 2, 5$. $y$-intercept is $|30| = 30$. The entire graph lies above (or on) the $x$-axis.
 
----
+**D4**: $(x + 2)(x - 1)(x - 4) \ge 0$
+Roots: $-2, 1, 4$, leading coefficient positive.
+Sign: $(-\infty, -2)$: −; $(-2, 1)$: +; $(1, 4)$: −; $(4, \infty)$: +
+Solution: $x \in [-2, 1] \cup [4, \infty)$
 
-**16.**
-Use the change of base formula, converting everything to natural logarithms:
+**D5**: $(x - 1)(x - 3)(x - 6) < 0$
+Roots: $1, 3, 6$, leading coefficient positive.
+Sign: $(-\infty, 1)$: −; $(1, 3)$: +; $(3, 6)$: −; $(6, \infty)$: +
+Solution: $x \in (-\infty, 1) \cup (3, 6)$
 
-$$
-\log_2 3 = \frac{\ln 3}{\ln 2}, \quad \log_3 4 = \frac{\ln 4}{\ln 3}, \quad \log_4 5 = \frac{\ln 5}{\ln 4}, \quad \log_5 2 = \frac{\ln 2}{\ln 5}
-$$
-
-The product is:
-
-$$
-\frac{\ln 3}{\ln 2} \cdot \frac{\ln 4}{\ln 3} \cdot \frac{\ln 5}{\ln 4} \cdot \frac{\ln 2}{\ln 5} = 1
-$$
-
-The value is $1$ (all terms cancel out).
-
----
-
-**17.**
-Horizontal asymptote: as $x \to -\infty$, $e^x \to 0$, $2e^x - 3 \to -3$, asymptote is $y = -3$.
-
-$y$-intercept: $f(0) = 2e^0 - 3 = 2 - 3 = -1$, i.e., $(0, -1)$.
-
-$x$-intercept: $2e^x - 3 = 0 \Rightarrow e^x = \dfrac32 \Rightarrow x = \ln\dfrac32$, i.e., $\left(\ln\dfrac32, 0\right)$.
+**D6**: $f(x) = (x + 1)(x - 2)(x - 5) \le 0$
+Roots: $-1, 2, 5$, leading coefficient positive.
+Sign: $(-\infty, -1)$: −; $(-1, 2)$: +; $(2, 5)$: −; $(5, \infty)$: +
+Solution: $x \in (-\infty, -1] \cup [2, 5]$
 
 ---
 
-**18.**
-$3^x < 7 \Rightarrow \ln(3^x) < \ln 7 \Rightarrow x\ln 3 < \ln 7 \Rightarrow x < \dfrac{\ln 7}{\ln 3}$.
+### Group E Answers
+
+**E1**: $\begin{cases} 2x + 3y = 8 \\ 5x - 2y = 1 \end{cases}$
+Multiply the first by $2$, the second by $3$: $\begin{cases} 4x + 6y = 16 \\ 15x - 6y = 3 \end{cases}$
+Adding: $19x = 19 \Rightarrow x = 1$
+Substitute: $2(1) + 3y = 8 \Rightarrow 3y = 6 \Rightarrow y = 2$
+Solution: $(1, 2)$
+
+**E2**: $\begin{cases} 4x - 3y = 11 \\ 3x + 2y = 21 \end{cases}$
+Multiply the first by $2$, the second by $3$: $\begin{cases} 8x - 6y = 22 \\ 9x + 6y = 63 \end{cases}$
+Adding: $17x = 85 \Rightarrow x = 5$
+Substitute: $4(5) - 3y = 11 \Rightarrow 20 - 3y = 11 \Rightarrow 3y = 9 \Rightarrow y = 3$
+Solution: $(5, 3)$
+
+**E3**: $y = 3x - 2$ and $y = x^2$
+$x^2 = 3x - 2 \Rightarrow x^2 - 3x + 2 = 0 \Rightarrow (x - 1)(x - 2) = 0$
+$x = 1$ or $x = 2$
+Intersection points: $(1, 1)$ and $(2, 4)$
+
+**E4**: $y = 2x + 1$ and $y = x^2 - 3x + 5$
+$2x + 1 = x^2 - 3x + 5 \Rightarrow 0 = x^2 - 5x + 4 \Rightarrow (x - 1)(x - 4) = 0$
+$x = 1$ or $x = 4$
+Intersection points: $(1, 3)$ and $(4, 9)$
+
+**E5**: $y = x + k$ tangent to $y = x^2 - 5x + 7$
+$x + k = x^2 - 5x + 7 \Rightarrow 0 = x^2 - 6x + 7 - k$
+$\Delta = (-6)^2 - 4(1)(7 - k) = 36 - 28 + 4k = 8 + 4k = 0$
+$k = -2$
+
+**E6**: $\begin{cases} x^2 + y^2 = 13 \\ y = 2x - 1 \end{cases}$
+Substitute: $x^2 + (2x - 1)^2 = 13 \Rightarrow x^2 + 4x^2 - 4x + 1 = 13 \Rightarrow 5x^2 - 4x - 12 = 0$
+$(5x + 6)(x - 2) = 0 \Rightarrow x = -\frac{6}{5}$ or $x = 2$
+$y = 2(-\frac{6}{5}) - 1 = -\frac{12}{5} - 1 = -\frac{17}{5}$; $y = 2(2) - 1 = 3$
+Solutions: $(-\frac{6}{5}, -\frac{17}{5})$ and $(2, 3)$
+
+**E7**: $\begin{cases} x^2 + y^2 = 25 \\ xy = 12 \end{cases}$
+From $xy = 12$, $y = \frac{12}{x}$ ($x \neq 0$)
+Substitute: $x^2 + \frac{144}{x^2} = 25 \Rightarrow x^4 - 25x^2 + 144 = 0$
+Let $u = x^2 \ge 0$: $u^2 - 25u + 144 = 0 \Rightarrow (u - 9)(u - 16) = 0$
+$u = 9 \Rightarrow x = \pm 3$, $y = \frac{12}{\pm 3} = \pm 4$
+$u = 16 \Rightarrow x = \pm 4$, $y = \frac{12}{\pm 4} = \pm 3$
+Solutions: $(3, 4)$, $(-3, -4)$, $(4, 3)$, $(-4, -3)$
+
+**E8**: $\begin{cases} x^2 - 2xy + y^2 = 1 \\ x + y = 3 \end{cases}$
+Note $x^2 - 2xy + y^2 = (x - y)^2 = 1$, so $x - y = \pm 1$
+Together with $x + y = 3$:
+When $x - y = 1$: $\begin{cases} x + y = 3 \\ x - y = 1 \end{cases} \Rightarrow x = 2, y = 1$
+When $x - y = -1$: $\begin{cases} x + y = 3 \\ x - y = -1 \end{cases} \Rightarrow x = 1, y = 2$
+Solutions: $(2, 1)$ and $(1, 2)$
 
 ---
 
-**19.**
-$\log_a 21 = \log_a (3 \times 7) = \log_a 3 + \log_a 7 = p + q$.
-
-$\log_a \dfrac73 = \log_a 7 - \log_a 3 = q - p$.
-
----
-
-**20.**
-Use the change of base formula to convert $\log_4 x$ to base $2$:
-
-$$
-\log_4 x = \frac{\log_2 x}{\log_2 4} = \frac{\log_2 x}{2}
-$$
-
-Let $u = \log_2 x$, then the equation becomes:
-
-$$
-u + \frac{u}{2} = 3 \Rightarrow \frac{3u}{2} = 3 \Rightarrow u = 2
-$$
-
-$\log_2 x = 2 \Rightarrow x = 2^2 = 4$.
-
----
-
-### IV. Inverse Functions and Composite Functions
-
-**21.**
-$y = \dfrac{3x-2}{4} \Rightarrow 4y = 3x - 2 \Rightarrow 3x = 4y + 2 \Rightarrow x = \dfrac{4y+2}{3}$.
-
-Swap: $f^{-1}(x) = \dfrac{4x+2}{3}$.
-
----
-
-**22.**
-Complete the square: $f(x) = (x+1)^2 - 1$, $x \geq -1$. Range is $[-1, \infty)$.
-
-Let $y = (x+1)^2 - 1 \Rightarrow y+1 = (x+1)^2 \Rightarrow x+1 = \sqrt{y+1}$ (since $x \geq -1$, take the positive root).
-
-$x = \sqrt{y+1} - 1$.
-
-Swap: $f^{-1}(x) = \sqrt{x+1} - 1$, domain $[-1, \infty)$.
-
----
-
-**23.**
-$fg(x) = f(g(x)) = f\left(\dfrac1x\right) = 2\left(\dfrac1x\right) + 1 = \dfrac{2}{x} + 1$, $x \neq 0$.
-
-$gf(x) = g(f(x)) = g(2x+1) = \dfrac{1}{2x+1}$.
-
-Domain of $gf(x)$: $2x+1 \neq 0 \Rightarrow x \neq -\dfrac12$, i.e., $\mathbb{R} \setminus \left\{-\dfrac12\right\}$.
-
----
-
-**24.**
-$y = e^{3x} \Rightarrow \ln y = 3x \Rightarrow x = \dfrac13\ln y$.
-
-Swap: $f^{-1}(x) = \dfrac13\ln x$, domain $x > 0$.
-
----
-
-**25.**
-$y = \ln(x+2) \Rightarrow e^y = x+2 \Rightarrow x = e^y - 2$.
-
-Swap: $f^{-1}(x) = e^x - 2$.
-
-The range of the original function is $\mathbb{R}$, so the domain of $f^{-1}$ is $\mathbb{R}$.
-
-Verification: $f(f^{-1}(x)) = \ln(e^x - 2 + 2) = \ln(e^x) = x$. $\checkmark$
-
----
-
-**26.**
-$f(x) = x^4$ **is not one–one** because different $x$ values correspond to the same $y$ value. For example, $f(2) = 16$ and $f(-2) = 16$, i.e., $2 \neq -2$ but $f(2) = f(-2)$. The horizontal line $y = 16$ intersects the graph of $y = x^4$ at $(2, 16)$ and $(-2, 16)$, two points. Therefore $f$ has no inverse.
-
-> If we restrict the domain to $x \geq 0$, then the inverse is $f^{-1}(x) = \sqrt[4]{x}$.
-
----
-
-**27.**
-$fg(x) = f(g(x)) = \sqrt{(x^2 - 4) + 1} = \sqrt{x^2 - 3}$.
-
-Domain: $f(x) = \sqrt{x+1}$ has domain $x+1 \geq 0 \Rightarrow x \geq -1$.
-
-So $g(x) \geq -1 \Rightarrow x^2 - 4 \geq -1 \Rightarrow x^2 \geq 3 \Rightarrow |x| \geq \sqrt{3}$.
-
-Domain is $(-\infty, -\sqrt{3}] \cup [\sqrt{3}, \infty)$.
-
----
-
-**28.**
-$f(x) = x^2$, $x \geq 0$, domain $[0, \infty)$.
-$g(x) = 2x + 1$, domain $\mathbb{R}$.
-
-$gf(x) = g(f(x)) = 2x^2 + 1$.
-
-Domain of $gf$: $x$ must be in $f$'s domain ($x \geq 0$), and $f(x)$ must be in $g$'s domain ($\mathbb{R}$, no restriction).
-
-Therefore $\text{Domain}(gf) = [0, \infty)$.
-
-$\text{Domain}(f) = [0, \infty)$, so $\text{Domain}(gf) \subseteq \text{Domain}(f)$ holds (in fact they are equal). $\checkmark$
-
----
-
-### V. Absolute Value Functions
-
-**29.**
-V-shape, cusp at $(2, 0)$.
-$x \geq 2$: $y = x-2$; $x < 2$: $y = 2-x$.
-
-Solve $|x-2| = 3$:
-Case 1: $x-2 = 3 \Rightarrow x = 5$
-Case 2: $x-2 = -3 \Rightarrow x = -1$
-
-Solutions: $x = 5$ or $x = -1$.
-
----
-
-**30.**
-$|2x+1| < 5 \Rightarrow -5 < 2x+1 < 5$.
-
-Left: $-5 < 2x+1 \Rightarrow -6 < 2x \Rightarrow -3 < x$.
-Right: $2x+1 < 5 \Rightarrow 2x < 4 \Rightarrow x < 2$.
-
-Intersection: $-3 < x < 2$.
-
----
-
-**31.**
-$y = |\cos x|$ on $[0, 2\pi]$:
-- $[0, \frac{\pi}{2}]$: $\cos x \geq 0$, decreasing from $(0,1)$ to $(\frac{\pi}{2}, 0)$
-- $[\frac{\pi}{2}, \frac{3\pi}{2}]$: $\cos x \leq 0$, reflected upward: from $(\frac{\pi}{2}, 0)$ up to $(\pi, 1)$ then down to $(\frac{3\pi}{2}, 0)$
-- $[\frac{3\pi}{2}, 2\pi]$: $\cos x \geq 0$, increasing from $(\frac{3\pi}{2}, 0)$ to $(2\pi, 1)$
-
-Period is $\pi$. Cusps at $x = \dfrac{\pi}{2}, \dfrac{3\pi}{2}$, etc.
-
----
-
-**32.**
-$x^2 - 5x + 6 = (x-2)(x-3)$.
-
-Case 1: $x^2 - 5x + 6 = 2 \Rightarrow x^2 - 5x + 4 = 0 \Rightarrow (x-1)(x-4) = 0 \Rightarrow x = 1$ or $x = 4$.
-Check: $x=1$ gives $1-5+6=2>0$, valid. $x=4$ gives $16-20+6=2>0$, valid.
-
-Case 2: $x^2 - 5x + 6 = -2 \Rightarrow x^2 - 5x + 8 = 0$.
-$\Delta = 25 - 32 = -7 < 0$, no real solutions.
-
-Solutions: $x = 1$ or $x = 4$.
-
----
-
-**33.**
-$|x+2| \geq 3 \Rightarrow x+2 \leq -3$ or $x+2 \geq 3$.
-
-$x+2 \leq -3 \Rightarrow x \leq -5$.
-$x+2 \geq 3 \Rightarrow x \geq 1$.
-
-Solution: $x \leq -5$ or $x \geq 1$.
-
----
-
-**34.**
-Geometric interpretation: $|x-2|$ is the distance from $x$ to $2$, $|x+1| = |x-(-1)|$ is the distance from $x$ to $-1$. $f(x)$ is the sum of these two distances.
-
-The distance on the number line from $-1$ to $2$ is $3$. When $x$ lies between $[-1, 2]$, the sum of the two distances is always $3$. When $x < -1$ or $x > 2$, the sum is greater than $3$.
-
-Therefore the minimum value is $3$, attained for $x \in [-1, 2]$.
-
-Algebraic verification:
-
-$$
-f(x) = \begin{cases}
--(x-2) - (x+1) = -2x + 1, & x < -1 \\
--(x-2) + (x+1) = 3, & -1 \leq x \leq 2 \\
-(x-2) + (x+1) = 2x - 1, & x > 2
-\end{cases}
-$$
-
-When $x < -1$, $f(x) = -2x + 1 > 3$.
-When $-1 \leq x \leq 2$, $f(x) = 3$.
-When $x > 2$, $f(x) = 2x - 1 > 3$.
-
-The minimum value is $3$.
-
----
-
-### VI. Trigonometric Absolute Values
-
-**35.**
-$y = 2\cos x + 1$ on $[0, 2\pi]$:
-- Maximum: $2(1) + 1 = 3$ ($x = 0, 2\pi$)
-- Minimum: $2(-1) + 1 = -1$ ($x = \pi$)
-- Zeros: $2\cos x + 1 = 0 \Rightarrow \cos x = -\dfrac12 \Rightarrow x = \dfrac{2\pi}{3}, \dfrac{4\pi}{3}$
-
-After taking absolute value:
-- On $[\frac{2\pi}{3}, \frac{4\pi}{3}]$, $2\cos x + 1 \leq 0$, reflected upward
-- Remaining parts unchanged
-- Cusps: $x = \dfrac{2\pi}{3}$ and $x = \dfrac{4\pi}{3}$
-- After reflection, the maximum occurs at $x = \pi$: $|2\cos\pi + 1| = |-2+1| = 1$
-- Original maxima at $x = 0$ (value $3$) and $x = 2\pi$ (value $3$) remain unchanged
-
-Range: $[0, 3]$.
-
----
-
-**36.**
-$y = |\tan x|$ on $(-\frac{\pi}{2}, \frac{\pi}{2})$:
-
-- $(-\frac{\pi}{2}, 0)$: $\tan x < 0$, reflected upward, $|\tan x| = -\tan x$
-- $(0, \frac{\pi}{2})$: $\tan x > 0$, unchanged, $|\tan x| = \tan x$
-- $x = 0$: $\tan 0 = 0$, cusp
-
-**Asymptotes**: $x = -\dfrac{\pi}{2}$ and $x = \dfrac{\pi}{2}$ are still vertical asymptotes (absolute value does not change the position of asymptotes).
-
-Graph features:
-- Cusp at $x = 0$
-- As $x \to \pm\frac{\pi}{2}$, $|\tan x| \to \infty$
-- Range: $[0, \infty)$
-- Graph is symmetric about $x = 0$ (even function), because $|\tan(-x)| = |-\tan x| = |\tan x|$
-
----
-
-**37.**
-$f(x) = |3\sin 2x - 2|$, $x \in [0, \pi]$.
-
-First analyse $y = 3\sin 2x - 2$:
-- Amplitude $3$, period $\pi$, shifted down by $2$
-- Maximum: $3(1) - 2 = 1$, minimum: $3(-1) - 2 = -5$
-- Zeros: $3\sin 2x - 2 = 0 \Rightarrow \sin 2x = \dfrac23$
-  $2x = \arcsin\dfrac23$ or $2x = \pi - \arcsin\dfrac23$
-  Let $\alpha = \dfrac12\arcsin\dfrac23 \approx 0.364$ radians
-  Then $x = \alpha$ or $x = \dfrac{\pi}{2} - \alpha$
-
-On $[0, \pi]$, $3\sin 2x - 2$ is negative on $[\alpha, \frac{\pi}{2} - \alpha]$, so this part is reflected upward.
-
-Maximum: after reflection, the original minimum $-5$ (at $x = \dfrac{3\pi}{4}$) becomes $5$. So the maximum of $f(x)$ is $5$.
-Minimum: $0$ (at the zeros $x = \alpha$ and $x = \dfrac{\pi}{2} - \alpha$).
-
-Therefore $f(x)$ on $[0, \pi]$ has maximum $5$ and minimum $0$.
-
----
-
-### VII. Domain Restrictions and Existence of Composite Functions
-
-**38.**
-$f(x) = \sqrt{x-2}$, domain $[2, \infty)$.
-$g(x) = \dfrac{1}{\sqrt{5-x}}$, domain $x < 5$.
-
-$gf(x) = g(f(x)) = \dfrac{1}{\sqrt{5 - \sqrt{x-2}}}$.
-
-Domain conditions:
-1. $f$'s domain: $x \geq 2$
-2. $f(x)$ must be in $g$'s domain:
-   - $5 - \sqrt{x-2} > 0$ (denominator radicand must be positive)
-   - $\sqrt{x-2} < 5 \Rightarrow x-2 < 25 \Rightarrow x < 27$
-   - $5 - \sqrt{x-2} \neq 0$ is already guaranteed by $>0$
-
-Intersection: $2 \leq x < 27$.
-
-Verification $\text{Domain}(gf) \subseteq \text{Domain}(f)$:
-$\text{Domain}(f) = [2, \infty)$, $\text{Domain}(gf) = [2, 27) \subset [2, \infty)$. $\checkmark$
-
----
-
-> **Study tips**: Functions are the cornerstone of IGCSE 0606 Additional Mathematics — differentiation, integration, curve sketching, and kinematics are all built upon the concept of functions. The key points of this chapter are:
->
-> 1. Master the calculation of domain and range (especially when roots, denominators, and logarithms appear together)
-> 2. Deeply understand the inverse relationship between exponentials and logarithms ($a^{\log_a x} = x$, $\log_a(a^x) = x$)
-> 3. Master the flexible use of logarithm laws (especially the change of base formula $\log_a M = \dfrac{\log_b M}{\log_b a}$)
-> 4. Be proficient in finding inverse functions and composite functions, paying attention to changes in domain
-> 5. Be able to sketch transformed graphs of $|f(x)|$ (linear, quadratic, cubic, trigonometric of the forms $a\sin bx + c$, $a\cos bx + c$, $a\tan bx + c$)
-> 6. Be able to explain in words why a function has no inverse (Syllabus 1.5)
-> 7. Understand $\text{Domain}(gf) \subseteq \text{Domain}(f)$ and $\text{Range}(gf) \subseteq \text{Range}(g)$ (Syllabus 1.2)
+## Chapter Summary
+
+| Topic | Core Method | Key Points |
+|--------|---------|---------|
+| **Sets and intervals** | Set-builder notation, interval notation | Open intervals use round brackets, closed use square brackets; $\cup$ denotes union |
+| **6.1 Absolute value equations** | Case analysis or squaring both sides | $|A| = B$ requires $B \ge 0$; $|A| = |B| \iff A = \pm B$ |
+| **6.2 Absolute value inequalities** | Transform into inequality systems or square | $|A| > c \iff A < -c$ or $A > c$; $|A| \le c \iff -c \le A \le c$ |
+| **6.3 Substitution method** | Identify repeated structure, let $u = g(x)$ | Check existence and domain after back-substitution (e.g., $u \ge 0$, $u \neq 0$) |
+| **6.4 Cubic polynomial graphs and inequalities** | Find three $x$-intercepts, sign analysis | Leading coefficient determines end behaviour; absolute value graphs reflect negative parts upward |
+| **6.5 Simultaneous equations** | Substitution + discriminant | $\Delta > 0$ two intersections, $\Delta = 0$ tangent, $\Delta < 0$ no intersection |
 
 ---
 ---
+
+
+
+
+
+
 

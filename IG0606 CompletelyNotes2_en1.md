@@ -534,7 +534,7 @@ $$
 \binom{8}{3} + \binom{8}{2} = \binom{9}{3} = \frac{9 \times 8 \times 7}{3 \times 2 \times 1} = 84
 $$
 
-### 1.2.5.1 0606 Exam Pitfalls: The Essence of "Selecting/Arranging" in Permutations and Combinations
+#### 1.2.5.1 0606 Exam Pitfalls: The Essence of "Selecting/Arranging" in Permutations and Combinations
 
 In exams, many mistakes stem not from the formulas themselves, but from **"should I use permutations or combinations?"** Remember the core criterion:
 
@@ -742,7 +742,7 @@ Answer: The coefficient of $x^2$ is $24$.
 
 ---
 
-### 1.3.3.1 0606 Exam Pitfalls: General Term Breakdown, Signs, and Coefficient Identification
+#### 1.3.3.1 0606 Exam Pitfalls: General Term Breakdown, Signs, and Coefficient Identification
 
 The most error-prone parts of binomial problems are not the formula itself, but **splitting the general term** and **understanding the meaning of coefficients**.
 

@@ -30,1907 +30,2654 @@ Each chapter follows the structure: **Concept Definition → Formula Derivation 
 
 ---
 
-# Chapter 8: Integration (Indefinite and Definite Integrals) [Revised and Expanded Edition]
-
----
+# Chapter 7: Differentiation (Derivatives)
 
 ## Syllabus Mapping
 
-This chapter corresponds to the following entries from **Topic 14: Calculus** of the **Cambridge IGCSE Additional Mathematics (0606) 2028–2030 syllabus**:
+This chapter covers the following entries from **Unit 14: Calculus** of the **Cambridge IGCSE Additional Mathematics (0606) 2028–2030 syllabus**:
 
-| Syllabus Ref | Content | Notes |
-|---------|---------|---------|
-| **14.10** | Understand integration as the reverse process of differentiation | Indefinite integrals must include an arbitrary constant |
-| **14.11** | Integrate sums of terms in powers of $x$ | Includes $x^n$, $\dfrac{1}{x}$, $\dfrac{1}{ax+b}$ |
-| **14.12** | Integrate functions of the form | $(ax+b)^n$ (any rational $n$, including $n=-1$), $\sin(ax+b)$, $\cos(ax+b)$, $\sec^2(ax+b)$, $e^{ax+b}$ |
-| **14.13** | Evaluation of definite integrals and application to plane area | Between a line and a curve, between two curves, sum of two or more areas |
-| **14.14** | Application of differentiation and integration to kinematics | Relationships between displacement, velocity and acceleration (see Chapter 10) |
+| Syllabus Ref | Content | Section |
+|---------|------|---------|
+| 14.1 | Understand the concept of a derivative (informal understanding of limits; differentiation from first principles is not required) | 5.1 |
+| 14.2 | Use notation $f'(x), f''(x), \frac{dy}{dx}, \frac{d^2y}{dx^2}, \delta x, \delta x \to 0$ | 5.1 |
+| 14.3 | Know and use derivatives of standard functions: $x^n$ (any rational $n$), $\sin x$, $\cos x$, $\tan x$, $e^x$, $\ln x$ (including constant multiples, sums/differences, composite functions) | 5.3, 5.4 |
+| 14.4 | Product rule and quotient rule | 5.2 |
+| 14.5 | Find tangents and normals | 5.5 |
+| 14.6 | Find stationary points (points of inflexion not required) | 5.6 |
+| 14.7 | Connected rates of change, small increments and approximations | 5.7 |
+| 14.8 | Practical maxima and minima problems | 5.8 |
+| 14.9 | Use first and second derivative tests to distinguish between maxima and minima | 5.6 |
 
-> ⚠️ **Important**: The syllabus explicitly states that **no formulas will be given** in the List of formulas for the Calculus section. All integration formulas must be **memorised thoroughly**. Angles in trigonometric functions must always be in **radians**.
+**Core requirements**:
+- Angles in trigonometric functions **must always be in radians**.
+- Differentiation from first principles is **not required**.
+- Points of inflexion are **not required**.
+- The second derivative test requires a complete justification of the conclusion.
 
 ---
 
 ## Introduction
 
-In Chapter 5, we learned **differentiation** — given a function $f(x)$, find its rate of change $f'(x)$. Differentiation answers the question "how fast is it changing?" **Integration** is the **reverse operation** of this process: given the derivative $f'(x)$, we want to recover the original function $f(x)$. Therefore, integration is also called **antidifferentiation**.
+Differentiation is one of the two core operations of calculus. Its task is to quantify **change** — specifically, to quantify the **instantaneous rate of change** of a function at any given point.
 
-But the significance of integration goes far beyond being just a reverse operation. From a broader perspective:
+Imagine you are driving along a winding road. The reading on your speedometer is the **instantaneous velocity** — it tells you how fast the car is changing at that exact moment. What differentiation does is calculate this kind of "instantaneous speed" for any function. Geometrically, the derivative gives the **slope of the tangent line** to the curve at a given point — that is, how "steep" the curve is at that point.
 
-- **Geometric meaning**: Definite integrals calculate the **area** under a curve. This is the core problem that took nearly two thousand years to solve — from Archimedes' "method of exhaustion" in ancient Greece to the independent development of calculus by Newton and Leibniz in the 17th century.
-- **Physical meaning**: Given velocity, find displacement; given acceleration, find velocity — these are all processes of **accumulation**. In everyday life, the odometer reading is the accumulation of speed over time.
-- **Analogy**: If differentiation is like taking a photograph (capturing the change at an instant), then integration is like recording a video (accumulating the change frame by frame).
+Why study differentiation? Because almost everything in nature is changing: the motion of objects, the growth of populations, the rise and fall of temperatures, the fluctuations of profit. Differentiation gives us a precise mathematical tool to describe these changes. Once you master differentiation, subsequent topics like integration (finding accumulated quantities), optimisation (finding the best solution), and kinematics analysis will all fall into place.
 
-**Comparison between integration and differentiation**:
-
-| Concept | Differentiation (Chapter 5) | Integration (Chapter 7) |
-|------|----------------|----------------|
-| Basic question | Given $f(x)$, find $f'(x)$ | Given $f'(x)$, find $f(x)$ |
-| Geometric meaning | Find slope of tangent at a point | Find area under a curve |
-| Physical meaning | Given displacement, find velocity/acceleration | Given acceleration, find velocity/displacement |
-| Notation | $\dfrac{d}{dx}$ | $\displaystyle \int \cdots dx$ |
-| Operation properties | Linearity, product rule, quotient rule, chain rule | Linearity (no simple product/quotient rule counterpart) |
-
-> **Core idea**: Differentiation and integration are inverse operations. Just like addition and subtraction, multiplication and division, they are a pair of "reverse operations." Understanding this inverse relationship is the cornerstone of all of calculus.
+This chapter starts from the basic concept of the derivative, then covers the product rule and the quotient rule, basic differentiation formulas, the chain rule, and then applies these tools to tangents and normals, determining extreme values, connected rates of change, and practical maxima and minima problems. Each topic is accompanied by numerous worked examples and practice problems to ensure thorough understanding.
 
 ---
 
-## 8.1 Indefinite Integrals (Antiderivatives)
+## 7.1 The Concept of the Derivative and Notation
 
-### 8.1.1 From Differentiation to Integration — The Essence of the Inverse Operation
+### 7.1.1 From Average Rate of Change to Instantaneous Rate of Change
 
-We start with the most fundamental question.
-
-**Question**: Given that the derivative of a function $F(x)$ is $2x$, i.e., $F'(x) = 2x$, find $F(x)$.
-
-**Thinking process**: In Chapter 5 we learned:
+Rate of change is a concept we are very familiar with. For example, if a car travels 120 kilometres in 2 hours, its **average speed** is:
 
 $$
-\frac{d}{dx}(x^2) = 2x
+\text{Average speed} = \frac{120}{2} = 60 \text{ km/h}
 $$
 
-So $x^2$ is an "antiderivative" of $2x$. But the problem is — the derivative of a constant is $0$, so $x^2 + 1$, $x^2 - 5$, $x^2 + \pi$ all have derivatives equal to $2x$. This means $2x$ has **infinitely many** antiderivatives, differing only by a constant. We denote this arbitrary constant by $C$.
+But this average speed hides the details — the car may be fast at some moments and slow at others. If we want to know the speed **at a precise moment**, we need the instantaneous rate of change.
 
-Using integration notation for this process:
-
-$$
-\boxed{\int 2x \, dx = x^2 + C}
-$$
-
-Where:
-- $\int$ is called the **integral sign** (an elongated S, from the Latin *summa*, meaning "sum")
-- $2x$ is called the **integrand**
-- $dx$ indicates integration with respect to the variable $x$
-- $C$ is called the **constant of integration**
-
-> **Formal definition**: A function $F(x)$ is called an **antiderivative** of $f(x)$ if $F'(x) = f(x)$ for all $x$ in the domain. The set of all antiderivatives of $f(x)$ is called the **indefinite integral**, denoted by $\displaystyle \int f(x) \, dx = F(x) + C$.
-
-### 8.1.2 The Inverse Relationship Between Integration and Differentiation — Verification
-
-Since integration is the inverse of differentiation, every integration formula can be verified by differentiation. This is the most reliable way to check whether an integration result is correct.
-
-**Verification procedure**:
-1. Differentiate the result $F(x) + C$
-2. Check whether the derivative equals the integrand $f(x)$
-3. If they are equal, the integration is correct
-
-**Verification example 1**: Verify $\displaystyle \int 3x^2 \, dx = x^3 + C$
+Let $y = f(x)$. Consider a small interval from $x$ to $x + \delta x$ (where $\delta x$ is read as "delta x", representing a small change in $x$). Over this interval, the average rate of change of the function is:
 
 $$
-\frac{d}{dx}(x^3 + C) = 3x^2 \quad \checkmark
+\frac{\text{Change in function value}}{\text{Change in independent variable}} = \frac{f(x + \delta x) - f(x)}{\delta x}
 $$
 
-**Verification example 2**: Verify $\displaystyle \int \cos x \, dx = \sin x + C$
+As $\delta x$ approaches $0$, this average rate of change approaches a limiting value — this is the **derivative** of the function at point $x$:
 
 $$
-\frac{d}{dx}(\sin x + C) = \cos x \quad \checkmark
+\boxed{f'(x) = \lim_{\delta x \to 0} \frac{f(x + \delta x) - f(x)}{\delta x}}
 $$
 
-**Verification example 3**: Verify $\displaystyle \int e^{2x} \, dx = \frac{1}{2}e^{2x} + C$
+Here $\lim_{\delta x \to 0}$ means "as $\delta x$ tends to $0$". Whether this limit exists (i.e., whether the derivative exists) depends on whether the function is "smooth" at that point.
+
+### 7.1.2 Geometric Meaning of the Derivative
+
+Geometrically, the derivative $f'(a)$ is the **slope of the tangent line** to the curve $y = f(x)$ at the point $(a, f(a))$.
+
+- If $f'(a) > 0$, the curve is **increasing** at that point (the tangent slopes upward to the right).
+- If $f'(a) < 0$, the curve is **decreasing** at that point (the tangent slopes downward to the right).
+- If $f'(a) = 0$, the curve is **horizontal** at that point (could be a maximum, a minimum, or a saddle point).
+
+### 7.1.3 Notation
+
+There are several notations for derivatives commonly seen in exams:
+
+| Notation | Name | Example |
+|-----|------|------|
+| $f'(x)$ | Lagrange notation | $f'(x) = 2x$ |
+| $\frac{dy}{dx}$ | Leibniz notation | $\frac{dy}{dx} = 2x$ |
+| $\frac{d}{dx}f(x)$ | Operator notation | $\frac{d}{dx}(x^2) = 2x$ |
+| $f''(x)$, $\frac{d^2y}{dx^2}$ | Second derivative | Derivative of the derivative |
+
+> ⚠️ **Important understanding**: The notation $\frac{dy}{dx}$ is not a fraction, but a single symbol representing the result of the operation "differentiate with respect to $x$". However, in small increment approximations, we can treat it as a "ratio" ($\delta y \approx \frac{dy}{dx} \cdot \delta x$), which is very effective for linear approximations.
+
+### 7.1.4 Intuitive Understanding of Limits
+
+In the process of differentiation, we often encounter the indeterminate form $\frac{0}{0}$. The usual method is to **factorise and cancel** before substituting.
+
+**Example**: Evaluate $\lim_{x \to 2} \frac{x^2 - 4}{x - 2}$.
+
+When $x = 2$, both numerator and denominator are $0$, but we can do this:
 
 $$
-\frac{d}{dx}\left(\frac{1}{2}e^{2x} + C\right) = \frac{1}{2} \cdot e^{2x} \cdot 2 = e^{2x} \quad \checkmark
+\lim_{x \to 2} \frac{x^2 - 4}{x - 2} = \lim_{x \to 2} \frac{(x-2)(x+2)}{x-2} = \lim_{x \to 2} (x+2) = 4
 $$
 
-This seemingly simple method is especially important when dealing with complex integrals — if you are unsure about a result, **verifying by differentiation** is always the most reliable check.
+Note: $x$ approaches $2$ but never equals $2$, so cancelling $x-2$ is valid.
 
 ---
 
-**Example 1** (Understanding the concept of antiderivatives): Given $f'(x) = 6x^2$ and $f(1) = 3$, find $f(x)$.
+### Worked Example 5.1A (Intuitive Understanding of the Derivative Concept)
 
-**Solution**:
-
-First find the indefinite integral:
-
-$$
-f(x) = \int 6x^2 \, dx = 6 \cdot \frac{x^3}{3} + C = 2x^3 + C
-$$
-
-Use the condition $f(1) = 3$ to determine $C$:
-
-$$
-f(1) = 2(1)^3 + C = 2 + C = 3 \Rightarrow C = 1
-$$
-
-Therefore $f(x) = 2x^3 + 1$.
-
-> This is a common question type in exams — given the derivative and an initial condition, find the original function. The key is to first integrate to obtain an expression containing $C$, then substitute the condition to solve for $C$.
-
----
-
-**Example 2** (Verifying integration by differentiation): Determine whether $\displaystyle \int \frac{1}{x^2} \, dx = -\frac{1}{x} + C$ is correct.
-
-**Solution**:
-
-Differentiate the result:
-
-$$
-\frac{d}{dx}\left(-\frac{1}{x} + C\right) = \frac{d}{dx}(-x^{-1} + C) = x^{-2} = \frac{1}{x^2}
-$$
-
-The derivative equals the integrand, so the integration is correct.
-
----
-
-**Example 3** (Finding errors through differentiation): Determine whether $\displaystyle \int (2x+1)^2 \, dx = \frac{(2x+1)^3}{3} + C$ is correct.
-
-**Solution**:
-
-Differentiate the result:
-
-$$
-\frac{d}{dx}\left(\frac{(2x+1)^3}{3} + C\right) = \frac{1}{3} \cdot 3(2x+1)^2 \cdot 2 = 2(2x+1)^2 \neq (2x+1)^2
-$$
-
-There is an extra factor of $2$, so the integration is **incorrect**! The correct approach is:
-
-$$
-\int (2x+1)^2 \, dx = \frac{(2x+1)^3}{2 \cdot 3} + C = \frac{(2x+1)^3}{6} + C
-$$
-
-Verification: $\dfrac{d}{dx}\left(\dfrac{(2x+1)^3}{6}\right) = \dfrac{3(2x+1)^2 \cdot 2}{6} = (2x+1)^2 \quad \checkmark$
-
-> ⚠️ **Lesson**: For integrals of the form $(ax+b)^n$, don't forget the extra factor $\dfrac{1}{a}$! This is one of the most common mistakes made by beginners.
-
----
-
-### 8.1.3 Linearity of Integration
-
-Integration satisfies **linearity**. This property derives from the linearity of differentiation and is the most fundamental rule in integration:
-
-$$
-\boxed{\int [a f(x) + b g(x)] \, dx = a \int f(x) \, dx + b \int g(x) \, dx}
-$$
-
-where $a$ and $b$ are arbitrary constants.
-
-**Derivation**: Let $F'(x) = f(x)$, $G'(x) = g(x)$. Then by the linearity of differentiation:
-
-$$
-\frac{d}{dx}[a F(x) + b G(x)] = a F'(x) + b G'(x) = a f(x) + b g(x)
-$$
-
-Therefore $a F(x) + b G(x)$ is an antiderivative of $a f(x) + b g(x)$, proving the equality.
-
-This property tells us two things:
-1. **A constant factor can be pulled outside the integral sign**: $\displaystyle \int c f(x) \, dx = c \int f(x) \, dx$
-2. **The integral of a sum equals the sum of the integrals**: $\displaystyle \int [f(x) + g(x)] \, dx = \int f(x) \, dx + \int g(x) \, dx$
-
-> ⚠️ **Important warning**: The linearity of integration **does not mean** that "the integral of a product equals the product of the integrals"!
->
-> $$
-> \int f(x)g(x) \, dx \neq \int f(x) \, dx \cdot \int g(x) \, dx
-> $$
->
-> Nor does it mean "the integral of a quotient equals the quotient of the integrals"!
->
-> $$
-> \int \frac{f(x)}{g(x)} \, dx \neq \frac{\int f(x) \, dx}{\int g(x) \, dx}
-> $$
->
-> Integrating products and quotients requires more advanced techniques (such as integration by parts), which are not in the IGCSE syllabus. In IGCSE 0606, when encountering a product, you must **expand** first and then integrate term by term.
-
----
-
-**Example 1** (Basic application of linearity): Find $\displaystyle \int (3x^2 - 5x + 2) \, dx$.
+> Given $f(x) = x^2$, use the limit definition to find $f'(2)$.
 
 **Solution**:
 
 $$
-\begin{aligned}
-\int (3x^2 - 5x + 2) \, dx &= 3 \int x^2 \, dx - 5 \int x \, dx + 2 \int 1 \, dx \\[4pt]
-&= 3 \cdot \frac{x^3}{3} - 5 \cdot \frac{x^2}{2} + 2x + C \\[4pt]
-&= x^3 - \frac{5}{2}x^2 + 2x + C
-\end{aligned}
+f'(2) = \lim_{\delta x \to 0} \frac{f(2 + \delta x) - f(2)}{\delta x}
+= \lim_{\delta x \to 0} \frac{(2 + \delta x)^2 - 4}{\delta x}
 $$
 
-**Verification**: $\dfrac{d}{dx}\left(x^3 - \dfrac{5}{2}x^2 + 2x + C\right) = 3x^2 - 5x + 2$. ✓
+Expanding $(2 + \delta x)^2 = 4 + 4\delta x + (\delta x)^2$ and substituting:
+
+$$
+f'(2) = \lim_{\delta x \to 0} \frac{4 + 4\delta x + (\delta x)^2 - 4}{\delta x}
+= \lim_{\delta x \to 0} \frac{4\delta x + (\delta x)^2}{\delta x}
+= \lim_{\delta x \to 0} (4 + \delta x)
+$$
+
+As $\delta x \to 0$, $4 + \delta x \to 4$, so $f'(2) = 4$.
+
+**Geometric meaning**: The slope of the tangent line to the parabola $y = x^2$ at the point $(2, 4)$ is $4$.
 
 ---
 
-**Example 2** (Expand first, then integrate — handling products): Find $\displaystyle \int (x+3)(x-2) \, dx$.
+### Worked Example 5.1B (Comparing Average and Instantaneous Rates of Change)
+
+> An object in free fall has displacement $s(t) = 5t^2$ ($s$ in metres, $t$ in seconds).
+> (a) Find the average velocity from $t = 2$ to $t = 2.1$.
+> (b) Find the instantaneous velocity at $t = 2$.
 
 **Solution**:
 
-First expand:
+(a) Average velocity:
 
 $$
-(x+3)(x-2) = x^2 - 2x + 3x - 6 = x^2 + x - 6
+\text{Average velocity} = \frac{s(2.1) - s(2)}{0.1} = \frac{5(4.41) - 5(4)}{0.1}
+= \frac{22.05 - 20}{0.1} = \frac{2.05}{0.1} = 20.5 \text{ m/s}
 $$
 
-Then integrate term by term:
+(b) Instantaneous velocity. First find the derivative in general:
 
 $$
-\int (x^2 + x - 6) \, dx = \frac{x^3}{3} + \frac{x^2}{2} - 6x + C
+s'(t) = \lim_{\delta t \to 0} \frac{5(t + \delta t)^2 - 5t^2}{\delta t}
+= \lim_{\delta t \to 0} \frac{5(t^2 + 2t\delta t + (\delta t)^2) - 5t^2}{\delta t}
 $$
 
-> ⚠️ **Cannot** write: $\int (x+3)(x-2) \, dx = \int (x+3) \, dx \cdot \int (x-2) \, dx$
+$$
+= \lim_{\delta t \to 0} \frac{10t\delta t + 5(\delta t)^2}{\delta t}
+= \lim_{\delta t \to 0} (10t + 5\delta t) = 10t
+$$
+
+Substituting $t = 2$: $s'(2) = 10 \times 2 = 20$ m/s.
+
+Note: The average velocity $20.5$ m/s is very close to the instantaneous velocity $20$ m/s — the smaller the interval, the closer they become.
 
 ---
 
-**Example 3** (Expanding a polynomial then integrating): Find $\displaystyle \int (2x-1)^3 \, dx$.
+### Worked Example 5.1C (Relationship Between Derivative Value and Tangent Slope)
 
-**Solution**:
-
-Method 1 (Expand):
-
-$$
-(2x-1)^3 = 8x^3 - 12x^2 + 6x - 1
-$$
-
-$$
-\begin{aligned}
-\int (8x^3 - 12x^2 + 6x - 1) \, dx &= 8 \cdot \frac{x^4}{4} - 12 \cdot \frac{x^3}{3} + 6 \cdot \frac{x^2}{2} - x + C \\[4pt]
-&= 2x^4 - 4x^3 + 3x^2 - x + C
-\end{aligned}
-$$
-
-Method 2 (Using the $(ax+b)^n$ formula directly, which will be learned in §7.2.3):
-
-$$
-\int (2x-1)^3 \, dx = \frac{(2x-1)^4}{2 \cdot 4} + C = \frac{(2x-1)^4}{8} + C
-$$
-
-The two methods give answers that look different in form but are actually equivalent (expanding both gives the same result). ✓
-
----
-
-**Example 4** (Simplify a fraction before integrating): Find $\displaystyle \int \frac{x^3 + 3x^2 - 2}{x^2} \, dx$.
-
-**Solution**:
-
-First simplify: $\dfrac{x^3 + 3x^2 - 2}{x^2} = x + 3 - \dfrac{2}{x^2} = x + 3 - 2x^{-2}$
-
-Then integrate term by term:
-
-$$
-\begin{aligned}
-\int (x + 3 - 2x^{-2}) \, dx &= \frac{x^2}{2} + 3x - 2 \cdot \frac{x^{-1}}{-1} + C \\[4pt]
-&= \frac{x^2}{2} + 3x + \frac{2}{x} + C
-\end{aligned}
-$$
-
-> ⚠️ **Common mistake**: Do not try to integrate the fraction as a whole! You must first separate the fraction into a sum of individual terms before integrating term by term.
-
----
-
-## 8.2 Basic Integration Formulas (Complete Derivations with Many Examples)
-
-This section is **the most core content of this chapter**. All formulas must be memorised thoroughly, as the examination **does not provide a formula sheet**. For each formula, I will provide:
-1. The formula itself
-2. Derivation starting from differentiation
-3. At least 3 worked examples (from basic to comprehensive)
-
----
-
-### 8.2.1 Power Rule for Integration: $\displaystyle \int x^n \, dx \quad (n \neq -1)$
-
-**Formula**:
-
-$$
-\boxed{\int x^n \, dx = \frac{x^{n+1}}{n+1} + C \quad (n \neq -1)}
-$$
-
-**Derivation**: Differentiate the right-hand side:
-
-$$
-\frac{d}{dx}\left(\frac{x^{n+1}}{n+1} + C\right) = \frac{n+1}{n+1} x^{n} = x^n
-$$
-
-The derivative equals the integrand $x^n$, proving the formula.
-
-**Key points to understand**:
-- **Add 1 to the exponent**: $n \to n+1$
-- **Divide by the new exponent**: divide by $(n+1)$
-- This formula holds for **all rational numbers** $n \neq -1$, including negative numbers and fractions
-
-**Quick reference table for common exponent forms**:
-
-| Integrand | Rewritten as power | Integration result |
-|---------|-------------|---------|
-| $x^5$ | $x^5$ | $\dfrac{x^6}{6}$ |
-| $\dfrac{1}{x^3}$ | $x^{-3}$ | $\dfrac{x^{-2}}{-2} = -\dfrac{1}{2x^2}$ |
-| $\sqrt{x}$ | $x^{1/2}$ | $\dfrac{x^{3/2}}{3/2} = \dfrac{2}{3}x^{3/2}$ |
-| $\dfrac{1}{\sqrt{x}}$ | $x^{-1/2}$ | $\dfrac{x^{1/2}}{1/2} = 2\sqrt{x}$ |
-| $\sqrt[3]{x^2}$ | $x^{2/3}$ | $\dfrac{x^{5/3}}{5/3} = \dfrac{3}{5}x^{5/3}$ |
-
----
-
-**Example 1** (Positive integer exponent): Find $\displaystyle \int x^8 \, dx$.
+> What is the slope of the tangent to the curve $y = \frac{1}{x}$ at the point $(2, \frac{1}{2})$? Is the curve rising or falling at that point?
 
 **Solution**:
 
 $$
-\int x^8 \, dx = \frac{x^{8+1}}{8+1} + C = \frac{x^9}{9} + C
+f'(x) = \lim_{\delta x \to 0} \frac{\frac{1}{x + \delta x} - \frac{1}{x}}{\delta x}
+= \lim_{\delta x \to 0} \frac{\frac{x - (x + \delta x)}{x(x + \delta x)}}{\delta x}
+= \lim_{\delta x \to 0} \frac{-\delta x}{x(x + \delta x)\delta x}
 $$
 
-**Verification**: $\dfrac{d}{dx}\left(\dfrac{x^9}{9}\right) = \dfrac{9x^8}{9} = x^8$. ✓
+$$
+= \lim_{\delta x \to 0} \frac{-1}{x(x + \delta x)} = -\frac{1}{x^2}
+$$
+
+Substituting $x = 2$: $f'(2) = -\frac{1}{4}$.
+
+The slope is negative, so the curve is **falling** at $x = 2$ (as $x$ increases, $y$ decreases).
 
 ---
 
-**Example 2** (Negative exponent): Find $\displaystyle \int \frac{1}{x^4} \, dx$.
+### Worked Example 5.1D (Limit Calculation — Cancellation Method)
+
+> Evaluate $\lim_{x \to 3} \frac{x^2 - 2x - 3}{x - 3}$.
 
 **Solution**:
 
-First rewrite: $\dfrac{1}{x^4} = x^{-4}$
+When $x = 3$, the numerator $3^2 - 2(3) - 3 = 9 - 6 - 3 = 0$, and the denominator is also $0$. Factorise the numerator:
 
 $$
-\int x^{-4} \, dx = \frac{x^{-4+1}}{-4+1} + C = \frac{x^{-3}}{-3} + C = -\frac{1}{3x^3} + C
-$$
-
-**Verification**: $\dfrac{d}{dx}\left(-\dfrac{1}{3}x^{-3}\right) = -\dfrac{1}{3} \cdot (-3)x^{-4} = x^{-4}$. ✓
-
-> ⚠️ **Common mistake**: When $n = -4$, $n+1 = -3$ (not $-5$!). Many students mistakenly think that adding 1 makes the exponent more negative, but in fact $-4+1 = -3$. Always writing out the intermediate steps can help avoid this type of error.
-
----
-
-**Example 3** (Fractional exponent — square root): Find $\displaystyle \int \sqrt{x} \, dx$.
-
-**Solution**:
-
-$\sqrt{x} = x^{1/2}$
-
-$$
-\int x^{1/2} \, dx = \frac{x^{1/2+1}}{1/2+1} + C = \frac{x^{3/2}}{3/2} + C = \frac{2}{3}x^{3/2} + C
-$$
-
-This can also be written as $\dfrac{2}{3}\sqrt{x^3} + C$ or $\dfrac{2}{3}x\sqrt{x} + C$.
-
-**Verification**: $\dfrac{d}{dx}\left(\dfrac{2}{3}x^{3/2}\right) = \dfrac{2}{3} \cdot \dfrac{3}{2}x^{1/2} = x^{1/2} = \sqrt{x}$. ✓
-
----
-
-**Example 4** (Fractional exponent — cube root): Find $\displaystyle \int \sqrt[3]{x} \, dx$.
-
-**Solution**:
-
-$\sqrt[3]{x} = x^{1/3}$
-
-$$
-\int x^{1/3} \, dx = \frac{x^{1/3+1}}{1/3+1} + C = \frac{x^{4/3}}{4/3} + C = \frac{3}{4}x^{4/3} + C
-$$
-
----
-
-**Example 5** (Negative fractional exponent): Find $\displaystyle \int \frac{1}{\sqrt[3]{x^2}} \, dx$.
-
-**Solution**:
-
-$\dfrac{1}{\sqrt[3]{x^2}} = \dfrac{1}{x^{2/3}} = x^{-2/3}$
-
-$$
-\int x^{-2/3} \, dx = \frac{x^{-2/3+1}}{-2/3+1} + C = \frac{x^{1/3}}{1/3} + C = 3x^{1/3} + C = 3\sqrt[3]{x} + C
-$$
-
-**Verification**: $\dfrac{d}{dx}(3x^{1/3}) = 3 \cdot \dfrac{1}{3}x^{-2/3} = x^{-2/3} = \dfrac{1}{\sqrt[3]{x^2}}$. ✓
-
----
-
-**Example 6** (Comprehensive — mixed terms): Find $\displaystyle \int \left( 4x^3 + \frac{2}{x^5} - 3\sqrt{x} + \frac{1}{\sqrt{x}} \right) dx$.
-
-**Solution**:
-
-First rewrite each term in power form:
-
-$$
-4x^3 + 2x^{-5} - 3x^{1/2} + x^{-1/2}
-$$
-
-Integrate term by term:
-
-$$
-\begin{aligned}
-\int 4x^3 \, dx &= 4 \cdot \frac{x^4}{4} = x^4 \\[4pt]
-\int 2x^{-5} \, dx &= 2 \cdot \frac{x^{-4}}{-4} = -\frac{1}{2}x^{-4} = -\frac{1}{2x^4} \\[4pt]
-\int -3x^{1/2} \, dx &= -3 \cdot \frac{x^{3/2}}{3/2} = -3 \cdot \frac{2}{3}x^{3/2} = -2x^{3/2} \\[4pt]
-\int x^{-1/2} \, dx &= \frac{x^{1/2}}{1/2} = 2x^{1/2} = 2\sqrt{x}
-\end{aligned}
-$$
-
-Combine the results:
-
-$$
-\int \left( 4x^3 + \frac{2}{x^5} - 3\sqrt{x} + \frac{1}{\sqrt{x}} \right) dx = x^4 - \frac{1}{2x^4} - 2x^{3/2} + 2\sqrt{x} + C
-$$
-
----
-
-### 8.2.2 Special Case: $\displaystyle \int \frac{1}{x} \, dx$
-
-**Formula**:
-
-$$
-\boxed{\int \frac{1}{x} \, dx = \ln |x| + C}
-$$
-
-**Why is $n=-1$ a special case?**
-
-Recall the power rule: $\displaystyle \int x^n \, dx = \frac{x^{n+1}}{n+1} + C$. If $n = -1$, then $n+1 = 0$, making the denominator zero — the formula breaks down! Therefore the integral of $\dfrac{1}{x}$ needs to be handled separately.
-
-**Derivation**: Recall the derivative of $\ln x$.
-
-When $x > 0$:
-
-$$
-\frac{d}{dx}(\ln x) = \frac{1}{x}
-$$
-
-When $x < 0$, $|x| = -x > 0$, by the chain rule:
-
-$$
-\frac{d}{dx}[\ln (-x)] = \frac{1}{-x} \cdot (-1) = \frac{1}{x}
-$$
-
-Both cases can be uniformly written as $\dfrac{d}{dx}(\ln |x|) = \dfrac{1}{x}$, therefore $\displaystyle \int \frac{1}{x} \, dx = \ln |x| + C$.
-
-> ⚠️ **The absolute value sign cannot be omitted!** It ensures the formula still holds when $x$ is negative.
-
-**Comparison with the Power Rule**:
-
-$$
-\int x^2 \, dx = \frac{x^3}{3} + C, \quad \int x^1 \, dx = \frac{x^2}{2} + C, \quad \int x^0 \, dx = x + C, \quad \int x^{-1} \, dx = \ln|x| + C
-$$
-
-Note that $x^0 = 1$, whose integral is $x$, not $\ln|x|$ — only $x^{-1}$ gives $\ln|x|$.
-
----
-
-**Example 1** (Basic form): Find $\displaystyle \int \frac{5}{x} \, dx$.
-
-**Solution**:
-
-$$
-\int \frac{5}{x} \, dx = 5 \int \frac{1}{x} \, dx = 5\ln |x| + C
-$$
-
----
-
-**Example 2** (Mixed with power functions): Find $\displaystyle \int \left( x^3 - \frac{2}{x} \right) dx$.
-
-**Solution**:
-
-$$
-\int \left( x^3 - \frac{2}{x} \right) dx = \frac{x^4}{4} - 2\ln|x| + C
-$$
-
----
-
-**Example 3** (Simplify before integrating — common exam type): Find $\displaystyle \int \frac{x^2 + 3x - 1}{x} \, dx$.
-
-**Solution**:
-
-First simplify:
-
-$$
-\frac{x^2 + 3x - 1}{x} = x + 3 - \frac{1}{x}
-$$
-
-Then integrate:
-
-$$
-\int \left( x + 3 - \frac{1}{x} \right) dx = \frac{x^2}{2} + 3x - \ln|x| + C
-$$
-
-> ⚠️ **Common mistake**: Some students try to apply the power rule directly to $\dfrac{x^2+3x-1}{x}$ as a whole — this is not allowed! You must first simplify it into a sum of individual terms.
-
----
-
-**Example 4** (Carefully distinguish $\dfrac{1}{x}$ from $x^{-2}$): Find $\displaystyle \int \frac{x^3 - 2x^2 + 1}{x^2} \, dx$.
-
-**Solution**:
-
-Simplify:
-
-$$
-\frac{x^3 - 2x^2 + 1}{x^2} = x - 2 + \frac{1}{x^2} = x - 2 + x^{-2}
-$$
-
-Integrate:
-
-$$
-\int (x - 2 + x^{-2}) \, dx = \frac{x^2}{2} - 2x + \frac{x^{-1}}{-1} + C = \frac{x^2}{2} - 2x - \frac{1}{x} + C
-$$
-
-Notice that here $x^{-2}$ uses the power rule ($n=-2 \neq -1$), and only $\dfrac{1}{x} = x^{-1}$ uses $\ln|x|$. Do not confuse the two!
-
----
-
-### 8.2.3 Integrating Linear Composite Forms: $\displaystyle \int (ax+b)^n \, dx$
-
-**Formula** ($n \neq -1$):
-
-$$
-\boxed{\int (ax+b)^n \, dx = \frac{(ax+b)^{n+1}}{a(n+1)} + C \quad (n \neq -1)}
-$$
-
-When $n = -1$:
-
-$$
-\boxed{\int \frac{1}{ax+b} \, dx = \frac{1}{a} \ln |ax+b| + C}
-$$
-
-**Derivation** (using substitution thinking):
-
-Let $u = ax+b$, then $du = a \, dx$, i.e., $dx = \dfrac{du}{a}$.
-
-$$
-\int (ax+b)^n \, dx = \int u^n \cdot \frac{du}{a} = \frac{1}{a} \int u^n \, du = \frac{1}{a} \cdot \frac{u^{n+1}}{n+1} + C = \frac{(ax+b)^{n+1}}{a(n+1)} + C
-$$
-
-**Intuitive understanding**: Compare with $\int x^n \, dx = \dfrac{x^{n+1}}{n+1}$. Here $x$ is replaced by $(ax+b)$, but an extra factor of $\dfrac{1}{a}$ appears. This $\dfrac{1}{a}$ comes from the reverse of the chain rule — because the derivative of $(ax+b)$ is $a$, so in the reverse operation we must divide by $a$.
-
-**Memory aid**: "Add 1 to the exponent, divide by the new exponent, then divide by $a$."
-
----
-
-**Example 1** (Positive integer $n$): Find $\displaystyle \int (5x+2)^3 \, dx$.
-
-**Solution**:
-
-Here $a=5$, $n=3$.
-
-$$
-\int (5x+2)^3 \, dx = \frac{(5x+2)^{4}}{5 \cdot 4} + C = \frac{(5x+2)^4}{20} + C
-$$
-
-**Verification**: $\dfrac{d}{dx}\left[\dfrac{(5x+2)^4}{20}\right] = \dfrac{4(5x+2)^3 \cdot 5}{20} = \dfrac{20(5x+2)^3}{20} = (5x+2)^3$. ✓
-
----
-
-**Example 2** (Negative integer $n$): Find $\displaystyle \int \frac{1}{(3x-1)^4} \, dx$.
-
-**Solution**:
-
-Rewrite as $(3x-1)^{-4}$, $a=3$, $n=-4$.
-
-$$
-\int (3x-1)^{-4} \, dx = \frac{(3x-1)^{-3}}{3 \cdot (-3)} + C = -\frac{1}{9}(3x-1)^{-3} + C = -\frac{1}{9(3x-1)^3} + C
-$$
-
----
-
-**Example 3** (Fractional $n$ — radical form): Find $\displaystyle \int \sqrt{4x+3} \, dx$.
-
-**Solution**:
-
-$\sqrt{4x+3} = (4x+3)^{1/2}$, $a=4$, $n=\dfrac{1}{2}$.
-
-$$
-\int (4x+3)^{1/2} \, dx = \frac{(4x+3)^{3/2}}{4 \cdot (3/2)} + C = \frac{(4x+3)^{3/2}}{6} + C
-$$
-
-i.e., $\dfrac{1}{6}(4x+3)^{3/2} + C$.
-
----
-
-**Example 4** ($n=-1$ case — logarithmic form): Find $\displaystyle \int \frac{1}{2x+5} \, dx$.
-
-**Solution**:
-
-$a=2$, use $\displaystyle \int \frac{1}{ax+b} \, dx = \frac{1}{a}\ln|ax+b| + C$.
-
-$$
-\int \frac{1}{2x+5} \, dx = \frac{1}{2} \ln|2x+5| + C
-$$
-
-**Verification**: $\dfrac{d}{dx}\left(\dfrac{1}{2}\ln|2x+5|\right) = \dfrac{1}{2} \cdot \dfrac{1}{2x+5} \cdot 2 = \dfrac{1}{2x+5}$. ✓
-
----
-
-**Example 5** (Comprehensive — two terms mixed): Find $\displaystyle \int \left( \frac{1}{(3x-2)^2} + \frac{4}{x+1} \right) dx$.
-
-**Solution**:
-
-First term: $\displaystyle \int (3x-2)^{-2} \, dx = \frac{(3x-2)^{-1}}{3 \cdot (-1)} + C_1 = -\frac{1}{3(3x-2)} + C_1$
-
-Second term: $\displaystyle \int \frac{4}{x+1} \, dx = 4\ln|x+1| + C_2$
-
-Combine:
-
-$$
-\int \left( \frac{1}{(3x-2)^2} + \frac{4}{x+1} \right) dx = -\frac{1}{3(3x-2)} + 4\ln|x+1| + C
-$$
-
----
-
-**Example 6** (Requires simplifying before using formula): Find $\displaystyle \int \frac{2x+3}{(x+1)^2} \, dx$.
-
-**Solution**:
-
-This type of problem requires first decomposing the fraction into partial fractions:
-
-$$
-\frac{2x+3}{(x+1)^2} = \frac{2(x+1)+1}{(x+1)^2} = \frac{2}{x+1} + \frac{1}{(x+1)^2}
-$$
-
-Then integrate term by term:
-
-$$
-\int \frac{2}{x+1} \, dx = 2\ln|x+1|, \quad \int (x+1)^{-2} \, dx = \frac{(x+1)^{-1}}{-1} = -\frac{1}{x+1}
-$$
-
-Result:
-
-$$
-\int \frac{2x+3}{(x+1)^2} \, dx = 2\ln|x+1| - \frac{1}{x+1} + C
-$$
-
----
-
-### 8.2.4 Integrating Exponential Functions: $\displaystyle \int e^{ax+b} \, dx$
-
-**Formula**:
-
-$$
-\boxed{\int e^{ax+b} \, dx = \frac{1}{a} e^{ax+b} + C \quad (a \neq 0)}
-$$
-
-**Derivation**: Differentiate the right-hand side:
-
-$$
-\frac{d}{dx}\left(\frac{1}{a} e^{ax+b} + C\right) = \frac{1}{a} \cdot e^{ax+b} \cdot a = e^{ax+b}
-$$
-
-**Understanding**: Similar to the $(ax+b)^n$ case, dividing by $a$ is because the chain rule gives $(ax+b)' = a$, and the reverse operation produces the factor $\frac{1}{a}$.
-
-In fact, these two formulas can be understood uniformly: when integrating a linear composite function $f(ax+b)$, the result always contains an extra factor $\frac{1}{a}$.
-
-> **Additional knowledge** (for awareness only, not in IGCSE): For a general base $a^x$ ($a>0, a\neq1$), $\displaystyle \int a^x \, dx = \frac{a^x}{\ln a} + C$. This is because $\dfrac{d}{dx}(a^x) = a^x \ln a$.
-
----
-
-**Example 1** (Basic): Find $\displaystyle \int e^{4x} \, dx$.
-
-**Solution**:
-
-$$
-\int e^{4x} \, dx = \frac{1}{4} e^{4x} + C
-$$
-
----
-
-**Example 2** (Negative coefficient): Find $\displaystyle \int e^{-2x} \, dx$.
-
-**Solution**:
-
-$a = -2$, so $\dfrac{1}{a} = -\dfrac{1}{2}$.
-
-$$
-\int e^{-2x} \, dx = -\frac{1}{2} e^{-2x} + C
-$$
-
----
-
-**Example 3** (With constant term): Find $\displaystyle \int e^{3x-2} \, dx$.
-
-**Solution**:
-
-$a=3$, $b=-2$.
-
-$$
-\int e^{3x-2} \, dx = \frac{1}{3} e^{3x-2} + C
-$$
-
----
-
-**Example 4** (Fractional coefficient): Find $\displaystyle \int e^{\frac{x}{3} + \pi} \, dx$.
-
-**Solution**:
-
-$a = \dfrac{1}{3}$, $\dfrac{1}{a} = 3$.
-
-$$
-\int e^{\frac{x}{3} + \pi} \, dx = 3 e^{\frac{x}{3} + \pi} + C
-$$
-
----
-
-**Example 5** (Exponential and polynomial mixed): Find $\displaystyle \int (2x^4 - 3e^{2x} + e) \, dx$.
-
-**Solution**:
-
-Note that $e$ is a constant (Euler's number, $e \approx 2.718$), so $\int e \, dx = ex$.
-
-$$
-\begin{aligned}
-\int 2x^4 \, dx &= 2 \cdot \frac{x^5}{5} = \frac{2}{5}x^5 \\[4pt]
-\int -3e^{2x} \, dx &= -3 \cdot \frac{1}{2} e^{2x} = -\frac{3}{2}e^{2x} \\[4pt]
-\int e \, dx &= ex
-\end{aligned}
-$$
-
-Result:
-
-$$
-\int (2x^4 - 3e^{2x} + e) \, dx = \frac{2}{5}x^5 - \frac{3}{2}e^{2x} + ex + C
-$$
-
----
-
-**Example 6** (Exponential mixed — positive and negative exponents): Find $\displaystyle \int (e^{3x} + e^{-3x}) \, dx$.
-
-**Solution**:
-
-$$
-\int e^{3x} \, dx = \frac{1}{3}e^{3x}, \quad \int e^{-3x} \, dx = -\frac{1}{3}e^{-3x}
-$$
-
-Result:
-
-$$
-\int (e^{3x} + e^{-3x}) \, dx = \frac{1}{3}e^{3x} - \frac{1}{3}e^{-3x} + C = \frac{1}{3}(e^{3x} - e^{-3x}) + C
-$$
-
----
-
-### 8.2.5 Integrating Trigonometric Functions
-
-The three basic trigonometric integration formulas are all derived by reversing the derivative formulas learned in Chapter 5.
-
-**Quick reference table**:
-
-| Derivative formula | Corresponding integral formula |
-|---------|------------|
-| $\dfrac{d}{dx}(\sin x) = \cos x$ | $\displaystyle \int \cos x \, dx = \sin x + C$ |
-| $\dfrac{d}{dx}(\cos x) = -\sin x$ | $\displaystyle \int \sin x \, dx = -\cos x + C$ |
-| $\dfrac{d}{dx}(\tan x) = \sec^2 x$ | $\displaystyle \int \sec^2 x \, dx = \tan x + C$ |
-
-For the more general $ax+b$ form, all three formulas follow the "divide by $a$" pattern.
-
----
-
-#### (1) $\displaystyle \int \sin(ax+b) \, dx$
-
-**Formula**:
-
-$$
-\boxed{\int \sin(ax+b) \, dx = -\frac{1}{a} \cos(ax+b) + C}
-$$
-
-**Derivation**: Assume the antiderivative is $k \cos(ax+b)$. Differentiating gives:
-
-$$
-\frac{d}{dx}[k \cos(ax+b)] = k \cdot [-\sin(ax+b)] \cdot a = -ak \sin(ax+b)
-$$
-
-We want $-ak = 1$, i.e., $k = -\dfrac{1}{a}$. Therefore the antiderivative is $-\dfrac{1}{a}\cos(ax+b)$.
-
-**Verification**:
-
-$$
-\frac{d}{dx}\left(-\frac{1}{a}\cos(ax+b) + C\right) = -\frac{1}{a} \cdot [-\sin(ax+b)] \cdot a = \sin(ax+b) \quad \checkmark
-$$
-
-**Key points to remember**:
-- $\sin$ integrates to $-\cos$ (note the negative sign)
-- Then divide by $a$
-
----
-
-**Example 1** (Basic): Find $\displaystyle \int \sin(2x) \, dx$.
-
-**Solution**:
-
-$$
-\int \sin(2x) \, dx = -\frac{1}{2} \cos(2x) + C
-$$
-
----
-
-**Example 2** (With phase shift): Find $\displaystyle \int \sin(3x + \pi) \, dx$.
-
-**Solution**:
-
-$a=3$, $b=\pi$.
-
-$$
-\int \sin(3x + \pi) \, dx = -\frac{1}{3} \cos(3x + \pi) + C
-$$
-
-Using $\cos(\theta+\pi) = -\cos\theta$, this simplifies to $\dfrac{1}{3}\cos(3x) + C$, though this is not necessary.
-
----
-
-**Example 3** (With coefficient): Find $\displaystyle \int -5\sin\left(\frac{x}{2}\right) dx$.
-
-**Solution**:
-
-$a = \dfrac{1}{2}$, $\dfrac{1}{a} = 2$.
-
-$$
-\int -5\sin\left(\frac{x}{2}\right) dx = -5 \cdot \left(-2\cos\left(\frac{x}{2}\right)\right) + C = 10\cos\left(\frac{x}{2}\right) + C
-$$
-
----
-
-#### (2) $\displaystyle \int \cos(ax+b) \, dx$
-
-**Formula**:
-
-$$
-\boxed{\int \cos(ax+b) \, dx = \frac{1}{a} \sin(ax+b) + C}
-$$
-
-**Derivation**: Assume the antiderivative is $k \sin(ax+b)$. Differentiating gives:
-
-$$
-\frac{d}{dx}[k \sin(ax+b)] = k \cdot \cos(ax+b) \cdot a = ak \cos(ax+b)
-$$
-
-Set $ak = 1$, giving $k = \dfrac{1}{a}$.
-
-**Verification**:
-
-$$
-\frac{d}{dx}\left(\frac{1}{a}\sin(ax+b) + C\right) = \frac{1}{a} \cdot \cos(ax+b) \cdot a = \cos(ax+b) \quad \checkmark
-$$
-
-**Key points to remember**:
-- $\cos$ integrates to $\sin$ (no negative sign)
-- Then divide by $a$
-
----
-
-**Example 1** (Basic): Find $\displaystyle \int \cos(5x) \, dx$.
-
-**Solution**:
-
-$$
-\int \cos(5x) \, dx = \frac{1}{5} \sin(5x) + C
-$$
-
----
-
-**Example 2** (With phase shift and coefficient): Find $\displaystyle \int 3\cos(2x-1) \, dx$.
-
-**Solution**:
-
-$$
-\int 3\cos(2x-1) \, dx = 3 \cdot \frac{1}{2} \sin(2x-1) + C = \frac{3}{2} \sin(2x-1) + C
-$$
-
----
-
-**Example 3** (Using even function property): Find $\displaystyle \int \cos(-3x) \, dx$.
-
-**Solution**:
-
-Using $\cos(-\theta) = \cos\theta$ (cosine is an even function):
-
-$$
-\int \cos(-3x) \, dx = \int \cos(3x) \, dx = \frac{1}{3} \sin(3x) + C
-$$
-
-Or directly using the formula with $a=-3$:
-
-$$
-\int \cos(-3x) \, dx = \frac{1}{-3} \sin(-3x) + C = -\frac{1}{3}[-\sin(3x)] + C = \frac{1}{3}\sin(3x) + C
-$$
-
-Both methods give the same result.
-
----
-
-#### (3) $\displaystyle \int \sec^2(ax+b) \, dx$
-
-**Formula**:
-
-$$
-\boxed{\int \sec^2(ax+b) \, dx = \frac{1}{a} \tan(ax+b) + C}
-$$
-
-**Derivation**: $\dfrac{d}{dx}(\tan x) = \sec^2 x$, therefore:
-
-$$
-\frac{d}{dx}\left(\frac{1}{a} \tan(ax+b)\right) = \frac{1}{a} \cdot \sec^2(ax+b) \cdot a = \sec^2(ax+b)
-$$
-
-**Key points to remember**:
-- $\sec^2$ integrates to $\tan$ (no negative sign)
-- Then divide by $a$
-
----
-
-**Example 1** (Basic): Find $\displaystyle \int \sec^2(3x) \, dx$.
-
-**Solution**:
-
-$$
-\int \sec^2(3x) \, dx = \frac{1}{3} \tan(3x) + C
-$$
-
----
-
-**Example 2** (With phase shift): Find $\displaystyle \int \sec^2\left(2x - \frac{\pi}{4}\right) dx$.
-
-**Solution**:
-
-$$
-\int \sec^2\left(2x - \frac{\pi}{4}\right) dx = \frac{1}{2} \tan\left(2x - \frac{\pi}{4}\right) + C
-$$
-
----
-
-**Example 3** (Comprehensive): Find $\displaystyle \int (2\sec^2 x - 3\sec^2(4x)) \, dx$.
-
-**Solution**:
-
-$$
-\int 2\sec^2 x \, dx = 2\tan x, \quad \int -3\sec^2(4x) \, dx = -3 \cdot \frac{1}{4} \tan(4x) = -\frac{3}{4}\tan(4x)
-$$
-
-Result:
-
-$$
-\int (2\sec^2 x - 3\sec^2(4x)) \, dx = 2\tan x - \frac{3}{4}\tan(4x) + C
-$$
-
----
-
-### 8.2.6 Super Comprehensive Examples (Complete Skills Check)
-
-The following examples cover all types of integration techniques in this chapter. It is recommended to try them yourself first before checking the solutions.
-
----
-
-**Example 1** (Six-term mix — all types): Find $\displaystyle \int \left( 8x^7 - \frac{3}{x^4} + 5e^{2x} + 2\sin 3x - 4\cos\left(\frac{x}{2}\right) + 6\sec^2(5x) \right) dx$.
-
-**Solution**:
-
-Process each term:
-
-| Term | Integration process | Result |
-|---|---------|------|
-| $8x^7$ | $8 \cdot \dfrac{x^8}{8}$ | $x^8$ |
-| $-\dfrac{3}{x^4} = -3x^{-4}$ | $-3 \cdot \dfrac{x^{-3}}{-3}$ | $\dfrac{1}{x^3}$ |
-| $5e^{2x}$ | $5 \cdot \dfrac{1}{2}e^{2x}$ | $\dfrac{5}{2}e^{2x}$ |
-| $2\sin 3x$ | $2 \cdot \left(-\dfrac{1}{3}\cos 3x\right)$ | $-\dfrac{2}{3}\cos 3x$ |
-| $-4\cos\left(\dfrac{x}{2}\right)$ | $-4 \cdot \dfrac{1}{1/2}\sin\left(\dfrac{x}{2}\right) = -4 \cdot 2\sin\left(\dfrac{x}{2}\right)$ | $-8\sin\left(\dfrac{x}{2}\right)$ |
-| $6\sec^2(5x)$ | $6 \cdot \dfrac{1}{5}\tan(5x)$ | $\dfrac{6}{5}\tan(5x)$ |
-
-Combine:
-
-$$
-\boxed{x^8 + \frac{1}{x^3} + \frac{5}{2}e^{2x} - \frac{2}{3}\cos 3x - 8\sin\left(\frac{x}{2}\right) + \frac{6}{5}\tan(5x) + C}
-$$
-
----
-
-**Example 2** (Expand first, then integrate — polynomial product): Find $\displaystyle \int (x^2 - 1)(x^2 + 2) \, dx$.
-
-**Solution**:
-
-Expand: $(x^2 - 1)(x^2 + 2) = x^4 + 2x^2 - x^2 - 2 = x^4 + x^2 - 2$
-
-Integrate:
-
-$$
-\int (x^4 + x^2 - 2) \, dx = \frac{x^5}{5} + \frac{x^3}{3} - 2x + C
-$$
-
----
-
-**Example 3** (Simplify fraction first, then integrate): Find $\displaystyle \int \frac{2x^4 - 3x^2 + 5x - 1}{x^2} \, dx$.
-
-**Solution**:
-
-Simplify:
-
-$$
-\frac{2x^4 - 3x^2 + 5x - 1}{x^2} = 2x^2 - 3 + \frac{5}{x} - \frac{1}{x^2} = 2x^2 - 3 + 5x^{-1} - x^{-2}
-$$
-
-Integrate:
-
-$$
-\begin{aligned}
-\int (2x^2 - 3 + 5x^{-1} - x^{-2}) \, dx &= 2 \cdot \frac{x^3}{3} - 3x + 5\ln|x| - \frac{x^{-1}}{-1} + C \\[4pt]
-&= \frac{2}{3}x^3 - 3x + 5\ln|x| + \frac{1}{x} + C
-\end{aligned}
-$$
-
----
-
-**Example 4** ($(ax+b)^n$ mixed with trigonometric and exponential): Find $\displaystyle \int \left( (3x+1)^4 + \frac{2}{5x-3} - \sin\left(4x-\frac{\pi}{6}\right) \right) dx$.
-
-**Solution**:
-
-First term: $\displaystyle \int (3x+1)^4 \, dx = \frac{(3x+1)^5}{3 \cdot 5} + C_1 = \frac{(3x+1)^5}{15} + C_1$
-
-Second term: $\displaystyle \int \frac{2}{5x-3} \, dx = 2 \cdot \frac{1}{5} \ln|5x-3| + C_2 = \frac{2}{5}\ln|5x-3| + C_2$
-
-Third term: $\displaystyle \int -\sin\left(4x-\frac{\pi}{6}\right) dx = -\left(-\frac{1}{4}\right)\cos\left(4x-\frac{\pi}{6}\right) + C_3 = \frac{1}{4}\cos\left(4x-\frac{\pi}{6}\right) + C_3$
-
-Combine:
-
-$$
-\int \left( (3x+1)^4 + \frac{2}{5x-3} - \sin\left(4x-\frac{\pi}{6}\right) \right) dx = \frac{(3x+1)^5}{15} + \frac{2}{5}\ln|5x-3| + \frac{1}{4}\cos\left(4x-\frac{\pi}{6}\right) + C
-$$
-
----
-
-## 8.3 Definite Integrals
-
-### 8.3.1 From Indefinite to Definite Integrals — The Fundamental Theorem of Calculus
-
-An **indefinite integral** $\displaystyle \int f(x) \, dx$ gives a **family of functions** (containing an arbitrary constant $C$), while a **definite integral** $\displaystyle \int_a^b f(x) \, dx$ gives a **numerical value** — it represents the "accumulated effect" of the function $f(x)$ over the interval $[a, b]$.
-
-The bridge connecting them is the **Fundamental Theorem of Calculus (FTC)**, also known as the **Newton-Leibniz formula**:
-
-$$
-\boxed{\int_a^b f(x) \, dx = F(b) - F(a)}
-$$
-
-where $F'(x) = f(x)$, i.e., $F(x)$ is any antiderivative of $f(x)$.
-
-**Intuitive derivation**:
-
-Consider the function $A(x) = \int_a^x f(t) \, dt$, which represents the accumulated area from $a$ to $x$. When $x$ increases by a small amount $h$:
-
-$$
-A(x+h) - A(x) \approx f(x) \cdot h
+x^2 - 2x - 3 = (x - 3)(x + 1)
 $$
 
 Therefore:
 
 $$
-\lim_{h \to 0} \frac{A(x+h) - A(x)}{h} = f(x)
-$$
-
-i.e., $A'(x) = f(x)$. So $A(x)$ is an antiderivative of $f(x)$. Let $F(x)$ be any antiderivative of $f(x)$, then $F(x) = A(x) + C$. Hence:
-
-$$
-F(b) - F(a) = [A(b) + C] - [A(a) + C] = A(b) - A(a) = A(b) - 0 = \int_a^b f(x) \, dx
-$$
-
-**Common notation**:
-
-$$
-\int_a^b f(x) \, dx = \big[ F(x) \big]_{a}^{b} = \big[ F(x) \big]_{x=a}^{x=b} = F(b) - F(a)
-$$
-
-> ⚠️ **Key distinction**: In definite integrals, **do not add the constant of integration $C$**, because it cancels out when computing $F(b)-F(a)$.
-
----
-
-### 8.3.2 Properties of Definite Integrals
-
-**Property 1 (Linearity)**:
-
-$$
-\int_a^b [c f(x) + d g(x)] \, dx = c \int_a^b f(x) \, dx + d \int_a^b g(x) \, dx
-$$
-
-**Property 2 (Interval additivity)** — one of the most important properties:
-
-$$
-\int_a^b f(x) \, dx = \int_a^c f(x) \, dx + \int_c^b f(x) \, dx
-$$
-
-This theorem is crucial for handling cases where the function changes sign. When $f(x)$ changes sign on $[a,b]$, we need to split the interval at the zeros — this is precisely the application of Property 2.
-
-**Property 3 (Reverse interval)**:
-
-$$
-\int_a^b f(x) \, dx = -\int_b^a f(x) \, dx
-$$
-
-**Derivation**: $\int_a^b f(x) \, dx = F(b)-F(a) = -[F(a)-F(b)] = -\int_b^a f(x) \, dx$.
-
-**Property 4 (Zero interval)**:
-
-$$
-\int_a^a f(x) \, dx = 0
-$$
-
-**Property 5 (Comparison property)**: If $f(x) \geq g(x)$ on $[a,b]$, then:
-
-$$
-\int_a^b f(x) \, dx \geq \int_a^b g(x) \, dx
+\lim_{x \to 3} \frac{x^2 - 2x - 3}{x - 3} = \lim_{x \to 3} \frac{(x - 3)(x + 1)}{x - 3} = \lim_{x \to 3} (x + 1) = 4
 $$
 
 ---
 
-### 8.3.3 Procedure for Computing Definite Integrals
+### Practice Problems 5.1
 
-General steps for computing definite integrals:
-
-1. **Find the antiderivative**: Find an antiderivative $F(x)$ of the integrand $f(x)$ (without adding $C$)
-2. **Substitute the limits**: Compute $F(b) - F(a)$
-3. **Simplify the result**: Give the final numerical value or simplified expression
+1. Use the limit definition to find the derivative of $f(x) = x^2 + 2x$ at $x = 1$.
+2. An object's displacement is $s(t) = 2t^2 + 3t$ ($t \ge 0$). Find the instantaneous velocity at $t = 3$.
+3. Evaluate $\lim_{x \to 4} \frac{x^2 - 16}{x - 4}$.
 
 ---
 
-**Example 1** (Simple power function — geometric verification): Evaluate $\displaystyle \int_1^4 (2x+1) \, dx$.
+## 7.2 Product Rule and Quotient Rule
+
+When two functions are multiplied or divided, their derivatives cannot be found by simply differentiating each part separately and then multiplying or dividing. Special rules are needed.
+
+### 7.2.1 Product Rule
+
+Let $y = u \cdot v$, where $u$ and $v$ are both functions of $x$. Then:
+
+$$
+\boxed{\frac{dy}{dx} = u\frac{dv}{dx} + v\frac{du}{dx}}
+$$
+
+Or briefly: $(uv)' = uv' + vu'$
+
+Memory aid: "**first times derivative of second plus second times derivative of first**" — or, more mnemonically: "differentiate the first, leave the second, plus differentiate the second, leave the first."
+
+**Detailed derivation of the Product Rule**:
+
+Starting from the limit definition of the derivative:
+
+$$
+(uv)' = \lim_{\delta x \to 0} \frac{u(x+\delta x)v(x+\delta x) - u(x)v(x)}{\delta x}
+$$
+
+Cleverly add and subtract $u(x+\delta x)v(x)$ in the numerator:
+
+$$
+= \lim_{\delta x \to 0} \frac{u(x+\delta x)v(x+\delta x) - u(x+\delta x)v(x) + u(x+\delta x)v(x) - u(x)v(x)}{\delta x}
+$$
+
+$$
+= \lim_{\delta x \to 0} \left[ u(x+\delta x) \cdot \frac{v(x+\delta x) - v(x)}{\delta x} + v(x) \cdot \frac{u(x+\delta x) - u(x)}{\delta x} \right]
+$$
+
+As $\delta x \to 0$, $u(x+\delta x) \to u(x)$, so:
+
+$$
+(uv)' = u(x) \cdot v'(x) + v(x) \cdot u'(x) = uv' + vu'
+$$
+
+### 7.2.2 Quotient Rule
+
+Let $y = \frac{u}{v}$, where $u$ and $v$ are both functions of $x$, and $v \neq 0$. Then:
+
+$$
+\boxed{\frac{dy}{dx} = \frac{v\frac{du}{dx} - u\frac{dv}{dx}}{v^2}}
+$$
+
+Or briefly: $\left(\frac{u}{v}\right)' = \frac{vu' - uv'}{v^2}$
+
+Memory aid: "**bottom times derivative of top minus top times derivative of bottom, all over bottom squared**" — remember that the derivative of the top comes first, and subtract.
+
+**Derivation of the Quotient Rule** (derived from the Product Rule):
+
+Write $\frac{u}{v}$ as $u \cdot v^{-1}$, then use the Product Rule and Chain Rule:
+
+$$
+\frac{d}{dx}\left(\frac{u}{v}\right) = \frac{d}{dx}(u \cdot v^{-1}) = u \cdot \frac{d}{dx}(v^{-1}) + v^{-1} \cdot \frac{du}{dx}
+$$
+
+$$
+= u \cdot (-1)v^{-2} \cdot \frac{dv}{dx} + \frac{1}{v} \cdot \frac{du}{dx}
+= -\frac{u}{v^2}\frac{dv}{dx} + \frac{1}{v}\frac{du}{dx}
+$$
+
+Putting over a common denominator:
+
+$$
+= \frac{v\frac{du}{dx} - u\frac{dv}{dx}}{v^2}
+$$
+
+---
+
+### Worked Example 5.2A (Product Rule Basics)
+
+> Find the derivatives of the following functions:
+> (a) $y = (x^2 + 1)(x^3 - 2x)$
+> (b) $y = x\sin x$
+> (c) $y = e^x \cos x$
+> (d) $y = x^2\ln x$
 
 **Solution**:
 
-First find the antiderivative: $\displaystyle \int (2x+1) \, dx = x^2 + x + C$
-
-So:
+(a) Let $u = x^2 + 1$, $v = x^3 - 2x$.
+Then $u' = 2x$, $v' = 3x^2 - 2$.
 
 $$
-\int_1^4 (2x+1) \, dx = \big[ x^2 + x \big]_{1}^{4} = (16 + 4) - (1 + 1) = 20 - 2 = 18
+y' = uv' + vu' = (x^2 + 1)(3x^2 - 2) + (x^3 - 2x)(2x)
 $$
 
-**Geometric verification**: $y=2x+1$ is a straight line. At $x=1$, $y=3$; at $x=4$, $y=9$; interval length $3$. Trapezoid area $= \dfrac{3+9}{2} \times 3 = 18$, consistent with the integration result. ✓
+Expanding:
+
+$$
+= 3x^4 - 2x^2 + 3x^2 - 2 + 2x^4 - 4x^2 = 5x^4 - 3x^2 - 2
+$$
+
+(Can also verify by expanding the original expression first and then differentiating.)
+
+(b) Let $u = x$, $v = \sin x$, then $u' = 1$, $v' = \cos x$.
+
+$$
+y' = x\cos x + \sin x \cdot 1 = x\cos x + \sin x
+$$
+
+(c) Let $u = e^x$, $v = \cos x$, then $u' = e^x$, $v' = -\sin x$.
+
+$$
+y' = e^x \cdot (-\sin x) + \cos x \cdot e^x = e^x(\cos x - \sin x)
+$$
+
+(d) Let $u = x^2$, $v = \ln x$, then $u' = 2x$, $v' = \frac{1}{x}$.
+
+$$
+y' = x^2 \cdot \frac{1}{x} + \ln x \cdot 2x = x + 2x\ln x
+$$
 
 ---
 
-**Example 2** (Quadratic function): Evaluate $\displaystyle \int_{-1}^{2} (x^2 - 2x + 3) \, dx$.
+### Worked Example 5.2B (Quotient Rule Basics)
+
+> Find the derivatives of the following functions:
+> (a) $y = \frac{x}{x+1}$
+> (b) $y = \frac{x^2}{\sin x}$
+> (c) $y = \frac{e^x}{x^2 + 1}$
+> (d) $y = \frac{\ln x}{x}$
+
+**Solution**:
+
+(a) Let $u = x$, $v = x+1$, then $u' = 1$, $v' = 1$.
+
+$$
+y' = \frac{vu' - uv'}{v^2} = \frac{(x+1)(1) - x(1)}{(x+1)^2} = \frac{x+1-x}{(x+1)^2} = \frac{1}{(x+1)^2}
+$$
+
+(b) Let $u = x^2$, $v = \sin x$, then $u' = 2x$, $v' = \cos x$.
+
+$$
+y' = \frac{(\sin x)(2x) - (x^2)(\cos x)}{\sin^2 x} = \frac{2x\sin x - x^2\cos x}{\sin^2 x}
+$$
+
+(c) Let $u = e^x$, $v = x^2 + 1$, then $u' = e^x$, $v' = 2x$.
+
+$$
+y' = \frac{(x^2+1)e^x - e^x(2x)}{(x^2+1)^2} = \frac{e^x(x^2 + 1 - 2x)}{(x^2+1)^2} = \frac{e^x(x-1)^2}{(x^2+1)^2}
+$$
+
+(d) Let $u = \ln x$, $v = x$, then $u' = \frac{1}{x}$, $v' = 1$.
+
+$$
+y' = \frac{x \cdot \frac{1}{x} - \ln x \cdot 1}{x^2} = \frac{1 - \ln x}{x^2}
+$$
+
+---
+
+### Worked Example 5.2C (Integrated Product and Quotient Rule)
+
+> (a) Given $y = (x^2 + 1)\ln x$, find $\frac{dy}{dx}$.
+> (b) Given $y = \frac{\sin x}{e^x}$, find $\frac{dy}{dx}$.
+> (c) Given $y = \tan x$, use $\tan x = \frac{\sin x}{\cos x}$ and the quotient rule to verify $\frac{d}{dx}(\tan x) = \sec^2 x$.
+> (d) Find the derivative of $y = \frac{2x-1}{x^2+3}$.
+
+**Solution**:
+
+(a) Product Rule. Let $u = x^2 + 1$, $v = \ln x$, then $u' = 2x$, $v' = \frac{1}{x}$.
+
+$$
+\frac{dy}{dx} = (x^2+1)\cdot\frac{1}{x} + \ln x \cdot 2x = \frac{x^2+1}{x} + 2x\ln x = x + \frac{1}{x} + 2x\ln x
+$$
+
+(b) Quotient Rule. Let $u = \sin x$, $v = e^x$, then $u' = \cos x$, $v' = e^x$.
+
+$$
+\frac{dy}{dx} = \frac{e^x\cos x - \sin x \cdot e^x}{(e^x)^2} = \frac{e^x(\cos x - \sin x)}{e^{2x}} = \frac{\cos x - \sin x}{e^x}
+$$
+
+(c) Let $u = \sin x$, $v = \cos x$, then $u' = \cos x$, $v' = -\sin x$.
+
+$$
+\frac{d}{dx}\left(\frac{\sin x}{\cos x}\right) = \frac{\cos x \cdot \cos x - \sin x \cdot (-\sin x)}{\cos^2 x}
+= \frac{\cos^2 x + \sin^2 x}{\cos^2 x}
+$$
+
+By the trigonometric identity $\sin^2 x + \cos^2 x = 1$:
+
+$$
+\frac{d}{dx}(\tan x) = \frac{1}{\cos^2 x} = \sec^2 x
+$$
+
+Verification complete.
+
+(d) Let $u = 2x-1$, $v = x^2+3$, then $u' = 2$, $v' = 2x$.
+
+$$
+y' = \frac{(x^2+3)(2) - (2x-1)(2x)}{(x^2+3)^2}
+= \frac{2x^2+6 - 4x^2 + 2x}{(x^2+3)^2}
+= \frac{-2x^2 + 2x + 6}{(x^2+3)^2}
+= \frac{-2(x^2 - x - 3)}{(x^2+3)^2}
+$$
+
+---
+
+### Practice Problems 5.2
+
+1. Find the derivative of $y = x^2 e^x$.
+2. Find the derivative of $y = \frac{3x}{x-2}$.
+3. Find the derivative of $y = x\cos x$.
+4. Find the derivative of $y = \frac{x+1}{x^2+1}$.
+5. Find the derivative of $y = e^x \sin x$.
+
+---
+
+## 7.3 Basic Differentiation Formulas
+
+Now that we have the concept of the derivative, we need an efficient set of tools for differentiation, rather than using the limit definition every time. Below are the most basic differentiation formulas, which must be mastered thoroughly.
+
+### 7.3.1 Derivation of the Power Rule
+
+For $f(x) = x^n$, where $n$ is a positive integer, we first derive using the Binomial Theorem.
+
+From the definition of the derivative:
+
+$$
+f'(x) = \lim_{\delta x \to 0} \frac{(x + \delta x)^n - x^n}{\delta x}
+$$
+
+By the Binomial Theorem:
+
+$$
+(x + \delta x)^n = x^n + nx^{n-1}\delta x + \frac{n(n-1)}{2}x^{n-2}(\delta x)^2 + \cdots + (\delta x)^n
+$$
+
+Substituting:
+
+$$
+f'(x) = \lim_{\delta x \to 0} \frac{nx^{n-1}\delta x + \frac{n(n-1)}{2}x^{n-2}(\delta x)^2 + \cdots + (\delta x)^n}{\delta x}
+$$
+
+$$
+= \lim_{\delta x \to 0} \left[ nx^{n-1} + \frac{n(n-1)}{2}x^{n-2}\delta x + \cdots + (\delta x)^{n-1} \right]
+$$
+
+As $\delta x \to 0$, all terms except the first tend to $0$, so:
+
+$$
+\boxed{\frac{d}{dx}(x^n) = n x^{n-1}}
+$$
+
+This formula holds not only for positive integers but for **any rational number** $n$, as explicitly required by the syllabus.
+
+The following table shows common cases:
+
+| $f(x)$ | Rewritten as $x^n$ | $f'(x)$ | Explanation |
+|--------|-----------------|---------|------|
+| $x^2$ | $x^2$ | $2x$ | $n=2$ |
+| $x^3$ | $x^3$ | $3x^2$ | $n=3$ |
+| $x$ | $x^1$ | $1$ | $n=1$ |
+| $1$ | $x^0$ | $0$ | $n=0$ |
+| $\sqrt{x}$ | $x^{1/2}$ | $\frac{1}{2}x^{-1/2} = \frac{1}{2\sqrt{x}}$ | $n = \frac{1}{2}$ |
+| $\frac{1}{x}$ | $x^{-1}$ | $-x^{-2} = -\frac{1}{x^2}$ | $n = -1$ |
+| $\frac{1}{x^2}$ | $x^{-2}$ | $-2x^{-3} = -\frac{2}{x^3}$ | $n = -2$ |
+| $\sqrt[3]{x}$ | $x^{1/3}$ | $\frac{1}{3}x^{-2/3} = \frac{1}{3\sqrt[3]{x^2}}$ | $n = \frac{1}{3}$ |
+
+### 7.3.2 Constant Multiple and Sum/Difference Rules
+
+Differentiating linear combinations of functions is very straightforward:
+
+- **Constant multiple rule**: $\frac{d}{dx}[c \cdot f(x)] = c \cdot f'(x)$
+  - Derivation: $\lim_{\delta x \to 0} \frac{c f(x+\delta x) - c f(x)}{\delta x} = c \cdot \lim_{\delta x \to 0} \frac{f(x+\delta x) - f(x)}{\delta x} = c f'(x)$
+
+- **Sum rule**: $\frac{d}{dx}[f(x) + g(x)] = f'(x) + g'(x)$
+  - Derivation: $\lim_{\delta x \to 0} \frac{[f(x+\delta x)+g(x+\delta x)] - [f(x)+g(x)]}{\delta x} = \lim_{\delta x \to 0} \frac{f(x+\delta x)-f(x)}{\delta x} + \lim_{\delta x \to 0} \frac{g(x+\delta x)-g(x)}{\delta x} = f'(x) + g'(x)$
+
+- **Difference rule**: $\frac{d}{dx}[f(x) - g(x)] = f'(x) - g'(x)$
+
+**Example**: $f(x) = 3x^2 - 4x + 5$
+
+$$
+f'(x) = 3 \cdot (2x) - 4 \cdot (1) + 0 = 6x - 4
+$$
+
+### 7.3.3 Derivatives of Trigonometric Functions
+
+**Core condition**: All angles in trigonometric functions **must be in radians**.
+
+Why must we use radians? Because in radians, $\lim_{\theta \to 0} \frac{\sin\theta}{\theta} = 1$. This limit is the foundation for differentiating trigonometric functions. If degrees were used, this limit would include an extra factor of $\frac{\pi}{180}$, and the derivative formulas would no longer be simple.
+
+**Derivation of the derivative of $\sin x$**:
+
+$$
+\frac{d}{dx}(\sin x) = \lim_{\delta x \to 0} \frac{\sin(x+\delta x) - \sin x}{\delta x}
+$$
+
+Using the trigonometric identity $\sin(A+B) = \sin A\cos B + \cos A\sin B$:
+
+$$
+= \lim_{\delta x \to 0} \frac{\sin x\cos(\delta x) + \cos x\sin(\delta x) - \sin x}{\delta x}
+$$
+
+$$
+= \lim_{\delta x \to 0} \left[ \sin x \cdot \frac{\cos(\delta x) - 1}{\delta x} + \cos x \cdot \frac{\sin(\delta x)}{\delta x} \right]
+$$
+
+Using the two important limits: $\lim_{\theta \to 0} \frac{\sin\theta}{\theta} = 1$ and $\lim_{\theta \to 0} \frac{\cos\theta - 1}{\theta} = 0$, we get:
+
+$$
+\frac{d}{dx}(\sin x) = \sin x \cdot 0 + \cos x \cdot 1 = \cos x
+$$
+
+Similarly, $\frac{d}{dx}(\cos x) = -\sin x$ can be derived.
+
+For $\tan x$, we use $\tan x = \frac{\sin x}{\cos x}$ and the quotient rule (see Section 7.2).
+
+Summary of standard formulas:
+
+$$
+\boxed{\frac{d}{dx}(\sin x) = \cos x}
+$$
+
+$$
+\boxed{\frac{d}{dx}(\cos x) = -\sin x}
+$$
+
+$$
+\boxed{\frac{d}{dx}(\tan x) = \sec^2 x}
+$$
+
+### 7.3.4 Derivatives of Exponential and Logarithmic Functions
+
+$$
+\boxed{\frac{d}{dx}(e^x) = e^x}
+$$
+
+This is one of the most beautiful formulas in calculus — the derivative of $e^x$ is itself. Geometrically, this means that at any point on the curve $y = e^x$, the slope of the tangent is equal to the function value at that point.
+
+For a general exponential function $a^x$ ($a > 0, a \neq 1$):
+
+$$
+\frac{d}{dx}(a^x) = a^x \ln a
+$$
+
+**Concise derivation**: Write $a^x$ as $e^{\ln(a^x)} = e^{x\ln a}$, then use the chain rule:
+
+$$
+\frac{d}{dx}(a^x) = \frac{d}{dx}(e^{x\ln a}) = e^{x\ln a} \cdot \ln a = a^x \ln a
+$$
+
+**Detailed step-by-step derivation**:
+
+### Step 1: Rewrite the base using an identity
+Any positive number $a$ can be written as an exponential of $e$ using the natural logarithm:
+$$
+a = e^{\ln a}
+$$
+
+### Step 2: Substitute into the original function
+Raise both sides to the power of $x$:
+$$
+a^x = (e^{\ln a})^x
+$$
+
+### Step 3: Simplify the exponent (power rule)
+Using $(e^{m})^n = e^{m \cdot n}$, multiply the exponents:
+$$
+(e^{\ln a})^x = e^{x \cdot \ln a}
+$$
+Now the original function becomes:
+$$
+y = e^{x \ln a}
+$$
+
+### Step 4: Set up the intermediate variable (prepare for the chain rule)
+Let:
+$$
+u = x \cdot \ln a
+$$
+Note: since $a$ is a constant, $\ln a$ is also a constant.
+
+Then the original function becomes:
+$$
+y = e^{u}
+$$
+
+### Step 5: Differentiate separately
+
+**(1) Differentiate $u$ with respect to $x$** ($\ln a$ is a constant coefficient):
+$$
+\frac{du}{dx} = \ln a
+$$
+
+**(2) Differentiate $y$ with respect to $u$** (the derivative of the exponential function is itself):
+$$
+\frac{dy}{du} = e^{u}
+$$
+
+### Step 6: Apply the chain rule
+The chain rule states:
+$$
+\frac{dy}{dx} = \frac{dy}{du} \cdot \frac{du}{dx}
+$$
+Substituting the results from Step 5:
+$$
+\frac{dy}{dx} = e^{u} \cdot (\ln a)
+$$
+
+### Step 7: Substitute back and simplify
+Replace $u$ with $x \ln a$:
+$$
+\frac{dy}{dx} = e^{x \ln a} \cdot \ln a
+$$
+From Step 3 we know $e^{x \ln a} = a^x$, so this simplifies to:
+$$
+\boxed{\frac{d}{dx}(a^x) = a^x \ln a}
+$$
+
+---
+
+For the natural logarithm:
+
+$$
+\boxed{\frac{d}{dx}(\ln x) = \frac{1}{x}}
+$$
+
+For a logarithm with a general base:
+
+$$
+\frac{d}{dx}(\log_a x) = \frac{1}{x \ln a}
+$$
+
+**Derivation of the derivative of $\ln x$**:
+
+Let $y = \ln x$, then $e^y = x$. Differentiate both sides with respect to $x$ (implicit differentiation):
+
+$$
+e^y \cdot \frac{dy}{dx} = 1 \quad \Rightarrow \quad \frac{dy}{dx} = \frac{1}{e^y} = \frac{1}{x}
+$$
+
+---
+
+### Worked Example 5.3A (Differentiating Polynomials)
+
+> Find the derivatives of the following functions:
+> (a) $f(x) = 2x^5 - 3x^3 + 7x - 10$
+> (b) $g(x) = \frac{1}{3}x^6 + \frac{4}{x^2} - \sqrt{x}$
+> (c) $h(x) = (x+1)(x-2)$ (expand first, then differentiate)
+> (d) $p(x) = 5x^4 + 2x^{-3} - 3x^{1/2} + 8$
+
+**Solution**:
+
+(a) Differentiate term by term:
+
+$$
+f'(x) = 2 \cdot 5x^4 - 3 \cdot 3x^2 + 7 - 0 = 10x^4 - 9x^2 + 7
+$$
+
+(b) First rewrite in power form: $\frac{4}{x^2} = 4x^{-2}$, $\sqrt{x} = x^{1/2}$.
+
+$$
+g(x) = \frac{1}{3}x^6 + 4x^{-2} - x^{1/2}
+$$
+
+$$
+g'(x) = \frac{1}{3} \cdot 6x^5 + 4 \cdot (-2)x^{-3} - \frac{1}{2}x^{-1/2}
+= 2x^5 - 8x^{-3} - \frac{1}{2}x^{-1/2}
+$$
+
+Writing in fraction form:
+
+$$
+g'(x) = 2x^5 - \frac{8}{x^3} - \frac{1}{2\sqrt{x}}
+$$
+
+(c) First expand: $(x+1)(x-2) = x^2 - x - 2$, then differentiate:
+
+$$
+h'(x) = 2x - 1
+$$
+
+(d)
+
+$$
+p'(x) = 5 \cdot 4x^3 + 2 \cdot (-3)x^{-4} - 3 \cdot \frac{1}{2}x^{-1/2} + 0
+= 20x^3 - 6x^{-4} - \frac{3}{2}x^{-1/2}
+$$
+
+---
+
+### Worked Example 5.3B (Differentiating Trigonometric Functions)
+
+> Find the derivatives of the following functions:
+> (a) $f(x) = 3\sin x - 2\cos x$
+> (b) $g(x) = \tan x + 5$
+> (c) Find $f'(0)$, where $f(x) = \sin x - \cos x$
+> (d) $h(x) = 4\sin x + \frac{1}{2}\cos x$
+
+**Solution**:
+
+(a)
+
+$$
+f'(x) = 3\cos x - 2(-\sin x) = 3\cos x + 2\sin x
+$$
+
+(b)
+
+$$
+g'(x) = \sec^2 x + 0 = \sec^2 x
+$$
+
+(c) First differentiate: $f'(x) = \cos x + \sin x$
+
+Substituting $x = 0$: $f'(0) = \cos 0 + \sin 0 = 1 + 0 = 1$
+
+(d)
+
+$$
+h'(x) = 4\cos x + \frac{1}{2}(-\sin x) = 4\cos x - \frac{1}{2}\sin x
+$$
+
+---
+
+### Worked Example 5.3C (Differentiating Exponential and Logarithmic Functions)
+
+> Find the derivatives of the following functions:
+> (a) $f(x) = 4e^x - \frac{1}{2}\ln x$
+> (b) $g(x) = 3^x + \log_2 x$
+> (c) Given $h(x) = e^x + \ln x$, find $h'(1)$
+> (d) $p(x) = 5^x - 2e^x + 3\ln x$
+
+**Solution**:
+
+(a)
+
+$$
+f'(x) = 4e^x - \frac{1}{2} \cdot \frac{1}{x} = 4e^x - \frac{1}{2x}
+$$
+
+(b) Use formulas: $\frac{d}{dx}(3^x) = 3^x \ln 3$, $\frac{d}{dx}(\log_2 x) = \frac{1}{x\ln 2}$
+
+$$
+g'(x) = 3^x \ln 3 + \frac{1}{x\ln 2}
+$$
+
+(c) First differentiate: $h'(x) = e^x + \frac{1}{x}$
+
+Substituting $x = 1$: $h'(1) = e^1 + \frac{1}{1} = e + 1$
+
+(d)
+
+$$
+p'(x) = 5^x \ln 5 - 2e^x + 3 \cdot \frac{1}{x} = 5^x \ln 5 - 2e^x + \frac{3}{x}
+$$
+
+---
+
+### Worked Example 5.3D (Comprehensive Differentiation — Rewriting First)
+
+> Find the derivatives of the following functions:
+> (a) $f(x) = \frac{2}{\sqrt[3]{x}}$
+> (b) $g(x) = (2x)^3$ (note the difference from $2x^3$)
+
+**Solution**:
+
+(a) First rewrite: $\frac{2}{\sqrt[3]{x}} = 2x^{-1/3}$
+
+$$
+f'(x) = 2 \cdot \left(-\frac{1}{3}\right)x^{-4/3} = -\frac{2}{3}x^{-4/3} = -\frac{2}{3\sqrt[3]{x^4}}
+$$
+
+(b) $(2x)^3 = 8x^3$, so $g'(x) = 8 \cdot 3x^2 = 24x^2$
+
+Note: If it were $2x^3$, the derivative would be $6x^2$ — they are different.
+
+---
+
+### Practice Problems 5.3
+
+1. Find the derivative of $f(x) = 4x^3 - 2x^2 + 5x - 7$.
+2. Find the derivative of $g(x) = \frac{3}{x^2} - \frac{1}{2\sqrt{x}} + 6x^{1/3}$.
+3. Find the derivative of $h(x) = 5\sin x - 3\cos x + 2\tan x$.
+4. Find the derivative of $p(x) = 2e^x + 4^x - \frac{1}{3}\ln x$.
+
+---
+
+## 7.4 Chain Rule
+
+### 7.4.1 Principle of the Chain Rule
+
+When we want to differentiate a composite function — for example, $y = (2x+1)^3$ or $y = \sin(3x)$ — we need the **chain rule**.
+
+The core idea of the chain rule is "differentiate layer by layer, multiply as you go." Let $y$ be a function of $u$, and $u$ be a function of $x$, i.e., $y = f(u)$ and $u = g(x)$. Then:
+
+$$
+\boxed{\frac{dy}{dx} = \frac{dy}{du} \cdot \frac{du}{dx}}
+$$
+
+Written another way: if $y = f(g(x))$, then:
+
+$$
+\frac{dy}{dx} = f'(g(x)) \cdot g'(x)
+$$
+
+That is: **the derivative of the outer function with respect to the intermediate variable, multiplied by the derivative of the intermediate variable with respect to the independent variable**.
+
+### 7.4.2 Intuitive Understanding of the Chain Rule
+
+Why does the chain rule work? Consider small changes:
+
+- When $x$ changes by $\delta x$, $u = g(x)$ changes by $\delta u \approx g'(x)\delta x$
+- When $u$ changes by $\delta u$, $y = f(u)$ changes by $\delta y \approx f'(u)\delta u$
+
+Therefore:
+
+$$
+\frac{\delta y}{\delta x} \approx \frac{f'(u)\delta u}{\delta x} \approx f'(u) \cdot \frac{\delta u}{\delta x} \approx f'(u) \cdot g'(x)
+$$
+
+As $\delta x \to 0$, the approximation becomes an exact equality.
+
+### 7.4.3 Common Application Patterns of the Chain Rule
+
+The following six patterns cover the most common applications of the chain rule in IGCSE Additional Mathematics. Each pattern is accompanied by a complete step-by-step derivation and a typical example.
+
+---
+
+#### Pattern 1: $y = (ax+b)^n$
+
+**Formula**: $\displaystyle \frac{dy}{dx} = a n (ax+b)^{n-1}$
+
+**Step-by-step derivation**:
+
+**Step 1: Set up the intermediate variable**
+
+Let $u = ax + b$, then the original function can be written as $y = u^n$.
+
+- Outer function: $y = u^n$ (power function)
+- Inner function: $u = ax + b$ (linear function)
+
+**Step 2: Differentiate separately**
+
+Compute the derivative of $y$ with respect to $u$ and the derivative of $u$ with respect to $x$:
+
+$$
+\frac{dy}{du} = \frac{d}{du}(u^n) = n u^{n-1}
+$$
+
+$$
+\frac{du}{dx} = \frac{d}{dx}(ax + b) = a
+$$
+
+**Step 3: Apply the chain rule**
+
+The chain rule states $\displaystyle \frac{dy}{dx} = \frac{dy}{du} \cdot \frac{du}{dx}$. Substituting the results from Step 2:
+
+$$
+\frac{dy}{dx} = (n u^{n-1}) \cdot a = a n u^{n-1}
+$$
+
+**Step 4: Substitute back the original variable**
+
+Replace $u$ with $ax + b$:
+
+$$
+\boxed{\frac{dy}{dx} = a n (ax+b)^{n-1}}
+$$
+
+**📌 Example**: Find the derivative of $y = (3x - 2)^5$.
+
+Using the formula, $a = 3$, $n = 5$, so:
+
+$$
+\frac{dy}{dx} = 3 \times 5 \times (3x - 2)^{4} = 15(3x-2)^4
+$$
+
+---
+
+#### Pattern 2: $y = \sin(ax+b)$
+
+**Formula**: $\displaystyle \frac{dy}{dx} = a\cos(ax+b)$
+
+**Step-by-step derivation**:
+
+**Step 1: Set up the intermediate variable**
+
+Let $u = ax + b$, then $y = \sin u$.
+
+- Outer function: $y = \sin u$ (sine function)
+- Inner function: $u = ax + b$ (linear function)
+
+**Step 2: Differentiate separately**
+
+$$
+\frac{dy}{du} = \frac{d}{du}(\sin u) = \cos u
+$$
+
+$$
+\frac{du}{dx} = \frac{d}{dx}(ax + b) = a
+$$
+
+**Step 3: Apply the chain rule**
+
+$$
+\frac{dy}{dx} = \frac{dy}{du} \cdot \frac{du}{dx} = (\cos u) \cdot a = a \cos u
+$$
+
+**Step 4: Substitute back the original variable**
+
+Replace $u$ with $ax + b$:
+
+$$
+\boxed{\frac{dy}{dx} = a\cos(ax+b)}
+$$
+
+**📌 Example**: Find the derivative of $y = \sin\left(2x + \frac{\pi}{3}\right)$.
+
+Using the formula, $a = 2$, so:
+
+$$
+\frac{dy}{dx} = 2\cos\left(2x + \frac{\pi}{3}\right)
+$$
+
+---
+
+#### Pattern 3: $y = \cos(ax+b)$
+
+**Formula**: $\displaystyle \frac{dy}{dx} = -a\sin(ax+b)$
+
+**Step-by-step derivation**:
+
+**Step 1: Set up the intermediate variable**
+
+Let $u = ax + b$, then $y = \cos u$.
+
+- Outer function: $y = \cos u$ (cosine function)
+- Inner function: $u = ax + b$ (linear function)
+
+**Step 2: Differentiate separately**
+
+$$
+\frac{dy}{du} = \frac{d}{du}(\cos u) = -\sin u
+$$
+
+$$
+\frac{du}{dx} = \frac{d}{dx}(ax + b) = a
+$$
+
+**Step 3: Apply the chain rule**
+
+$$
+\frac{dy}{dx} = \frac{dy}{du} \cdot \frac{du}{dx} = (-\sin u) \cdot a = -a \sin u
+$$
+
+**Step 4: Substitute back the original variable**
+
+Replace $u$ with $ax + b$:
+
+$$
+\boxed{\frac{dy}{dx} = -a\sin(ax+b)}
+$$
+
+**📌 Example**: Find the derivative of $y = \cos\left(\frac{x}{2}\right)$.
+
+Using the formula, $a = \frac{1}{2}$, so:
+
+$$
+\frac{dy}{dx} = -\frac{1}{2}\sin\left(\frac{x}{2}\right)
+$$
+
+---
+
+#### Pattern 4: $y = e^{ax+b}$
+
+**Formula**: $\displaystyle \frac{dy}{dx} = a e^{ax+b}$
+
+**Step-by-step derivation**:
+
+**Step 1: Set up the intermediate variable**
+
+Let $u = ax + b$, then $y = e^u$.
+
+- Outer function: $y = e^u$ (exponential function, base $e$)
+- Inner function: $u = ax + b$ (linear function)
+
+**Step 2: Differentiate separately**
+
+$$
+\frac{dy}{du} = \frac{d}{du}(e^u) = e^u
+$$
+
+$$
+\frac{du}{dx} = \frac{d}{dx}(ax + b) = a
+$$
+
+**Step 3: Apply the chain rule**
+
+$$
+\frac{dy}{dx} = \frac{dy}{du} \cdot \frac{du}{dx} = (e^u) \cdot a = a e^u
+$$
+
+**Step 4: Substitute back the original variable**
+
+Replace $u$ with $ax + b$:
+
+$$
+\boxed{\frac{dy}{dx} = a e^{ax+b}}
+$$
+
+**📌 Example**: Find the derivative of $y = e^{-3x+1}$.
+
+Using the formula, $a = -3$, so:
+
+$$
+\frac{dy}{dx} = -3 e^{-3x+1}
+$$
+
+---
+
+#### Pattern 5: $y = \ln(ax+b)$
+
+**Formula**: $\displaystyle \frac{dy}{dx} = \frac{a}{ax+b}$
+
+**Step-by-step derivation**:
+
+**Step 1: Set up the intermediate variable**
+
+Let $u = ax + b$, then $y = \ln u$.
+
+- Outer function: $y = \ln u$ (natural logarithm function)
+- Inner function: $u = ax + b$ (linear function)
+
+**Step 2: Differentiate separately**
+
+$$
+\frac{dy}{du} = \frac{d}{du}(\ln u) = \frac{1}{u}
+$$
+
+$$
+\frac{du}{dx} = \frac{d}{dx}(ax + b) = a
+$$
+
+**Step 3: Apply the chain rule**
+
+$$
+\frac{dy}{dx} = \frac{dy}{du} \cdot \frac{du}{dx} = \frac{1}{u} \cdot a = \frac{a}{u}
+$$
+
+**Step 4: Substitute back the original variable**
+
+Replace $u$ with $ax + b$:
+
+$$
+\boxed{\frac{dy}{dx} = \frac{a}{ax+b}}
+$$
+
+**📌 Example**: Find the derivative of $y = \ln(3x^2 + 1)$.
+
+Note: Here the inner function is $3x^2 + 1$, not a simple linear $ax+b$ form. We use the general chain rule:
+
+Let $u = 3x^2 + 1$, then $y = \ln u$.
+
+$$
+\frac{dy}{dx} = \frac{1}{u} \cdot \frac{du}{dx} = \frac{1}{3x^2 + 1} \cdot 6x = \frac{6x}{3x^2 + 1}
+$$
+
+---
+
+#### Pattern 6: $y = \tan(ax+b)$
+
+**Formula**: $\displaystyle \frac{dy}{dx} = a\sec^2(ax+b)$
+
+**Step-by-step derivation**:
+
+**Step 1: Set up the intermediate variable**
+
+Let $u = ax + b$, then $y = \tan u$.
+
+- Outer function: $y = \tan u$ (tangent function)
+- Inner function: $u = ax + b$ (linear function)
+
+**Step 2: Differentiate separately**
+
+The derivative of $\tan u$ is $\displaystyle \frac{d}{du}(\tan u) = \sec^2 u$ (derived using $\tan u = \frac{\sin u}{\cos u}$ and the quotient rule).
+
+$$
+\frac{dy}{du} = \frac{d}{du}(\tan u) = \sec^2 u
+$$
+
+$$
+\frac{du}{dx} = \frac{d}{dx}(ax + b) = a
+$$
+
+**Step 3: Apply the chain rule**
+
+$$
+\frac{dy}{dx} = \frac{dy}{du} \cdot \frac{du}{dx} = (\sec^2 u) \cdot a = a \sec^2 u
+$$
+
+**Step 4: Substitute back the original variable**
+
+Replace $u$ with $ax + b$:
+
+$$
+\boxed{\frac{dy}{dx} = a\sec^2(ax+b)}
+$$
+
+**📌 Example**: Find the derivative of $y = \tan(5x)$.
+
+Using the formula, $a = 5$, so:
+
+$$
+\frac{dy}{dx} = 5\sec^2(5x)
+$$
+
+### 7.4.4 Multi-layer Chain Rule
+
+When a function has three or more layers of composition, the chain rule can be applied multiple times in succession. For example, $y = f(g(h(x)))$:
+
+$$
+\frac{dy}{dx} = f'(g(h(x))) \cdot g'(h(x)) \cdot h'(x)
+$$
+
+Start from the outermost layer and work inward, multiplying at each step.
+
+---
+
+### Worked Example 5.4A (Polynomial Composite Functions)
+
+> Find the derivatives of the following functions:
+> (a) $y = (3x - 2)^5$
+> (b) $y = \frac{1}{(2x+1)^3}$
+> (c) $y = \sqrt{4x - 1}$
+> (d) $y = (5 - 2x)^{-4}$
+
+**Solution**:
+
+(a) Let $u = 3x - 2$, then $y = u^5$.
+
+$$
+\frac{dy}{dx} = 5u^4 \cdot 3 = 5(3x-2)^4 \cdot 3 = 15(3x-2)^4
+$$
+
+(b) Write as $y = (2x+1)^{-3}$, let $u = 2x+1$.
+
+$$
+\frac{dy}{dx} = (-3)u^{-4} \cdot 2 = -6(2x+1)^{-4} = -\frac{6}{(2x+1)^4}
+$$
+
+(c) Write as $y = (4x-1)^{1/2}$, let $u = 4x-1$.
+
+$$
+\frac{dy}{dx} = \frac{1}{2}u^{-1/2} \cdot 4 = \frac{1}{2}(4x-1)^{-1/2} \cdot 4 = \frac{2}{\sqrt{4x-1}}
+$$
+
+(d) Let $u = 5 - 2x$, then $y = u^{-4}$.
+
+$$
+\frac{dy}{dx} = (-4)u^{-5} \cdot (-2) = 8(5-2x)^{-5} = \frac{8}{(5-2x)^5}
+$$
+
+---
+
+### Worked Example 5.4B (Trigonometric and Exponential Composite Functions)
+
+> Find the derivatives of the following functions:
+> (a) $y = \sin\left(2x + \frac{\pi}{3}\right)$
+> (b) $y = e^{-3x + 1}$
+> (c) $y = \tan(5x)$
+> (d) $y = \cos\left(\frac{x}{2}\right)$
+
+**Solution**:
+
+(a) Let $u = 2x + \frac{\pi}{3}$, then $y = \sin u$.
+
+$$
+\frac{dy}{dx} = \cos u \cdot 2 = 2\cos\left(2x + \frac{\pi}{3}\right)
+$$
+
+(b) Let $u = -3x + 1$, then $y = e^u$.
+
+$$
+\frac{dy}{dx} = e^u \cdot (-3) = -3e^{-3x+1}
+$$
+
+(c) Let $u = 5x$, then $y = \tan u$.
+
+$$
+\frac{dy}{dx} = \sec^2 u \cdot 5 = 5\sec^2(5x)
+$$
+
+(d) Let $u = \frac{x}{2}$, then $y = \cos u$.
+
+$$
+\frac{dy}{dx} = -\sin u \cdot \frac{1}{2} = -\frac{1}{2}\sin\left(\frac{x}{2}\right)
+$$
+
+---
+
+### Worked Example 5.4C (Logarithmic Composite and Multi-layer Chain Rule)
+
+> Find the derivatives of the following functions:
+> (a) $y = \ln(3x^2 + 1)$
+> (b) $y = e^{\sin x}$
+> (c) $y = \sin^3 x$ (i.e., $(\sin x)^3$)
+> (d) $y = \sqrt{\cos x}$
+
+**Solution**:
+
+(a) Let $u = 3x^2 + 1$, then $y = \ln u$.
+
+$$
+\frac{dy}{dx} = \frac{1}{u} \cdot 6x = \frac{6x}{3x^2 + 1}
+$$
+
+(b) Let $u = \sin x$, then $y = e^u$.
+
+$$
+\frac{dy}{dx} = e^u \cdot \cos x = e^{\sin x} \cdot \cos x
+$$
+
+(c) There are two layers: let $u = \sin x$, $y = u^3$, then:
+
+$$
+\frac{dy}{dx} = 3u^2 \cdot \cos x = 3\sin^2 x \cdot \cos x
+$$
+
+(d) Write as $y = (\cos x)^{1/2}$, let $u = \cos x$, $y = u^{1/2}$.
+
+$$
+\frac{dy}{dx} = \frac{1}{2}u^{-1/2} \cdot (-\sin x) = \frac{1}{2}(\cos x)^{-1/2} \cdot (-\sin x) = -\frac{\sin x}{2\sqrt{\cos x}}
+$$
+
+---
+
+### Worked Example 5.4D (Three-layer Chain Rule)
+
+> Find the derivative of $y = \sin^2(3x)$.
+
+**Solution**:
+
+There are three layers: $y = (\sin(3x))^2$
+
+Let $v = 3x$, $u = \sin v$, $y = u^2$.
+
+$$
+\frac{dy}{dx} = \frac{dy}{du} \cdot \frac{du}{dv} \cdot \frac{dv}{dx} = (2u) \cdot (\cos v) \cdot (3)
+$$
+
+$$
+= 2\sin(3x) \cdot \cos(3x) \cdot 3 = 6\sin(3x)\cos(3x) = 3\sin(6x)
+$$
+
+(The last step uses the double angle formula $\sin 2\theta = 2\sin\theta\cos\theta$.)
+
+---
+
+### Practice Problems 5.4
+
+1. Find the derivative of $y = (5x + 2)^4$.
+2. Find the derivative of $y = \frac{1}{\sqrt{3x - 1}}$.
+3. Find the derivative of $y = e^{2x-3}$.
+4. Find the derivative of $y = \ln(x^2 + 4)$.
+5. Find the derivative of $y = \cos^3(2x)$.
+
+---
+
+## 7.5 Tangents and Normals
+
+### 7.5.1 Basic Knowledge
+
+Given a smooth curve $y = f(x)$ and a point $P(a, f(a))$ on it:
+
+- **Tangent**: The line that passes through $P$ with slope $f'(a)$. The tangent is the **best linear approximation** to the curve at that point.
+- **Normal**: The line that passes through $P$ and is perpendicular to the tangent.
+
+### 7.5.2 Standard Three-Step Method (When the Point of Tangency is Known)
+
+When the problem says "the tangent at point $P$", $P$ is the point of tangency. The solution steps are:
+
+1. **Find the coordinates of the point of tangency**: Determine $a$, compute $f(a)$, get $(a, f(a))$.
+2. **Find the slope of the tangent**: $m = f'(a)$.
+3. **Write the tangent equation**: Use point-slope form $y - y_0 = m(x - x_0)$:
+
+$$
+y - f(a) = f'(a)(x - a)
+$$
+
+The slope of the **normal** $m_{\perp}$ satisfies $m \cdot m_{\perp} = -1$ (when $m \neq 0$), i.e., $m_{\perp} = -\frac{1}{f'(a)}$. The equation of the normal is:
+
+$$
+y - f(a) = -\frac{1}{f'(a)}(x - a)
+$$
+
+Special cases:
+- If $f'(a) = 0$ (tangent is horizontal), the normal is the vertical line $x = a$.
+- If $f'(a)$ does not exist (e.g., a cusp), the tangent is vertical and the normal is horizontal.
+
+### 7.5.3 Why is the Tangent Slope Equal to the Derivative?
+
+Geometrically, the line connecting two points $(a, f(a))$ and $(a+\delta x, f(a+\delta x))$ on the curve has slope $\frac{f(a+\delta x) - f(a)}{\delta x}$. As $\delta x$ approaches $0$, this line approaches the tangent line, and its slope approaches the derivative $f'(a)$.
+
+Algebraically, the tangent equation $y = f(a) + f'(a)(x-a)$ has the same function value and the same first derivative as the curve at $x=a$, making it the "best linear approximation."
+
+### 7.5.4 Important Pitfall: When the Point of Tangency is Unknown
+
+If the problem says "the tangent passing through point $P$" (rather than "at point $P$"), then $P$ **may not be the point of tangency**. In this case:
+
+1. Let the point of tangency be $(a, f(a))$, where $a$ is unknown.
+2. Write the tangent equation: $y - f(a) = f'(a)(x - a)$.
+3. Substitute the coordinates of $P$ into the equation to obtain an equation in $a$, then solve for all possible $a$.
+4. Each $a$ corresponds to one tangent.
+
+---
+
+### 📋 0606 Exam Checklist (Must Check After Solving)
+
+- [ ] **Keyword check**: Is the problem **"at"** the point or **"passes through"** a point? → Determines whether to use the three-step method or set an unknown point of tangency.
+- [ ] **Point of tangency coordinates**: When setting the point of tangency, is $f(a)$ substituted back into the **original function**? (Never substitute into the derivative!)
+- [ ] **Normal slope**: Is it $-\frac{1}{m}$? Forgetting the negative sign is a common mistake.
+- [ ] **Final form**: Unless it's a vertical line, write the answer as $y = ...$; if the tangent/normal is vertical, it must be written as $x = a$.
+- [ ] **Multiple solutions check**: If the problem says "passes through", the number of $a$ values found equals the number of tangents (all must be listed).
+
+---
+
+### Worked Example 5.5A (Tangent and Normal When the Point of Tangency is Known)
+
+> What are the equations of the tangent and normal to the curve $y = x^2 - 3x + 2$ at the point $(2, 0)$?
+
+**Solution**:
+
+Point of tangency: $(2, 0)$, i.e., $a = 2$, $f(2) = 0$.
+
+Differentiate: $f'(x) = 2x - 3$, $f'(2) = 2(2) - 3 = 1$.
+
+Tangent equation:
+
+$$
+y - 0 = 1(x - 2) \quad \Rightarrow \quad y = x - 2
+$$
+
+Slope of normal $m_{\perp} = -\frac{1}{1} = -1$, normal equation:
+
+$$
+y - 0 = -1(x - 2) \quad \Rightarrow \quad y = -x + 2
+$$
+
+---
+
+### Worked Example 5.5B (Tangent and Normal with Trigonometric Functions)
+
+> Find the equations of the tangent and normal to the curve $y = \sin x$ at the point $\left(\frac{\pi}{6}, \frac{1}{2}\right)$.
+
+**Solution**:
+
+Point of tangency: $\left(\frac{\pi}{6}, \frac{1}{2}\right)$.
+
+Differentiate: $f'(x) = \cos x$, $f'\left(\frac{\pi}{6}\right) = \cos\frac{\pi}{6} = \frac{\sqrt{3}}{2}$.
+
+Tangent equation:
+
+$$
+y - \frac{1}{2} = \frac{\sqrt{3}}{2}\left(x - \frac{\pi}{6}\right)
+$$
+
+Simplifying:
+
+$$
+y = \frac{\sqrt{3}}{2}x - \frac{\sqrt{3}\pi}{12} + \frac{1}{2}
+$$
+
+Slope of normal $m_{\perp} = -\frac{1}{\sqrt{3}/2} = -\frac{2}{\sqrt{3}}$, normal equation:
+
+$$
+y - \frac{1}{2} = -\frac{2}{\sqrt{3}}\left(x - \frac{\pi}{6}\right)
+$$
+
+---
+
+### Worked Example 5.5C ("Passing Through" a Point — Point of Tangency Unknown)
+
+> Find the equations of the tangents to the curve $y = x^2$ that pass through the point $P(2, 3)$.
+
+**Solution**:
+
+Note that $P(2, 3)$ is not on the curve $y = x^2$ (since $2^2 = 4 \neq 3$), so $P$ is not the point of tangency. Let the point of tangency be $(a, a^2)$.
+
+$f(x) = x^2$, $f'(x) = 2x$, so $f'(a) = 2a$.
+
+Tangent equation:
+
+$$
+y - a^2 = 2a(x - a)
+$$
+
+Substitute $P(2, 3)$:
+
+$$
+3 - a^2 = 2a(2 - a)
+$$
+
+Expanding:
+
+$$
+3 - a^2 = 4a - 2a^2
+$$
+
+Rearranging:
+
+$$
+a^2 - 4a + 3 = 0
+$$
+
+Factorising:
+
+$$
+(a - 1)(a - 3) = 0
+$$
+
+So $a = 1$ or $a = 3$.
+
+- When $a = 1$, the point of tangency is $(1, 1)$, slope $m = 2$, tangent equation: $y - 1 = 2(x - 1)$, i.e., $y = 2x - 1$.
+- When $a = 3$, the point of tangency is $(3, 9)$, slope $m = 6$, tangent equation: $y - 9 = 6(x - 3)$, i.e., $y = 6x - 9$.
+
+Point $P(2, 3)$ has two distinct tangents to the curve.
+
+---
+
+### Worked Example 5.5D (Tangent and Coordinate Axes Intersections)
+
+> Find the intersections of the tangent to the curve $y = \ln x$ at the point $(1, 0)$ with the $x$-axis and $y$-axis.
+
+**Solution**:
+
+$f(x) = \ln x$, $f'(x) = \frac{1}{x}$, $f'(1) = 1$.
+
+Tangent equation: $y - 0 = 1(x - 1)$, i.e., $y = x - 1$.
+
+Intersection with $x$-axis: set $y = 0$, $0 = x - 1$, $x = 1$, i.e., $(1, 0)$ (which is the point of tangency itself).
+
+Intersection with $y$-axis: set $x = 0$, $y = 0 - 1 = -1$, i.e., $(0, -1)$.
+
+---
+
+### Practice Problems 5.5
+
+1. Find the equations of the tangent and normal to the curve $y = x^3$ at the point $(2, 8)$.
+2. Find the equation of the tangent to the curve $y = e^x$ at the point $(0, 1)$.
+3. Find the equations of the tangent and normal to the curve $y = \sqrt{x}$ at the point $(4, 2)$.
+4. Find the equations of the tangents to the curve $y = x^2 - 2x$ that pass through the point $(1, -4)$.
+
+---
+
+## 7.6 Stationary Points (Maxima and Minima)
+
+### 7.6.1 What is a Stationary Point?
+
+A **stationary point** is a point on the graph where the tangent is horizontal (slope zero). At a stationary point, the function value may be a local maximum, a local minimum, or neither (the latter case is not examined in IGCSE).
+
+**Steps for finding stationary points**:
+1. Find $f'(x)$.
+2. Solve $f'(x) = 0$.
+3. Each solution $x = a$ corresponds to a stationary point $(a, f(a))$.
+
+### 7.6.2 Distinguishing Between Maxima and Minima
+
+There are two methods to distinguish between maxima and minima.
+
+**Method 1: First Derivative Test (Sign Change Method)**
+
+Observe the sign of $f'(x)$ on either side of the stationary point $x = a$:
+
+| $x$ slightly less than $a$ (left) | $x = a$ | $x$ slightly greater than $a$ (right) | Conclusion |
+|:---:|:---:|:---:|:---:|
+| $f' > 0$ (increasing) | $f' = 0$ | $f' < 0$ (decreasing) | **Local maximum** |
+| $f' < 0$ (decreasing) | $f' = 0$ | $f' > 0$ (increasing) | **Local minimum** |
+| $f' > 0$ (increasing) | $f' = 0$ | $f' > 0$ (increasing) | Not an extremum (not examined) |
+| $f' < 0$ (decreasing) | $f' = 0$ | $f' < 0$ (decreasing) | Not an extremum (not examined) |
+
+Why does the sign change determine the type of extremum? Imagine climbing a mountain:
+- If you first go uphill ($f'>0$), reach the summit ($f'=0$), then go downhill ($f'<0$), the summit is a local maximum.
+- If you first go downhill ($f'<0$), reach the valley floor ($f'=0$), then go uphill ($f'>0$), the valley floor is a local minimum.
+
+**Method 2: Second Derivative Test**
+
+The second derivative $f''(x)$ is the derivative of the first derivative. It tells us the rate of change of $f'(x)$.
+
+- If $f'(a) = 0$ and $f''(a) > 0$ → **Local minimum** (the curve is "concave up" at that point, like the bottom of a bowl).
+- If $f'(a) = 0$ and $f''(a) < 0$ → **Local maximum** (the curve is "concave down" at that point, like an upside-down bowl).
+- If $f''(a) = 0$, the test is inconclusive, and the first derivative test must be used.
+
+**Why can the second derivative determine the type?**
+- $f''(a) > 0$ means $f'(x)$ is increasing at $x=a$. Since $f'(a)=0$, $f'$ changes from negative to positive → minimum.
+- $f''(a) < 0$ means $f'(x)$ is decreasing at $x=a$. Since $f'(a)=0$, $f'$ changes from positive to negative → maximum.
+
+### 7.6.3 Finding the Second Derivative
+
+The second derivative is the derivative of the first derivative. In notation:
+
+$$
+f''(x) = \frac{d}{dx}(f'(x)) \quad \text{or} \quad \frac{d^2y}{dx^2} = \frac{d}{dx}\left(\frac{dy}{dx}\right)
+$$
+
+**Example**: $f(x) = x^3 - 3x^2 + 2$
+- First derivative: $f'(x) = 3x^2 - 6x$
+- Second derivative: $f''(x) = 6x - 6$
+
+---
+
+### Worked Example 5.6A (Stationary Points of a Polynomial Function)
+
+> Find the stationary points of $f(x) = 2x^3 - 9x^2 + 12x - 3$ and determine whether they are maxima or minima.
+
+**Solution**:
+
+Step 1: Find $f'(x)$ and set it to zero.
+
+$$
+f'(x) = 6x^2 - 18x + 12 = 6(x^2 - 3x + 2) = 6(x-1)(x-2)
+$$
+
+Set $f'(x) = 0$: $x = 1$ or $x = 2$.
+
+$$
+f(1) = 2 - 9 + 12 - 3 = 2, \quad \text{stationary point } (1, 2)
+$$
+$$
+f(2) = 16 - 36 + 24 - 3 = 1, \quad \text{stationary point } (2, 1)
+$$
+
+Step 2: Use the second derivative test.
+
+$$
+f''(x) = 12x - 18
+$$
+
+- $f''(1) = 12(1) - 18 = -6 < 0$ → $(1, 2)$ is a **local maximum**.
+- $f''(2) = 12(2) - 18 = 6 > 0$ → $(2, 1)$ is a **local minimum**.
+
+First derivative test verification: to the left of $x=1$, take $x=0$, $f'(0) = 12 > 0$; to the right of $x=1$, take $x=1.5$, $f'(1.5) = 6(0.5)(-0.5) = -1.5 < 0$. Sign changes from positive to negative, confirming a maximum.
+
+---
+
+### Worked Example 5.6B (Stationary Points with Trigonometric Functions)
+
+> Find the stationary points of $f(x) = \sin x + \cos x$ on the interval $[0, 2\pi]$ and determine their types.
 
 **Solution**:
 
 $$
-\begin{aligned}
-\int_{-1}^{2} (x^2 - 2x + 3) \, dx &= \left[ \frac{x^3}{3} - x^2 + 3x \right]_{-1}^{2} \\[4pt]
-&= \left( \frac{8}{3} - 4 + 6 \right) - \left( -\frac{1}{3} - 1 - 3 \right) \\[4pt]
-&= \left( \frac{8}{3} + 2 \right) - \left( -\frac{1}{3} - 4 \right) \\[4pt]
-&= \frac{14}{3} - \left( -\frac{13}{3} \right) = \frac{27}{3} = 9
-\end{aligned}
+f'(x) = \cos x - \sin x
+$$
+
+Set $f'(x) = 0$:
+
+$$
+\cos x - \sin x = 0 \quad \Rightarrow \quad \cos x = \sin x \quad \Rightarrow \quad \tan x = 1
+$$
+
+On $[0, 2\pi]$, the solutions to $\tan x = 1$ are $x = \frac{\pi}{4}$ and $x = \frac{5\pi}{4}$.
+
+$$
+f\left(\frac{\pi}{4}\right) = \frac{\sqrt{2}}{2} + \frac{\sqrt{2}}{2} = \sqrt{2}, \quad
+f\left(\frac{5\pi}{4}\right) = -\frac{\sqrt{2}}{2} - \frac{\sqrt{2}}{2} = -\sqrt{2}
+$$
+
+Find the second derivative: $f''(x) = -\sin x - \cos x$.
+
+- $f''\left(\frac{\pi}{4}\right) = -\frac{\sqrt{2}}{2} - \frac{\sqrt{2}}{2} = -\sqrt{2} < 0$ → $\left(\frac{\pi}{4}, \sqrt{2}\right)$ is a **local maximum**.
+- $f''\left(\frac{5\pi}{4}\right) = \frac{\sqrt{2}}{2} + \frac{\sqrt{2}}{2} = \sqrt{2} > 0$ → $\left(\frac{5\pi}{4}, -\sqrt{2}\right)$ is a **local minimum**.
+
+---
+
+#### Explanation 1: Why $\tan x = 1$ gives $x = \frac{\pi}{4}$ and $x = \frac{5\pi}{4}$
+
+Because the **period of $\tan x$ is $\pi$** (not $2\pi$).
+
+**Step-by-step derivation**:
+
+1. **Find the basic solution**:  
+   On $[0, 2\pi]$, the smallest positive root satisfying $\tan x = 1$ is:
+   $$
+   x = \arctan(1) = \frac{\pi}{4}
+   $$
+
+2. **Use periodicity to write the general solution**:  
+   Since $\tan x$ has period $\pi$, all solutions to $\tan x = 1$ are:
+   $$
+   x = \frac{\pi}{4} + k\pi \quad (k \in \mathbb{Z})
+   $$
+
+3. **Filter within the given interval**:  
+   Given interval $[0, 2\pi]$, substitute different integers $k$:
+   - $k = 0$: $x = \frac{\pi}{4}$ (valid)
+   - $k = 1$: $x = \frac{\pi}{4} + \pi = \frac{5\pi}{4}$ (valid)
+   - $k = 2$: $x = \frac{\pi}{4} + 2\pi = \frac{9\pi}{4} > 2\pi$ (out of range)
+   - $k = -1$: $x = \frac{\pi}{4} - \pi = -\frac{3\pi}{4} < 0$ (out of range)
+
+So only these two solutions exist on $[0, 2\pi]$.
+
+**Intuitive understanding (unit circle)**:  
+$\tan x = 1$ means $\sin x = \cos x$, i.e., points on the unit circle where the $x$ and $y$ coordinates are equal. On the unit circle, only the **first quadrant angle bisector** ($\pi/4$) and the **third quadrant angle bisector** ($\pi/4 + \pi = 5\pi/4$) satisfy this.
+
+---
+
+#### Explanation 2: Deriving $\sin x = \cos x$ via General Solution Formulas
+
+### 1. Basic General Solution Formulas (Comparison)
+
+- **$\sin x = \sin \theta$** general solution:
+  $$
+  x = k\pi + (-1)^k \theta \quad (k \in \mathbb{Z})
+  $$
+
+- **$\cos x = \cos \theta$** general solution:
+  $$
+  x = 2k\pi \pm \theta \quad (k \in \mathbb{Z})
+  $$
+
+- **$\tan x = \tan \theta$** general solution:
+  $$
+  x = k\pi + \theta \quad (k \in \mathbb{Z})
+  $$
+
+---
+
+### 2. Derivation for $\sin x = \cos x$ (for understanding, not required to memorise)
+
+We convert the equation into standard form to apply the above formulas.
+
+#### Method 1: Convert to $\sin$ (using $\cos x = \sin(\frac{\pi}{2} - x)$)
+
+The equation becomes:
+$$
+\sin x = \sin\left(\frac{\pi}{2} - x\right)
+$$
+
+Apply the $\sin$ general solution formula ($x = k\pi + (-1)^k \theta$):
+
+- **When $k$ is even (set $k=2n$)**:
+  $$
+  x = 2n\pi + \left(\frac{\pi}{2} - x\right) \;\Rightarrow\; 2x = 2n\pi + \frac{\pi}{2} \;\Rightarrow\; x = n\pi + \frac{\pi}{4}
+  $$
+
+- **When $k$ is odd (set $k=2n+1$)**:
+  $$
+  x = (2n+1)\pi - \left(\frac{\pi}{2} - x\right) \;\Rightarrow\; x = 2n\pi + \pi - \frac{\pi}{2} + x \;\Rightarrow\; 0 = 2n\pi + \frac{\pi}{2}
+  $$
+  This is clearly impossible, so the odd case yields no solutions.
+
+Thus:
+$$
+x = n\pi + \frac{\pi}{4} \quad (n \in \mathbb{Z})
 $$
 
 ---
 
-**Example 3** (Trigonometric function): Evaluate $\displaystyle \int_0^{\pi} \cos x \, dx$.
+#### Method 2: Convert to $\cos$ (using $\sin x = \cos(\frac{\pi}{2} - x)$) (for understanding only)
+
+The equation becomes:
+$$
+\cos\left(\frac{\pi}{2} - x\right) = \cos x
+$$
+
+Apply the $\cos$ general solution formula ($A = 2k\pi \pm B$):
+
+- **Taking $+$**:
+  $$
+  \frac{\pi}{2} - x = 2k\pi + x \;\Rightarrow\; 2x = \frac{\pi}{2} - 2k\pi \;\Rightarrow\; x = \frac{\pi}{4} - k\pi
+  $$
+  Equivalent to $x = n\pi + \frac{\pi}{4}$.
+
+- **Taking $-$**:
+  $$
+  \frac{\pi}{2} - x = 2k\pi - x \;\Rightarrow\; \frac{\pi}{2} = 2k\pi
+  $$
+  This is impossible, discard.
+
+Thus:
+$$
+x = n\pi + \frac{\pi}{4} \quad (n \in \mathbb{Z})
+$$
+
+---
+
+### 3. Conclusion
+
+Regardless of whether we use $\tan$, $\sin$, or $\cos$ general solutions, the final result is the same:
+$$
+\boxed{x = \frac{\pi}{4} + n\pi \quad (n \in \mathbb{Z})}
+$$
+
+Taking $n=0, 1$ on $[0, 2\pi]$ gives $\frac{\pi}{4}$ and $\frac{5\pi}{4}$.
+
+---
+
+#### Explanation 3: Complete Guide to Solving Trigonometric Equations
+
+### 1. Essential Preliminary Definitions (not in textbooks, but essential for exams)
+
+1. **Reference Angle (denoted $\alpha$)**:
+   - **Definition**: The **positive acute angle** (less than $90^\circ$ or $\pi/2$) obtained by taking the absolute value after pressing $\sin^{-1}$, $\cos^{-1}$, or $\tan^{-1}$ on a calculator.
+   - **Purpose**: It serves as the "template" for finding angles in the other three quadrants.
+   - **Procedure**: Regardless of whether the right-hand side is positive or negative, first remove the negative sign and calculate the reference angle.
+
+2. **CAST Quadrant Diagram (Unit Circle Coordinate Essence)**:
+   - Don't memorise symmetry rules; just use coordinate signs.
+   - In the four quadrants, the signs of the $x$-coordinate ($\cos$) and $y$-coordinate ($\sin$) determine the signs of the functions:
+     1. **Quadrant I (top right)**: $x$ positive, $y$ positive → $\sin, \cos, \tan$ all positive (**A**ll).
+     2. **Quadrant II (top left)**: $x$ negative, $y$ positive → only $\sin$ positive (**S**ine).
+     3. **Quadrant III (bottom left)**: $x$ negative, $y$ negative → only $\tan$ positive (**T**angent).
+     4. **Quadrant IV (bottom right)**: $x$ positive, $y$ negative → only $\cos$ positive (**C**osine).
+   - Memory order (clockwise from bottom right): **C - A - S - T**
+
+---
+
+### 2. Solving Pure Trigonometric Equations (Survival Table for $[0, 2\pi]$)
+
+After calculating the reference angle $\alpha$, directly substitute into the table below (in radians).
+
+1. **$\tan x = a$** (simplest):
+   - Positive ($+a$): Solutions in Quadrants I, III → $\alpha$ and $\pi + \alpha$
+   - Negative ($-a$): Solutions in Quadrants II, IV → $\pi - \alpha$ and $2\pi - \alpha$
+2. **$\sin x = a$**:
+   - Positive ($+a$): Solutions in Quadrants I, II → $\alpha$ and $\pi - \alpha$
+   - Negative ($-a$): Solutions in Quadrants III, IV → $\pi + \alpha$ and $2\pi - \alpha$
+3. **$\cos x = a$**:
+   - Positive ($+a$): Solutions in Quadrants I, IV → $\alpha$ and $2\pi - \alpha$
+   - Negative ($-a$): Solutions in Quadrants II, III → $\pi - \alpha$ and $\pi + \alpha$
+4. **Golden Rule (prevent missing solutions)**: Never divide both sides by $\sin x$ or $\cos x$. Always move terms to one side and factor (e.g., $\sin x \cos x = \sin x \Rightarrow \sin x(\cos x - 1)=0$).
+
+---
+
+### 3. Composite Angle Substitution (Paper 1 & 2 Hot Topic)
+
+When the angle inside the trig function is not simply $x$, but something like $2x$, $3x + \frac{\pi}{4}$, **never expand directly**.
+
+1. **Step 1 (Substitution)**: Let $u$ equal the entire angle inside the brackets.
+2. **Step 2 (Transform the interval — this is where 90% of marks are lost)**: Substitute both boundaries of the original $x$ interval into the expression for $u$ to find the new interval for $u$. **Only search for solutions within this new $u$ interval, not $[0, 2\pi]$**.
+3. **Step 3 (Solve for $u$)**: Use the Survival Table in Part 2 to find all valid $u$ values.
+4. **Step 4 (Back-substitute)**: Solve the linear equation $u = 2x + \cdots$ to find the final $x$ values.
+
+---
+
+### 4. The Auxiliary Angle Formula (Hidden Boss)
+
+When the expression takes the form $a\sin x \pm b\cos x = c$, you cannot simply divide by $\cos x$. You must combine them into a single sine function.
+
+1. **Standard form**:
+   $$
+   a\sin x + b\cos x = R\sin(x + \alpha)
+   $$
+   - Calculate $R = \sqrt{a^2 + b^2}$
+   - Calculate $\alpha = \tan^{-1}\left(\frac{b}{a}\right)$ (note: numerator is the coefficient $b$ of $\cos$)
+2. **Subtraction case**: $a\sin x - b\cos x = R\sin(x - \alpha)$, same formula.
+3. **Further processing**: After converting to $R\sin(x+\alpha)=c$, let $u = x+\alpha$ and immediately switch to **Part 3 (Composite Angle Substitution)**.
+4. **Quick application (extremum problems)**: If asked for the maximum/minimum of $f(x)=a\sin x + b\cos x$, no differentiation needed — the maximum is $+R$ and the minimum is $-R$.
+
+---
+
+### 5. About General Solution Formulas (for understanding, not for exam answers)
+
+General solutions express infinitely many repeating solutions as algebraic formulas. In the 0606 exam (which always gives a specific interval), **never write only the general solution** — you must calculate the specific angles within the interval.
+
+1. **$\sin x = \sin \theta$ graphically**:
+   - General solution: $x = n\pi + (-1)^n \theta$. When $n$ is even, take the right-hand point (Quadrant I); when $n$ is odd, take the left-hand point (Quadrant II) — alternating jumps.
+2. **$\cos x = \cos \theta$ graphically**:
+   - General solution: $x = 2n\pi \pm \theta$. Pairs appear symmetrically around $0$.
+3. **$\tan x = \tan \theta$ graphically**:
+   - General solution: $x = n\pi + \theta$. Because the period is $\pi$, each segment of the curve replicates a point at the same position, equally spaced.
+4. **Conclusion**: General solutions are for the **entire real number line**, while your exam paper only extracts a small segment $[0, 2\pi]$. Using the quadrant table from Part 2 is ten thousand times safer than memorising general solution formulas.
+
+---
+
+#### Appendix: General Solution Formulas (Advanced Supplement — for Understanding; Use the "Quadrant Table" in the Exam)
+
+**1. Why do we mention "general solutions"?**  
+Because the specific angles you calculate in 0606 using the "quadrant table" are essentially just the concrete values of the general solution formula at $n=0, 1, 2, \dots$. Understanding general solutions helps you verify whether you have missed any solutions, and it is also necessary for future A-Level Pure Mathematics (P3).
+
+**2. The Three General Solution Formulas (radians only)**  
+Let the reference angle be $\alpha$, $n$ any integer ($n \in \mathbb{Z}$):
+
+| Equation form | General solution | Memory aid |
+| :--- | :--- | :--- |
+| $\sin x = \sin \alpha$ | $\boxed{x = n\pi + (-1)^n \alpha}$ | **Alternating jumps**: even $n$ → right (QI), odd $n$ → left (QII). |
+| $\cos x = \cos \alpha$ | $\boxed{x = 2n\pi \pm \alpha}$ | **Symmetrical**: $+$ takes right (QIV), $-$ takes left (QII). |
+| $\tan x = \tan \alpha$ | $\boxed{x = n\pi + \alpha}$ | **Equally spaced**: every half-turn ($\pi$) replicates the point — simplest. |
+
+**3. How does this match your "quadrant table"? (Using the 0606 interval $[0, 2\pi]$)**
+
+- **$\sin x = 0.5$**: Reference angle $\alpha = \frac{\pi}{6}$  
+  - Quadrant method gives $\frac{\pi}{6}$ (QI) and $\frac{5\pi}{6}$ (QII).  
+  - General solution: $n=0$ (even) → $x = \frac{\pi}{6}$; $n=1$ (odd) → $x = \pi - \frac{\pi}{6} = \frac{5\pi}{6}$. Perfect match.
+
+- **$\cos x = -0.5$**:  
+  - Quadrant method gives $\frac{2\pi}{3}$ (QII) and $\frac{4\pi}{3}$ (QIII).  
+  - General solution: $\cos x = \cos\left(\frac{2\pi}{3}\right)$, $x = 2n\pi \pm \frac{2\pi}{3}$. $n=0, +$ → $\frac{2\pi}{3}$; $n=0, -$ → $-\frac{2\pi}{3}$ (out of range); $n=1, -$ → $2\pi - \frac{2\pi}{3} = \frac{4\pi}{3}$. Fully covered.
+
+- **$\tan x = 1$**: Reference angle $\alpha = \frac{\pi}{4}$  
+  - Quadrant method gives $\frac{\pi}{4}$ and $\frac{5\pi}{4}$.  
+  - General solution: $n=0$ → $\frac{\pi}{4}$; $n=1$ → $\pi + \frac{\pi}{4} = \frac{5\pi}{4}$. Clean addition.
+
+**4. Ultimate Advice for 0606 Beginners**
+
+1. **In the exam**: Forget $n$ and $(-1)^n$. Use only "reference angle + quadrant table" mechanically — it's fast and error-proof.
+2. **When checking**: Use a calculator to verify your specific angles by substituting them back into the original equation — this prevents missing solutions better than memorising formulas.
+3. **If you have extra time**: Come back to the table above and think about why $\sin$ needs even/odd cases but $\tan$ doesn't — it will significantly boost your mathematical intuition.
+
+---
+
+### Worked Example 5.6C (Stationary Points with Exponential Functions)
+
+> Find the stationary point of $f(x) = xe^{-x}$ and determine its type. Find the maximum value of the function.
 
 **Solution**:
 
+Use the Product Rule: let $u = x$, $v = e^{-x}$, then $u' = 1$, $v' = -e^{-x}$.
+
 $$
-\int_0^{\pi} \cos x \, dx = \big[ \sin x \big]_{0}^{\pi} = \sin \pi - \sin 0 = 0 - 0 = 0
+f'(x) = x \cdot (-e^{-x}) + e^{-x} \cdot 1 = e^{-x}(1 - x)
 $$
 
-**Geometric meaning**: The cosine function on $[0,\pi]$ is positive on $[0,\pi/2]$ and negative on $[\pi/2,\pi]$. The positive and negative areas exactly cancel out, so the signed area is zero.
+Set $f'(x) = 0$. Since $e^{-x} > 0$ for all $x$, we have $1 - x = 0$, i.e., $x = 1$.
+
+$$
+f(1) = 1 \cdot e^{-1} = \frac{1}{e}
+$$
+
+The stationary point is $\left(1, \frac{1}{e}\right)$.
+
+Using the first derivative test: to the left of $x=1$, take $x=0$, $f'(0) = e^0(1-0) = 1 > 0$; to the right of $x=1$, take $x=2$, $f'(2) = e^{-2}(1-2) = -e^{-2} < 0$. The sign changes from positive to negative, so $\left(1, \frac{1}{e}\right)$ is a **local maximum**.
+
+Since $xe^{-x} \to 0$ as $x \to \infty$ and $xe^{-x} \to -\infty$ as $x \to -\infty$, this local maximum is also the global maximum, with value $\frac{1}{e}$.
 
 ---
 
-**Example 4** (Exponential and $1/x$ mixed): Evaluate $\displaystyle \int_1^2 \left( e^{3x} + \frac{2}{x} \right) dx$.
+### Worked Example 5.6D (Finding Parameters from Stationary Points)
+
+> Given that $f(x) = x^3 + ax^2 + b$ has a stationary point at $x = 2$, and the function value at this stationary point is $5$, find the constants $a$ and $b$.
 
 **Solution**:
 
+$f'(x) = 3x^2 + 2ax$
+
+There is a stationary point at $x=2$, so $f'(2) = 0$:
+
 $$
-\begin{aligned}
-\int_1^2 \left( e^{3x} + \frac{2}{x} \right) dx &= \left[ \frac{1}{3} e^{3x} + 2\ln|x| \right]_1^2 \\[4pt]
-&= \left( \frac{1}{3} e^{6} + 2\ln 2 \right) - \left( \frac{1}{3} e^{3} + 2\ln 1 \right) \\[4pt]
-&= \frac{1}{3}(e^6 - e^3) + 2\ln 2
-\end{aligned}
+3(2)^2 + 2a(2) = 0 \quad \Rightarrow \quad 12 + 4a = 0 \quad \Rightarrow \quad a = -3
 $$
 
-(Note that $\ln 1 = 0$)
+The function value at the stationary point is $f(2) = 5$:
+
+$$
+f(2) = 2^3 + (-3)(2)^2 + b = 8 - 12 + b = b - 4 = 5 \quad \Rightarrow \quad b = 9
+$$
+
+Thus $a = -3$, $b = 9$. $f(x) = x^3 - 3x^2 + 9$.
 
 ---
 
-**Example 5** ($(ax+b)^n$ form — comparison of two methods): Evaluate $\displaystyle \int_0^1 (3x+2)^4 \, dx$.
+### Practice Problems 5.6
+
+1. Find the stationary points of $f(x) = x^3 - 6x^2 + 9x + 1$ and determine their types.
+2. Find the stationary points of $f(x) = x^2 e^x$ and determine their types.
+3. Given that $f(x) = x^3 + ax + b$ has a stationary point at $x = 1$ with $f(1) = 4$, find $a$ and $b$.
+4. Find the extreme values of $f(x) = 2x^3 - 3x^2 - 12x + 5$.
+
+---
+
+## 7.7 Connected Rates of Change and Small Increments Approximation
+
+### 7.7.1 Connected Rates of Change
+
+Connected rates of change problems deal with the **rates of change of multiple interrelated quantities**. The core idea is: if $y$ depends on $u$ through some relationship, and $u$ in turn depends on $x$, then we can link $\frac{dy}{dx}$ to $\frac{dy}{du}$ and $\frac{du}{dx}$ through the chain rule.
+
+$$
+\frac{dy}{dx} = \frac{dy}{du} \cdot \frac{du}{dx}
+$$
+
+More generally, when the problem involves time $t$, we often use:
+
+$$
+\frac{dy}{dt} = \frac{dy}{dx} \cdot \frac{dx}{dt}
+$$
+
+**Problem-solving steps**:
+1. Identify all relevant variables, determine the known rate of change and the required rate of change.
+2. Establish the functional relationship between the variables (geometric formula, physical relationship, etc.).
+3. Differentiate both sides of the relationship with respect to time $t$ (implicit differentiation).
+4. Substitute the known values and solve for the unknown rate of change.
+
+### 7.7.2 Small Increments and Approximations
+
+Another important application of the derivative is using the tangent line to approximate the change in a function near a given point.
+
+Recall the definition of the derivative:
+
+$$
+f'(a) \approx \frac{f(a + \delta x) - f(a)}{\delta x} \quad \text{(when $\delta x$ is small)}
+$$
+
+Rearranging gives:
+
+$$
+\boxed{f(a + \delta x) \approx f(a) + f'(a) \cdot \delta x}
+$$
+
+This is the **linear approximation** formula. It tells us: for a small change $\delta x$, the change in the function value is approximately equal to the derivative multiplied by the change in the independent variable.
+
+In Leibniz notation:
+
+$$
+\delta y \approx \frac{dy}{dx} \cdot \delta x
+$$
+
+where $\delta y = f(x + \delta x) - f(x)$ is the actual change in the function value, and $\frac{dy}{dx} \cdot \delta x$ is the change along the tangent line (the approximate value).
+
+**Why does this work?** Geometrically, the tangent line is the best approximation to the curve near the point of tangency. When $\delta x$ is small, the point $(a+\delta x, f(a+\delta x))$ on the curve is very close to the point $(a+\delta x, f(a) + f'(a)\delta x)$ on the tangent line, so we can use the change on the tangent line to approximate the change on the curve.
+
+---
+
+#### Step-by-Step Derivation of the Small Increments Formula
+
+**Step 1: Start from the official definition of the derivative**
+
+$$
+f'(a) = \lim_{\delta x \to 0} \frac{f(a + \delta x) - f(a)}{\delta x}
+$$
+
+**In plain English**: When $\delta x$ tends to $0$, the "secant slope" becomes the "tangent slope".
+
+**Step 2: Remove the "limit" restriction (core derivation)**
+
+If $\delta x$ is **very small** (but not infinitesimal, e.g. $0.01$), then it is no longer a strict limit, but an **approximation**.
+
+So the equals sign ($=$) can temporarily become an approximation sign ($\approx$):
+$$
+f'(a) \approx \frac{f(a + \delta x) - f(a)}{\delta x}
+$$
+
+**Why can we change it to $\approx$?**  
+$f'(a)$ is the tangent slope, while $\frac{f(a + \delta x) - f(a)}{\delta x}$ is the secant slope. When $\delta x$ is small, **secant slope $\approx$ tangent slope**. This is the geometric justification for the derivation.
+
+**Step 3: Pure algebraic manipulation (multiply across)**
+
+Now we have:
+$$
+f'(a) \approx \frac{f(a + \delta x) - f(a)}{\delta x}
+$$
+
+Multiply both sides by $\delta x$:
+$$
+f'(a) \cdot \delta x \approx f(a + \delta x) - f(a)
+$$
+
+**Step 4: Move $f(a)$ across (simple rearrangement)**
+
+Add $f(a)$ to both sides:
+$$
+\boxed{f(a) + f'(a) \cdot \delta x \approx f(a + \delta x)}
+$$
+
+Swapping sides for readability:
+$$
+\boxed{f(a + \delta x) \approx f(a) + f'(a) \cdot \delta x}
+$$
+
+**Step 5: The $\delta y$ shorthand version**
+
+If we let $y = f(x)$:
+
+- Change in height: $\delta y = f(a + \delta x) - f(a)$
+- Derivative (slope): $\frac{dy}{dx} = f'(a)$
+
+Substituting into $f'(a) \cdot \delta x \approx f(a + \delta x) - f(a)$ from Step 3 gives:
+$$
+\boxed{\delta y \approx \frac{dy}{dx} \cdot \delta x}
+$$
+
+**Step 6: Why "approximately equal" and not "exactly equal"? (Where does the error come from?)**
+
+Tracing the derivation backwards, the only "non-rigorous" step is **Step 2, where the limit equals sign was replaced with an approximation sign**.
+
+- If $\delta x$ is **infinitesimal (tends to $0$)** , then $\frac{f(a + \delta x) - f(a)}{\delta x}$ is **strictly equal** to $f'(a)$, and the formula is exact (this is the fundamental theorem of calculus).
+- But if $\delta x$ is **finite (e.g. $0.01$)** , the secant slope does not equal the tangent slope — there is a small deviation. **This deviation is roughly on the order of $(\delta x)^2$ (e.g. $0.0001$)** . Since $\delta x$ is small, its square is even smaller, so we can ignore it and use $\approx$.
+
+**Summary (full derivation chain)**:
+
+$$
+\text{Derivative definition} \xrightarrow[\text{to approximation}]{\text{Remove limit}} \text{Secant slope} \approx \text{Tangent slope} \xrightarrow[\text{and rearrange}]{\text{Multiply by }\delta x} \text{Approximation formula}
+$$
+
+---
+
+### Worked Example 5.7A (Connected Rates of Change — Area of a Circle)
+
+> The radius of a circle is increasing at a rate of $2$ cm/s. Find the rate at which the area is increasing when the radius is $5$ cm.
 
 **Solution**:
 
-Method 1 (Using the formula directly): $a=3$, $n=4$.
+Let the radius be $r$ and the area be $A$. We know $\frac{dr}{dt} = 2$, and we need to find $\frac{dA}{dt}$ when $r = 5$.
+
+Area of a circle: $A = \pi r^2$
+
+Differentiate with respect to time $t$ (using the chain rule):
 
 $$
-\int (3x+2)^4 \, dx = \frac{(3x+2)^5}{3 \cdot 5} = \frac{(3x+2)^5}{15}
+\frac{dA}{dt} = \frac{dA}{dr} \cdot \frac{dr}{dt} = 2\pi r \cdot \frac{dr}{dt}
 $$
 
-$$
-\int_0^1 (3x+2)^4 \, dx = \left[ \frac{(3x+2)^5}{15} \right]_0^1 = \frac{5^5}{15} - \frac{2^5}{15} = \frac{3125}{15} - \frac{32}{15} = \frac{3093}{15} = \frac{1031}{5}
-$$
-
-Method 2 (Expand): $(3x+2)^4 = 81x^4 + 216x^3 + 216x^2 + 96x + 16$
+Substitute the known values: $r = 5$, $\frac{dr}{dt} = 2$.
 
 $$
-\int_0^1 (81x^4 + 216x^3 + 216x^2 + 96x + 16) \, dx = \left[ \frac{81x^5}{5} + 54x^4 + 72x^3 + 48x^2 + 16x \right]_0^1
+\frac{dA}{dt} = 2\pi \cdot 5 \cdot 2 = 20\pi \text{ cm}^2/\text{s}
 $$
 
-$$
-= \frac{81}{5} + 54 + 72 + 48 + 16 = \frac{81}{5} + 190 = \frac{81}{5} + \frac{950}{5} = \frac{1031}{5}
-$$
-
-Both methods give the same result. ✓
+So when the radius is $5$ cm, the area is increasing at a rate of $20\pi$ cm²/s.
 
 ---
 
-**Example 6** (Definite integral with $\ln$): Evaluate $\displaystyle \int_2^4 \frac{1}{x-1} \, dx$.
+### Worked Example 5.7B (Connected Rates of Change — Kinematics)
+
+> An inverted conical container has a top radius of $4$ m and a height of $8$ m. Water is being poured in at a rate of $2$ m³/min. Find the rate at which the water level is rising when the water depth is $3$ m.
 
 **Solution**:
 
+Let the water depth be $h$, the radius of the water surface be $r$, and the volume of water be $V$. We know $\frac{dV}{dt} = 2$, and we need to find $\frac{dh}{dt}$ when $h = 3$.
+
+By similar triangles: $\frac{r}{h} = \frac{4}{8} = \frac{1}{2}$, so $r = \frac{h}{2}$.
+
+Volume of a cone:
+
 $$
-\int_2^4 \frac{1}{x-1} \, dx = \big[ \ln|x-1| \big]_2^4 = \ln 3 - \ln 1 = \ln 3
+V = \frac{1}{3}\pi r^2 h = \frac{1}{3}\pi \left(\frac{h}{2}\right)^2 h = \frac{1}{3}\pi \cdot \frac{h^2}{4} \cdot h = \frac{\pi}{12}h^3
 $$
+
+Differentiate with respect to time:
+
+$$
+\frac{dV}{dt} = \frac{dV}{dh} \cdot \frac{dh}{dt} = \frac{\pi}{12} \cdot 3h^2 \cdot \frac{dh}{dt} = \frac{\pi}{4}h^2 \cdot \frac{dh}{dt}
+$$
+
+Substitute $\frac{dV}{dt} = 2$ and $h = 3$:
+
+$$
+2 = \frac{\pi}{4} \cdot 3^2 \cdot \frac{dh}{dt} = \frac{9\pi}{4} \cdot \frac{dh}{dt}
+$$
+
+Solving:
+
+$$
+\frac{dh}{dt} = \frac{2 \cdot 4}{9\pi} = \frac{8}{9\pi} \text{ m/min}
+$$
+
+So when the water depth is $3$ m, the water level is rising at a rate of $\frac{8}{9\pi}$ m/min.
 
 ---
 
-### 8.3.4 Definite Integrals and Signed Area
+### Worked Example 5.7C (Small Increments Approximation)
 
-The definite integral $\int_a^b f(x) \, dx$ gives the **signed area**:
-
-- When $f(x) \geq 0$, the integral value is positive, equal to the actual area between the curve and the $x$-axis
-- When $f(x) \leq 0$, the integral value is negative, and its absolute value equals the actual area
-- When $f(x)$ changes sign, the positive and negative parts cancel each other out
-
-**Example**: Evaluate $\displaystyle \int_{-2}^{3} (x-1) \, dx$ and explain its geometric meaning.
+> Use differential approximation to estimate the value of $\sqrt{4.02}$.
 
 **Solution**:
 
+Let $f(x) = \sqrt{x}$, choose $a = 4$ (a number whose square root is easy to compute), and $\delta x = 0.02$.
+
 $$
-\int_{-2}^{3} (x-1) \, dx = \left[ \frac{x^2}{2} - x \right]_{-2}^3 = \left( \frac{9}{2} - 3 \right) - \left( 2 + 2 \right) = \frac{3}{2} - 4 = -\frac{5}{2}
+f(x) = x^{1/2}, \quad f'(x) = \frac{1}{2}x^{-1/2} = \frac{1}{2\sqrt{x}}
 $$
 
-The result is $-\dfrac{5}{2}$, indicating that on the interval $[-2,3]$, the area below the $x$-axis is $\dfrac{5}{2}$ square units more than the area above. The function $y=x-1$ crosses the $x$-axis at $x=1$; on $[-2,1]$ the curve is below the axis, and on $[1,3]$ the curve is above.
+$$
+f(4) = \sqrt{4} = 2, \quad f'(4) = \frac{1}{2\sqrt{4}} = \frac{1}{4}
+$$
+
+Linear approximation formula:
+
+$$
+f(4 + 0.02) \approx f(4) + f'(4) \cdot 0.02
+$$
+
+$$
+\sqrt{4.02} \approx 2 + \frac{1}{4} \times 0.02 = 2 + 0.005 = 2.005
+$$
+
+Compared to the exact value $2.004993\ldots$, the approximation $2.005$ has a very small error (about $7 \times 10^{-6}$).
 
 ---
 
-**Example 2** (Using symmetry to simplify computation): Evaluate $\displaystyle \int_{-a}^{a} x^3 \, dx$.
+### Worked Example 5.7D (Small Increments Approximation — Finding Maximum Error from Known Error)
+
+> The volume of a sphere is given by $V = \frac{4}{3}\pi r^3$. If the maximum error in measuring the radius is $0.1$ cm, find the maximum approximate error in calculating the volume when the measured radius is $5$ cm.
 
 **Solution**:
 
-Since $x^3$ is an odd function ($(-x)^3 = -x^3$), its integral over the symmetric interval $[-a,a]$ is zero:
+We know $r = 5$ and $|\delta r| \leq 0.1$.
 
 $$
-\int_{-a}^{a} x^3 \, dx = \left[ \frac{x^4}{4} \right]_{-a}^{a} = \frac{a^4}{4} - \frac{a^4}{4} = 0
+\frac{dV}{dr} = 4\pi r^2
 $$
 
-> **General rules**: The definite integral of an odd function over a symmetric interval is zero; the definite integral of an even function over a symmetric interval equals twice the integral over the half-interval.
-> - $f$ is odd: $\int_{-a}^{a} f(x) \, dx = 0$
-> - $f$ is even: $\int_{-a}^{a} f(x) \, dx = 2\int_{0}^{a} f(x) \, dx$
+$$
+\delta V \approx \frac{dV}{dr} \cdot \delta r = 4\pi r^2 \cdot \delta r
+$$
+
+Maximum error (taking absolute values):
+
+$$
+|\delta V|_{\max} \approx 4\pi \cdot 5^2 \cdot 0.1 = 4\pi \cdot 25 \cdot 0.1 = 10\pi \text{ cm}^3
+$$
+
+So the maximum approximate error in the volume is about $10\pi \approx 31.4$ cm³.
 
 ---
 
-## 8.4 Plane Area
+### Practice Problems 5.7
 
-This section is one of the most important geometric applications of definite integrals. We will systematically learn how to use integration to compute the area of various plane figures.
-
-### 8.4.1 Area Between a Curve and the $x$-axis
-
-**Case 1**: $f(x) \geq 0$ on $[a,b]$
-
-$$
-A = \int_a^b f(x) \, dx
-$$
-
-**Case 2**: $f(x) \leq 0$ on $[a,b]$
-
-$$
-A = -\int_a^b f(x) \, dx = \int_a^b |f(x)| \, dx
-$$
-
-**Case 3**: $f(x)$ changes sign on $[a,b]$ (general case)
-
-$$
-A = \int_a^b |f(x)| \, dx
-$$
-
-**Standard solution procedure**:
-1. **Solve $f(x) = 0$**: Find all intersection points of the curve with the $x$-axis
-2. **Split the interval**: Use the zeros to divide the integration interval into several subintervals
-3. **Determine the sign**: On each subinterval, take a test point to determine whether $f(x)$ is positive or negative
-4. **Integrate by segments**: Integrate directly on positive intervals; take the absolute value (add a negative sign) on negative intervals
-5. **Sum**: Add the areas of all subintervals
+1. The side length of a square is increasing at a rate of $3$ cm/s. Find the rate at which the area is increasing when the side length is $10$ cm.
+2. Use differential approximation to estimate $\sqrt[3]{8.03}$. (Hint: let $f(x) = \sqrt[3]{x}$)
+3. Gas is expanding in a spherical container. When the radius is $2$ m, the volume is increasing at a rate of $16\pi$ m³/s. Find the rate at which the radius is increasing at that moment.
 
 ---
 
-**Example 1** (Entirely above the $x$-axis): Find the area bounded by the curve $y = x^2 + 1$ and the $x$-axis from $x=0$ to $x=2$.
+## 7.8 Practical Maxima and Minima Problems
+
+### 7.8.1 Problem-solving Approach
+
+Practical maxima and minima problems apply calculus to real-world optimisation problems — for example, how to use the least material to make a container, how to maximise profit given a certain cost, how to determine the fastest route, etc.
+
+**Standard problem-solving steps**:
+
+1. **Understand the problem**: Identify the quantity to be maximised or minimised (the objective function).
+2. **Introduce variables**: Introduce variables to represent all relevant quantities.
+3. **Establish relationships**: Use the information given in the problem (geometric relations, physical constraints, etc.) to express the objective function in terms of **a single variable**.
+4. **Differentiate and find stationary points**: Differentiate the objective function, set the derivative to zero, and solve for the stationary point.
+5. **Determine the type**: Use the first or second derivative test to confirm whether it is a maximum or minimum.
+6. **Check reasonableness**: Verify that the stationary point lies within the domain, and answer the original question.
+
+> ⚠️ **Key point**: Practical problems usually have constraint conditions (e.g., fixed total length, fixed area). Use the constraint to eliminate extra variables and reduce the objective function to a single-variable function.
+
+---
+
+### Worked Example 5.8A (Maximising Area)
+
+> A $100$ m length of fencing is used to enclose a rectangular garden with one side against a wall (the wall is long enough). Find the maximum area of the garden and the dimensions at which it occurs.
 
 **Solution**:
 
-On $[0,2]$, $x^2 + 1 \geq 1 > 0$, so integrate directly:
+Let the two sides perpendicular to the wall have length $x$ m, and the side parallel to the wall have length $y$ m.
+
+Total fencing length is $100$ m, constraint: $2x + y = 100$, i.e., $y = 100 - 2x$.
+
+Garden area $A = x \cdot y = x(100 - 2x) = 100x - 2x^2$.
+
+Note the domain: $x > 0$ and $y > 0$, i.e., $100 - 2x > 0$, $x < 50$, so $0 < x < 50$.
+
+Differentiate:
 
 $$
-A = \int_0^2 (x^2 + 1) \, dx = \left[ \frac{x^3}{3} + x \right]_0^2 = \left( \frac{8}{3} + 2 \right) - 0 = \frac{14}{3}
+A'(x) = 100 - 4x
 $$
+
+Set $A'(x) = 0$: $100 - 4x = 0$, giving $x = 25$.
+
+Second derivative: $A''(x) = -4 < 0$, confirming $x = 25$ is a **maximum**.
+
+At this point, $y = 100 - 2(25) = 50$.
+
+Maximum area: $A = 25 \times 50 = 1250$ m².
+
+**Answer**: When the sides perpendicular to the wall are $25$ m and the side parallel to the wall is $50$ m, the maximum area is $1250$ m².
+
+Below is a **complete breakdown** of this optimisation problem. Every step explains both "how to calculate" and "why we do it this way" — no steps skipped and no "obviously" statements.
 
 ---
 
-**Example 2** (Entirely below the $x$-axis): Find the area bounded by the curve $y = -e^x$ and the $x$-axis from $x=-1$ to $x=1$.
+#### Step 1: Define the variables
+
+**How**:  
+Let the two sides perpendicular to the wall be $x$ m each, and the side parallel to the wall be $y$ m.
+
+**Why this way?**
+
+- A rectangle has four sides, but the wall replaces one side, so only **three sides** need fencing.
+- Of these three sides, **two are "perpendicular to the wall" (equal in length, both $x$) and one is "parallel to the wall" (length $y$)** .
+- We set up two variables $x$ and $y$ so we can first express "total fence length" and then "area" in terms of them. These are the final quantities the problem asks for.
+
+> **Why choose the "perpendicular to wall" side as $x$?**  
+> Because the total length equation is $2x + y = 100$, putting the "repeated side" at coefficient $2$ makes the equation most natural. If you set the parallel side as $x$, you'd get $x + 2y = 100$ — essentially the same, but the coefficient in the area expression changes. Either is fine; the key is **consistency**.
+
+---
+
+#### Step 2: Write the constraint (total fence length)
+
+**How**:
+$$
+2x + y = 100 \quad \Rightarrow \quad y = 100 - 2x
+$$
+
+**Why this way?**
+
+- The fence encloses **two perpendicular sides** (each $x$) and **one parallel side** ($y$), with total length $2x + y$.
+- The problem states the total length is $100$ m, so $2x + y = 100$ is a **hard constraint** — it ties $y$ to $x$.
+- Rearranging to $y = 100 - 2x$ eliminates one variable, turning the area formula into a **single-variable function of $x$**. Only single-variable functions can be differentiated.
+
+---
+
+#### Step 3: Write the area formula and eliminate variables
+
+**How**:
+$$
+A = x \cdot y = x(100 - 2x) = 100x - 2x^2
+$$
+
+**Why this way?**
+
+- Rectangle area = length × width, i.e. $x \times y$.
+- Using $x \times y$ directly has two unknowns, so we cannot differentiate. Substituting $y = 100 - 2x$ from Step 2 gives $A(x) = 100x - 2x^2$.
+- Now the area $A$ is a function of $x$ alone — **as $x$ changes, the area changes with it**. We can plot this function and see where it peaks.
+
+---
+
+#### Step 4: Determine the domain ($x$ range)
+
+**How**:
+$$
+x > 0, \quad y > 0 \quad \Rightarrow \quad x > 0, \quad 100 - 2x > 0 \quad \Rightarrow \quad 0 < x < 50
+$$
+
+**Why is this step necessary? (90% of textbooks skip it!)**
+
+- $x$ is a length — cannot be negative or zero (otherwise there's no side), so $x > 0$.
+- $y$ is also a length — $y = 100 - 2x$ must be positive, so $100 - 2x > 0$, giving $x < 50$.
+- **The domain determines where to look for the maximum**. Without constraints, $A(x) = 100x - 2x^2$ would become negative for large $x$ (physically meaningless). The domain restricts it to $0 < x < 50$.
+- Within this interval, $x=0$ or $x=50$ both give area $0$ (one side has zero length), so the maximum must lie **inside the interval**.
+
+---
+
+#### Step 5: Differentiate
+
+**How**:
+$$
+A'(x) = 100 - 4x
+$$
+
+**Why differentiate?**
+
+- The derivative $A'(x)$ represents the **slope (rate of change)** of the function at any point.
+- When the function reaches its highest point, the tangent is horizontal — the slope is exactly $0$.
+- So to find the maximum, we look for points where the **derivative is $0$** (stationary points).
+- Using the Power Rule: derivative of $100x$ is $100$, derivative of $-2x^2$ is $-4x$.
+
+---
+
+#### Step 6: Set the derivative to $0$ and solve for $x$
+
+**How**:
+$$
+100 - 4x = 0 \quad \Rightarrow \quad x = 25
+$$
+
+**Why do this?**
+
+- $A'(x) = 100 - 4x$ tells us the "instantaneous speed" at which area changes with $x$.
+- When $x < 25$, $A'(x) > 0$ (e.g. at $x=10$, derivative is $60$), meaning the area is still increasing.
+- When $x > 25$, $A'(x) < 0$ (e.g. at $x=30$, derivative is $-20$), meaning the area starts decreasing.
+- At $x=25$, the rate of change is exactly $0$ — this is the turning point where the area switches from "increasing" to "decreasing", i.e. the **peak**.
+
+> **Why not just sketch the graph?**  
+> Because this function is a parabola that you can sketch. But if the function were cubic, quartic, or involving square roots, you couldn't sketch it easily. Differentiation is a universal method applicable to all differentiable functions.
+
+---
+
+#### Step 7: Use the second derivative to confirm it's a maximum (not a minimum)
+
+**How**:
+$$
+A''(x) = -4 < 0
+$$
+
+**Why is the second derivative necessary?**
+
+- Setting $A'(x)=0$ only finds "stationary points" (points where the slope is zero). But this point could be: a hilltop (maximum), a valley (minimum), or a plateau (point of inflection).
+- **The second derivative $A''(x)$ tells us how the slope itself is changing**:
+  - $A''(x) < 0$: the slope is decreasing (the graph is concave down, like an upside-down bowl) → this is a **maximum**.
+  - $A''(x) > 0$: the slope is increasing (the graph is concave up, like a bowl) → this is a **minimum**.
+- Here $A''(x) = -4$, which is always negative, so $x=25$ is a maximum.
+
+> **What if $A''(x)=0$?**  
+> Then you'd need higher-order derivatives or sign tests to decide. However, in 0606, second derivatives almost always give a clear answer. Here $-4 < 0$ is sufficient.
+
+---
+
+#### Step 8: Substitute back to find $y$ and the maximum area
+
+**How**:
+$$
+y = 100 - 2(25) = 50, \quad A_{\max} = 25 \times 50 = 1250
+$$
+
+**Why this final step?**
+
+- The problem asks for both "the area" and "the dimensions" — you cannot just write $x=25$.
+- The constraint $y = 100 - 2x$ from Step 2 is what you use to find the other side.
+- The maximum area $1250$ is the final answer — don't forget the units (m²).
+
+---
+
+### Complete Answer Checklist (Use in the Exam)
+
+1. ✅ Set up two variables ($x$ perpendicular to wall, $y$ parallel to wall).
+2. ✅ Wrote the total length constraint $2x + y = 100$.
+3. ✅ Reduced the area function to a single-variable function of $x$.
+4. ✅ Wrote the domain $0 < x < 50$.
+5. ✅ Differentiated $A'(x) = 100 - 4x$.
+6. ✅ Set derivative to $0$, solved for stationary point $x=25$.
+7. ✅ Second derivative $A''(x) = -4 < 0$, confirmed maximum.
+8. ✅ Substituted back to find $y=50$, calculated area $1250$, wrote the complete answer.
+
+---
+
+### What If the Wall Isn't Long Enough?
+
+If the wall is only $30$ m long, then $y$ cannot exceed $30$. The domain becomes $0 < y \leq 30$, i.e. $0 < 100 - 2x \leq 30$, giving $35 \leq x < 50$.
+
+In this case, $x=25$ is **not in the domain** — you cannot simply set the derivative to $0$ to find the maximum. Since the function is **monotonically decreasing** over the entire domain, the maximum occurs at the **boundary** of the domain, i.e. $y=30$ (the far end of the wall). Then $x=35$, and the maximum area is $1050$ m².
+
+---
+
+### Worked Example 5.8B (Maximising Volume — Open Box)
+
+> From a rectangular sheet of cardboard measuring $30$ cm $\times$ $20$ cm, four squares of side length $x$ cm are cut from the corners, and the sides are folded up to make an open box. Find the value of $x$ that maximises the volume of the box, and find the maximum volume.
 
 **Solution**:
 
-On $[-1,1]$, $-e^x < 0$, so the area is:
+After cutting squares of side $x$, the base dimensions of the box are $(30 - 2x) \times (20 - 2x)$, and the height is $x$.
+
+Volume of the box:
 
 $$
-A = -\int_{-1}^{1} (-e^x) \, dx = \int_{-1}^{1} e^x \, dx = \big[ e^x \big]_{-1}^{1} = e - e^{-1}
+V(x) = x(30 - 2x)(20 - 2x) = x(600 - 60x - 40x + 4x^2) = x(600 - 100x + 4x^2)
 $$
+
+$$
+V(x) = 4x^3 - 100x^2 + 600x
+$$
+
+Domain: $x > 0$, $30 - 2x > 0 \Rightarrow x < 15$, $20 - 2x > 0 \Rightarrow x < 10$, so $0 < x < 10$.
+
+Differentiate:
+
+$$
+V'(x) = 12x^2 - 200x + 600
+$$
+
+Set $V'(x) = 0$:
+
+$$
+12x^2 - 200x + 600 = 0
+$$
+
+Divide both sides by $4$: $3x^2 - 50x + 150 = 0$
+
+Using the quadratic formula:
+
+$$
+x = \frac{50 \pm \sqrt{2500 - 1800}}{6} = \frac{50 \pm \sqrt{700}}{6} = \frac{50 \pm 10\sqrt{7}}{6}
+$$
+
+The two solutions: $x_1 = \frac{50 + 10\sqrt{7}}{6} \approx \frac{50 + 26.46}{6} \approx 12.74$ (outside the domain $x < 10$, discard)
+
+$$
+x_2 = \frac{50 - 10\sqrt{7}}{6} \approx \frac{50 - 26.46}{6} \approx 3.92
+$$
+
+So $x = \frac{50 - 10\sqrt{7}}{6} \approx 3.92$ cm.
+
+Verify with the second derivative: $V''(x) = 24x - 200$
+
+$$
+V''(3.92) = 24(3.92) - 200 \approx 94.08 - 200 = -105.92 < 0
+$$
+
+Confirmed as a maximum.
+
+Maximum volume:
+
+$$
+V = 3.92 \times (30 - 7.84) \times (20 - 7.84) = 3.92 \times 22.16 \times 12.16 \approx 1056.3 \text{ cm}^3
+$$
+
+**Answer**: When the side length of the cut squares is approximately $3.92$ cm, the box volume is maximised at approximately $1056$ cm³.
 
 ---
 
-**Example 3** (Sign change — piecewise approach): Find the total area bounded by the curve $y = x^2 - 1$ and the $x$-axis on $[-2, 2]$.
+### Worked Example 5.8C (Minimising Cost)
+
+> A company needs to manufacture an open cylindrical bucket with a fixed volume of $V = 1000\pi$ cm³. The material for the base costs $2$ yuan/cm², and the material for the sides costs $1$ yuan/cm². Find the base radius $r$ and height $h$ that minimise the total cost, and find the minimum cost.
 
 **Solution**:
 
-**Step 1**: Find zeros. $x^2 - 1 = 0 \Rightarrow x = \pm 1$.
+Let the base radius be $r$ cm and the height be $h$ cm.
 
-**Step 2**: The interval $[-2,2]$ is split by the three points $-2,-1,1,2$ into three subintervals: $[-2,-1]$, $[-1,1]$, $[1,2]$.
+Volume constraint: $V = \pi r^2 h = 1000\pi$, so $h = \frac{1000}{r^2}$.
 
-**Step 3**: Determine the sign.
-- On $[-2,-1]$, take $x=-1.5$: $f(-1.5) = 2.25-1 = 1.25 > 0$, above the axis
-- On $[-1,1]$, take $x=0$: $f(0) = -1 < 0$, below the axis
-- On $[1,2]$, take $x=1.5$: $f(1.5) = 2.25-1 = 1.25 > 0$, above the axis
-
-**Step 4**:
+Cost: base area $\pi r^2$, price $2$ yuan/cm²; lateral surface area $2\pi r h$, price $1$ yuan/cm².
 
 $$
-\begin{aligned}
-A &= \int_{-2}^{-1} (x^2-1) \, dx + \int_{-1}^{1} -(x^2-1) \, dx + \int_{1}^{2} (x^2-1) \, dx \\[4pt]
-&= \left[ \frac{x^3}{3} - x \right]_{-2}^{-1} + \left[ -\frac{x^3}{3} + x \right]_{-1}^{1} + \left[ \frac{x^3}{3} - x \right]_{1}^{2}
-\end{aligned}
+C = 2 \cdot \pi r^2 + 1 \cdot 2\pi r h = 2\pi r^2 + 2\pi r \cdot \frac{1000}{r^2} = 2\pi r^2 + \frac{2000\pi}{r}
 $$
 
-First part: $\left( -\frac{1}{3} + 1 \right) - \left( -\frac{8}{3} + 2 \right) = \frac{2}{3} - \left( -\frac{2}{3} \right) = \frac{4}{3}$
+Domain: $r > 0$.
 
-Second part: $\left( -\frac{1}{3} + 1 \right) - \left( \frac{1}{3} - 1 \right) = \frac{2}{3} - \left( -\frac{2}{3} \right) = \frac{4}{3}$
-
-Third part: $\left( \frac{8}{3} - 2 \right) - \left( \frac{1}{3} - 1 \right) = \frac{2}{3} - \left( -\frac{2}{3} \right) = \frac{4}{3}$
-
-Total area:
+Differentiate:
 
 $$
-A = \frac{4}{3} + \frac{4}{3} + \frac{4}{3} = 4
+C'(r) = 4\pi r - \frac{2000\pi}{r^2}
 $$
+
+Set $C'(r) = 0$:
+
+$$
+4\pi r - \frac{2000\pi}{r^2} = 0 \quad \Rightarrow \quad 4\pi r = \frac{2000\pi}{r^2}
+$$
+
+Divide both sides by $\pi$ ($\pi > 0$):
+
+$$
+4r = \frac{2000}{r^2} \quad \Rightarrow \quad 4r^3 = 2000 \quad \Rightarrow \quad r^3 = 500
+$$
+
+So: $r = \sqrt[3]{500} = \sqrt[3]{5 \times 100} = 5\sqrt[3]{4}$ cm.
+
+At this point, $h = \frac{1000}{r^2} = \frac{1000}{500^{2/3}} = 2 \cdot 500^{1/3} = 2r$.
+
+Thus $h = 2r$, i.e., the height equals the diameter when the cost is minimised.
+
+Verify with the second derivative:
+
+$$
+C''(r) = 4\pi + \frac{4000\pi}{r^3}
+$$
+
+Substituting $r^3 = 500$: $C''(r) = 4\pi + \frac{4000\pi}{500} = 4\pi + 8\pi = 12\pi > 0$, confirmed as a minimum.
+
+Minimum cost:
+
+$$
+C_{\min} = 6\pi \cdot 500^{2/3} \text{ yuan}
+$$
+
+Approximate calculation: $500^{2/3} = (500^{1/3})^2 \approx (7.937)^2 \approx 63$, so $C_{\min} \approx 6\pi \times 63 \approx 1188$ yuan.
+
+**Answer**: When the base radius $r = \sqrt[3]{500}$ cm (about $7.94$ cm) and the height $h = 2r$ (about $15.88$ cm), the minimum cost is approximately $1188$ yuan.
 
 ---
 
-**Example 4** (Typical exam question — downward-opening parabola): Find the area bounded by the curve $y = 9 - x^2$ and the $x$-axis.
+### Worked Example 5.8D (Maximising Profit)
+
+> A factory produces a product. The cost of producing $x$ units per day is $C(x) = 200 + 10x + 0.01x^2$ yuan, and the selling price is $30$ yuan per unit. Find the number of units that should be produced per day to maximise profit, and find the maximum profit.
 
 **Solution**:
 
-Intersections with the $x$-axis: $9 - x^2 = 0 \Rightarrow x = \pm 3$.
+Revenue: $R(x) = 30x$
 
-On $[-3,3]$, $9 - x^2 \geq 0$, so:
+Profit: $P(x) = R(x) - C(x) = 30x - (200 + 10x + 0.01x^2) = -0.01x^2 + 20x - 200$
+
+Domain: $x \ge 0$ and integer (in practice, positive integers, but we can use the continuous function to approximate the maximum and then round).
+
+Differentiate:
 
 $$
-\begin{aligned}
-A &= \int_{-3}^{3} (9 - x^2) \, dx = \left[ 9x - \frac{x^3}{3} \right]_{-3}^{3} \\[4pt]
-&= \left( 27 - 9 \right) - \left( -27 + 9 \right) \\[4pt]
-&= 18 - (-18) = 36
-\end{aligned}
+P'(x) = -0.02x + 20
 $$
 
-The area is $36$ square units.
+Set $P'(x) = 0$: $-0.02x + 20 = 0$, giving $x = 1000$.
+
+Second derivative: $P''(x) = -0.02 < 0$, confirmed as a maximum.
+
+Maximum profit:
+
+$$
+P(1000) = -0.01(1000)^2 + 20(1000) - 200 = -10000 + 20000 - 200 = 9800 \text{ yuan}
+$$
+
+**Answer**: Maximum profit occurs when $1000$ units are produced per day, with a maximum profit of $9800$ yuan.
 
 ---
 
-**Example 5** (Cubic function — three zeros, two intervals): Find the total area bounded by the curve $y = x^3 - 4x$ and the $x$-axis on $[-2,2]$.
+### Practice Problems 5.8
 
-**Solution**:
-
-**Step 1**: $x^3 - 4x = x(x^2-4) = x(x-2)(x+2) = 0$, zeros at $x = -2, 0, 2$.
-
-**Step 2**: The interval is split into $[-2,0]$ and $[0,2]$.
-
-**Step 3**:
-- On $[-2,0]$, take $x=-1$: $f(-1) = -1 + 4 = 3 > 0$
-- On $[0,2]$, take $x=1$: $f(1) = 1 - 4 = -3 < 0$
-
-**Step 4**:
-
-$$
-\begin{aligned}
-A &= \int_{-2}^{0} (x^3 - 4x) \, dx + \int_{0}^{2} -(x^3 - 4x) \, dx \\[4pt]
-&= \left[ \frac{x^4}{4} - 2x^2 \right]_{-2}^{0} + \left[ -\frac{x^4}{4} + 2x^2 \right]_{0}^{2}
-\end{aligned}
-$$
-
-First part: $(0) - \left( \frac{16}{4} - 8 \right) = -(4-8) = 4$
-
-Second part: $\left( -\frac{16}{4} + 8 \right) - 0 = (-4+8) = 4$
-
-Total area: $A = 4 + 4 = 8$
+1. A $120$ m length of fencing is used to enclose a rectangular garden (not against a wall). Find the maximum area and the dimensions at which it occurs.
+2. Find the shortest distance from the curve $y = x^2 - 4x + 5$ to the origin $(0,0)$.
+   (Hint: distance squared $d^2 = x^2 + y^2$, substitute $y$ and minimise)
+3. An open cylindrical can has a fixed volume $V$ (constant). Find the ratio of the base radius $r$ to the height $h$ that minimises the surface area.
 
 ---
 
-### 8.4.2 Area Between a Line and a Curve
-
-**Core method**: If on the interval $[a,b]$, the curve $y = f(x)$ lies above the line $y = g(x)$ (i.e., $f(x) \geq g(x)$), then the area between them is:
-
-$$
-\boxed{A = \int_a^b [f(x) - g(x)] \, dx}
-$$
-
-**Solution procedure**:
-1. Find intersection points: solve $f(x) = g(x)$
-2. Determine the integration interval
-3. Determine which function is above and which is below (take a test point in the interval)
-4. Integrate the difference (upper minus lower)
-
----
-
-**Example 1** (Curve above): Find the area bounded by the curve $y = x^2 + 1$ and the line $y = x + 3$.
-
-**Solution**:
-
-**Step 1**: Intersection points: $x^2 + 1 = x + 3 \Rightarrow x^2 - x - 2 = 0 \Rightarrow (x-2)(x+1) = 0$, giving $x = -1$ or $x = 2$.
-
-**Step 2**: The interval is $[-1,2]$.
-
-**Step 3**: Test with $x=0$: $f(0) = 1$, $g(0) = 3$, so $g(x) = x+3$ is above.
-
-**Step 4**:
-
-$$
-\begin{aligned}
-A &= \int_{-1}^{2} [(x+3) - (x^2+1)] \, dx \\[4pt]
-&= \int_{-1}^{2} (2 + x - x^2) \, dx \\[4pt]
-&= \left[ 2x + \frac{x^2}{2} - \frac{x^3}{3} \right]_{-1}^{2} \\[4pt]
-&= \left( 4 + 2 - \frac{8}{3} \right) - \left( -2 + \frac{1}{2} + \frac{1}{3} \right) \\[4pt]
-&= \frac{10}{3} - \left( -\frac{7}{6} \right) = \frac{10}{3} + \frac{7}{6} = \frac{27}{6} = \frac{9}{2}
-\end{aligned}
-$$
-
----
-
-**Example 2** (Line above — classic problem): Find the area bounded by the line $y = 2x$ and the curve $y = x^2$.
-
-**Solution**:
-
-Intersection points: $x^2 = 2x \Rightarrow x^2 - 2x = 0 \Rightarrow x(x-2) = 0$, giving $x=0$ and $x=2$.
-
-On $[0,2]$, test with $x=1$: $f(1)=1$, $g(1)=2$, so $y=2x$ is above.
-
-$$
-A = \int_0^2 (2x - x^2) \, dx = \left[ x^2 - \frac{x^3}{3} \right]_0^2 = \left( 4 - \frac{8}{3} \right) - 0 = \frac{4}{3}
-$$
-
----
-
-**Example 3** (Root function and line): Find the area bounded by the curve $y = \sqrt{x}$ and the line $y = \dfrac{x}{2}$.
-
-**Solution**:
-
-Intersection points: $\sqrt{x} = \dfrac{x}{2} \Rightarrow 2\sqrt{x} = x \Rightarrow x = 2\sqrt{x} \Rightarrow x - 2\sqrt{x} = 0 \Rightarrow \sqrt{x}(\sqrt{x} - 2) = 0$, giving $x=0$ or $x=4$.
-
-On $[0,4]$, test with $x=1$: $\sqrt{1}=1$, $\dfrac{1}{2}=0.5$, so $y=\sqrt{x}$ is above.
-
-$$
-\begin{aligned}
-A &= \int_0^4 \left( \sqrt{x} - \frac{x}{2} \right) dx = \int_0^4 \left( x^{1/2} - \frac{x}{2} \right) dx \\[4pt]
-&= \left[ \frac{2}{3}x^{3/2} - \frac{x^2}{4} \right]_0^4 = \left( \frac{2}{3} \cdot 8 - \frac{16}{4} \right) - 0 = \frac{16}{3} - 4 = \frac{4}{3}
-\end{aligned}
-$$
-
----
-
-### 8.4.3 Area Between Two Curves
-
-When two curves $y = f(x)$ and $y = g(x)$ have multiple intersection points over an interval, piecewise handling is required — on each subinterval, determine which curve is above and which is below.
-
----
-
-**Example 1** (Symmetric curves): Find the area bounded by $y = x^2$ and $y = 4 - x^2$.
-
-**Solution**:
-
-Intersection points: $x^2 = 4 - x^2 \Rightarrow 2x^2 = 4 \Rightarrow x^2 = 2 \Rightarrow x = \pm\sqrt{2}$.
-
-On $[-\sqrt{2}, \sqrt{2}]$, test with $x=0$: $f(0)=0$, $g(0)=4$, so $y=4-x^2$ is above.
-
-$$
-\begin{aligned}
-A &= \int_{-\sqrt{2}}^{\sqrt{2}} [(4 - x^2) - x^2] \, dx = \int_{-\sqrt{2}}^{\sqrt{2}} (4 - 2x^2) \, dx \\[4pt]
-&= \left[ 4x - \frac{2x^3}{3} \right]_{-\sqrt{2}}^{\sqrt{2}} \\[4pt]
-&= \left( 4\sqrt{2} - \frac{4\sqrt{2}}{3} \right) - \left( -4\sqrt{2} + \frac{4\sqrt{2}}{3} \right) \\[4pt]
-&= \frac{8\sqrt{2}}{3} - \left( -\frac{8\sqrt{2}}{3} \right) = \frac{16\sqrt{2}}{3}
-\end{aligned}
-$$
-
----
-
-**Example 2** (Upper/lower relationship changes — needs piecewise splitting): Find the total area bounded by $y = x^3$ and $y = x$.
-
-**Solution**:
-
-Intersection points: $x^3 = x \Rightarrow x^3 - x = 0 \Rightarrow x(x-1)(x+1) = 0$, giving $x = -1, 0, 1$.
-
-The interval is split into $[-1,0]$ and $[0,1]$.
-
-- On $[-1,0]$, test with $x=-0.5$: $f(-0.5) = -0.125$, $g(-0.5) = -0.5$, $y=x^3$ is above (since $-0.125 > -0.5$)
-- On $[0,1]$, test with $x=0.5$: $f(0.5)=0.125$, $g(0.5)=0.5$, $y=x$ is above
-
-$$
-\begin{aligned}
-A &= \int_{-1}^{0} (x^3 - x) \, dx + \int_{0}^{1} (x - x^3) \, dx \\[4pt]
-&= \left[ \frac{x^4}{4} - \frac{x^2}{2} \right]_{-1}^{0} + \left[ \frac{x^2}{2} - \frac{x^4}{4} \right]_{0}^{1} \\[4pt]
-&= \left(0 - \left(\frac{1}{4} - \frac{1}{2}\right)\right) + \left(\left(\frac{1}{2} - \frac{1}{4}\right) - 0\right) \\[4pt]
-&= \frac{1}{4} + \frac{1}{4} = \frac{1}{2}
-\end{aligned}
-$$
-
----
-
-### 8.4.4 Sum of Multiple Areas (Syllabus Focus)
-
-The syllabus explicitly requires "a sum of two areas." The key step in such problems is **correctly splitting the interval**.
-
----
-
-**Example 1** (Cubic function with $x$-axis — three segments): Find the total area bounded by the curve $y = x^3 - x^2 - 2x$ and the $x$-axis.
-
-**Solution**:
-
-Factorise: $x^3 - x^2 - 2x = x(x^2 - x - 2) = x(x-2)(x+1)$, zeros at $x = -1, 0, 2$.
-
-- On $[-1,0]$, $f(-0.5) = 0.625 > 0$
-- On $[0,2]$, $f(1) = -2 < 0$
-
-$$
-\begin{aligned}
-A &= \int_{-1}^{0} (x^3 - x^2 - 2x) \, dx + \int_{0}^{2} -(x^3 - x^2 - 2x) \, dx \\[4pt]
-&= \left[ \frac{x^4}{4} - \frac{x^3}{3} - x^2 \right]_{-1}^{0} + \left[ -\frac{x^4}{4} + \frac{x^3}{3} + x^2 \right]_{0}^{2}
-\end{aligned}
-$$
-
-First part: $(0) - \left( \frac{1}{4} + \frac{1}{3} - 1 \right) = -\left( -\frac{5}{12} \right) = \frac{5}{12}$
-
-Second part: $\left( -\frac{16}{4} + \frac{8}{3} + 4 \right) - 0 = \left( -4 + 4 \right) + \frac{8}{3} = \frac{8}{3}$
-
-Total area: $A = \dfrac{5}{12} + \dfrac{8}{3} = \dfrac{5}{12} + \dfrac{32}{12} = \dfrac{37}{12}$
-
----
-
-**Example 2** (Quadratic function — three segments): Find the total area bounded by the curve $y = x^2 - 4x + 3$ and the $x$-axis on $[0,4]$.
-
-**Solution**:
-
-Zeros: $x^2 - 4x + 3 = (x-1)(x-3) = 0$, giving $x=1, 3$.
-
-The interval $[0,4]$ is split into $[0,1]$, $[1,3]$, $[3,4]$.
-
-- $[0,1]$: $f(0.5) = 1.25 > 0$
-- $[1,3]$: $f(2) = -1 < 0$
-- $[3,4]$: $f(3.5) = 1.25 > 0$
-
-$$
-\begin{aligned}
-A &= \int_0^1 (x^2 - 4x + 3) dx + \int_1^3 -(x^2 - 4x + 3) dx + \int_3^4 (x^2 - 4x + 3) dx \\[4pt]
-&= \left[ \frac{x^3}{3} - 2x^2 + 3x \right]_0^1 + \left[ -\frac{x^3}{3} + 2x^2 - 3x \right]_1^3 + \left[ \frac{x^3}{3} - 2x^2 + 3x \right]_3^4 \\[4pt]
-&= \frac{4}{3} + \frac{4}{3} + \frac{4}{3} = 4
-\end{aligned}
-$$
-
----
-
-### 8.4.5 Summary of Strategies for Plane Area Problems
-
-| Scenario | Identifying Feature | Method |
-|------|---------|------|
-| Curve above $x$-axis | $f(x) \geq 0$ | $A = \int_a^b f(x) \, dx$ |
-| Curve below $x$-axis | $f(x) \leq 0$ | $A = -\int_a^b f(x) \, dx$ |
-| Curve crosses $x$-axis | $f(x)$ changes sign | Split at zeros, take absolute values separately |
-| Line and curve | Two functions given | $A = \int_a^b [f(x)-g(x)] \, dx$ (upper minus lower) |
-| Two curves, multiple intersections | Multiple intersection points | Piecewise handling, upper minus lower on each segment |
-| Sum of multiple areas | Three or more subintervals | Integrate each separately, then add |
-
----
-
-### 8.5 Application of Definite Integrals to Kinematics
-
-> **Syllabus reference 14.14**: Use differentiation and integration to solve kinematics problems (displacement, velocity, acceleration).
-
-In Chapter 5, we learned to use **differentiation** to find velocity and acceleration from displacement. **Integration** provides the reverse path: given acceleration, find velocity; given velocity, find displacement.
-
-**Core relationships** (to be discussed in detail in Chapter 10):
-
-$$
-a(t) = \frac{dv}{dt}, \quad v(t) = \frac{ds}{dt}
-$$
-
-Reverse:
-
-$$
-v(t) = \int a(t) \, dt, \quad s(t) = \int v(t) \, dt
-$$
-
----
-
-**Example 1** (Given acceleration, find velocity and displacement): A particle moves along a straight line with acceleration $a(t) = 12t^2 - 6$. At $t=0$, the velocity is $v=2$ and the displacement is $s=1$. Find $v(t)$ and $s(t)$.
-
-**Solution**:
-
-$$
-v(t) = \int (12t^2 - 6) \, dt = 4t^3 - 6t + C
-$$
-
-From $v(0) = 2$, we get $C = 2$, so $v(t) = 4t^3 - 6t + 2$.
-
-$$
-s(t) = \int (4t^3 - 6t + 2) \, dt = t^4 - 3t^2 + 2t + D
-$$
-
-From $s(0) = 1$, we get $D = 1$, so $s(t) = t^4 - 3t^2 + 2t + 1$.
-
----
-
-**Example 2** (Finding displacement from $v(t)$): A particle's velocity is $v(t) = t^2 - 5t + 6$. Find the net displacement from $t=1$ to $t=4$.
-
-**Solution**:
-
-Net displacement $= \displaystyle \int_1^4 (t^2 - 5t + 6) \, dt = \left[ \frac{t^3}{3} - \frac{5t^2}{2} + 6t \right]_1^4$
-
-$$
-= \left( \frac{64}{3} - \frac{80}{2} + 24 \right) - \left( \frac{1}{3} - \frac{5}{2} + 6 \right) = \left( \frac{64}{3} - 40 + 24 \right) - \left( \frac{1}{3} + \frac{1}{2} \right)
-$$
-
-$$
-= \left( \frac{64}{3} - 16 \right) - \frac{5}{6} = \frac{16}{3} - \frac{5}{6} = \frac{32}{6} - \frac{5}{6} = \frac{27}{6} = \frac{9}{2}
-$$
-
-The net displacement is $\dfrac{9}{2}$ units in the positive direction.
-
----
-
-(More content on kinematics will be discussed in depth in Chapter 10.)
-
----
-
-## Chapter Core Formula Quick Reference Table
-
-| Integrand | Indefinite Integral | Conditions/Notes |
-|---------|---------|---------|
-| $x^n$ | $\displaystyle \frac{x^{n+1}}{n+1} + C$ | $n \neq -1$ |
-| $\dfrac{1}{x}$ | $\displaystyle \ln|x| + C$ | Memorise separately; power rule fails |
-| $e^{ax+b}$ | $\displaystyle \frac{1}{a}e^{ax+b} + C$ | $a \neq 0$ |
-| $\sin(ax+b)$ | $\displaystyle -\frac{1}{a}\cos(ax+b) + C$ | $a \neq 0$ |
-| $\cos(ax+b)$ | $\displaystyle \frac{1}{a}\sin(ax+b) + C$ | $a \neq 0$ |
-| $\sec^2(ax+b)$ | $\displaystyle \frac{1}{a}\tan(ax+b) + C$ | $a \neq 0$ |
-| $(ax+b)^n$ | $\displaystyle \frac{(ax+b)^{n+1}}{a(n+1)} + C$ | $n \neq -1$ |
-| $\dfrac{1}{ax+b}$ | $\displaystyle \frac{1}{a}\ln|ax+b| + C$ | $a \neq 0$ |
-| Definite integral $\int_a^b f(x) \, dx$ | $F(b) - F(a)$ | $F'(x) = f(x)$, no $C$ |
-| Plane area (upper $-$ lower) | $\displaystyle \int_a^b [f(x)-g(x)] \, dx$ | First confirm $f(x) \geq g(x)$ |
-| Area for sign-changing curve with $x$-axis | Split at zeros, take absolute values | First find zeros |
-
----
-
-## Practice Problems
-
-The following practice problems are graded by difficulty, covering all knowledge points in this chapter. **Answers are at the end.**
-
----
-
-### Group A: Basic Indefinite Integrals
-
-1. $\displaystyle \int x^9 \, dx$
-2. $\displaystyle \int \frac{1}{x^5} \, dx$
-3. $\displaystyle \int \sqrt[5]{x} \, dx$
-4. $\displaystyle \int \frac{1}{\sqrt[3]{x}} \, dx$
-5. $\displaystyle \int (4x^3 - 3x^2 + 2x - 1) \, dx$
-6. $\displaystyle \int \frac{6}{x} \, dx$
-7. $\displaystyle \int e^{7x} \, dx$
-8. $\displaystyle \int e^{-\frac{x}{3}} \, dx$
-9. $\displaystyle \int \sin(4x) \, dx$
-10. $\displaystyle \int \cos\left(\frac{x}{3}\right) dx$
-11. $\displaystyle \int \sec^2(6x) \, dx$
-12. $\displaystyle \int (5x-2)^3 \, dx$
-
----
-
-### Group B: Advanced Indefinite Integrals
-
-13. $\displaystyle \int \left( 2x^6 - 5x^{-4} + \frac{3}{x^2} \right) dx$
-14. $\displaystyle \int \left( \frac{1}{3x} + e^{4x} \right) dx$
-15. $\displaystyle \int \left( \sin\frac{x}{2} + \cos 2x \right) dx$
-16. $\displaystyle \int \frac{1}{(2x+3)^3} \, dx$
-17. $\displaystyle \int \left( 2e^{3x-1} - 5\sin\left(2x+\frac{\pi}{4}\right) + 3\sec^2(1-2x) \right) dx$
-18. $\displaystyle \int \frac{x^4 + 2x^2 - 3}{x^2} \, dx$
-19. $\displaystyle \int (e^x - 1)^2 \, dx$
-20. $\displaystyle \int \frac{5}{\sqrt{3x+2}} \, dx$
-21. $\displaystyle \int \left( \frac{3}{2x-1} + \frac{1}{(x+2)^4} \right) dx$
-22. $\displaystyle \int \frac{2x^2+3x+1}{x} \, dx$
-
----
-
-### Group C: Definite Integrals
-
-23. $\displaystyle \int_0^4 3x \, dx$
-24. $\displaystyle \int_1^3 (2x-1) \, dx$
-25. $\displaystyle \int_{-1}^2 (x^2 + 2) \, dx$
-26. $\displaystyle \int_0^{\pi/2} \cos x \, dx$
-27. $\displaystyle \int_0^2 e^{3x} \, dx$
-28. $\displaystyle \int_1^4 \frac{3}{\sqrt{x}} \, dx$
-29. $\displaystyle \int_0^{\pi/3} \sec^2 x \, dx$
-30. $\displaystyle \int_{-1}^1 (x^5 - x^3) \, dx$ (use symmetry)
-31. $\displaystyle \int_0^1 (4x-1)^3 \, dx$
-32. $\displaystyle \int_0^{\pi/4} \sin\left(2x+\frac{\pi}{4}\right) dx$
-33. $\displaystyle \int_2^5 \frac{2}{x-1} \, dx$
-34. $\displaystyle \int_0^1 (e^{2x} + e^{-x}) \, dx$
-
----
-
-### Group D: Plane Area
-
-35. Find the area bounded by the curve $y = x^2 + 2$ and the $x$-axis from $x=0$ to $x=2$.
-36. Find the area bounded by the curve $y = 4 - x^2$ and the $x$-axis.
-37. Find the total area bounded by the curve $y = x^2 - 2x - 3$ and the $x$-axis.
-38. Find the total area bounded by the curve $y = x^2 - 2x$ and the $x$-axis on $[-1, 3]$.
-39. Find the area bounded by the line $y = 2x + 3$ and the curve $y = x^2$.
-40. Find the area bounded by the curve $y = x^2 - 4x + 5$ and the line $y = x + 1$.
-41. Find the area bounded by the curves $y = x^2$ and $y = 2x - x^2$.
-42. Find the total area bounded by $y = x^3 - 4x$ and the $x$-axis.
-43. Find the area bounded by $y = 4x - x^2$ and the line $y = x$.
-44. Find the area bounded by $y = x^2$ and the line $y = 4$.
+## Chapter Summary (Quick Reference Table)
+
+| Topic | Formula/Method | Section |
+|--------|-----------|:----:|
+| Limit definition of derivative | $\displaystyle f'(x) = \lim_{\delta x \to 0} \frac{f(x+\delta x) - f(x)}{\delta x}$ | 5.1 |
+| Power Rule | $\frac{d}{dx}(x^n) = nx^{n-1}$ ($n$ any rational number) | 5.2 |
+| Trigonometric derivatives | $\frac{d}{dx}(\sin x) = \cos x$, $\frac{d}{dx}(\cos x) = -\sin x$, $\frac{d}{dx}(\tan x) = \sec^2 x$ | 5.2 |
+| Exponential & logarithmic derivatives | $\frac{d}{dx}(e^x) = e^x$, $\frac{d}{dx}(\ln x) = \frac{1}{x}$, $\frac{d}{dx}(a^x) = a^x\ln a$ | 5.2 |
+| Chain Rule | $\frac{dy}{dx} = \frac{dy}{du} \cdot \frac{du}{dx}$ | 5.3 |
+| Product Rule | $(uv)' = uv' + vu'$ | 5.4 |
+| Quotient Rule | $\left(\frac{u}{v}\right)' = \frac{vu' - uv'}{v^2}$ | 5.4 |
+| Tangent equation | $y - f(a) = f'(a)(x - a)$ | 5.5 |
+| Normal equation | $y - f(a) = -\frac{1}{f'(a)}(x - a)$ ($f'(a) \neq 0$) | 5.5 |
+| Stationary points | Solve $f'(x) = 0$ | 5.6 |
+| Second derivative test | $f''(a) > 0$ is minimum, $f''(a) < 0$ is maximum | 5.6 |
+| Connected rates of change | $\frac{dy}{dt} = \frac{dy}{dx} \cdot \frac{dx}{dt}$ | 5.7 |
+| Small increments approximation | $f(a + \delta x) \approx f(a) + f'(a)\delta x$, $\delta y \approx \frac{dy}{dx}\delta x$ | 5.7 |
+| Practical maxima/minima | Build single-variable function $\to$ differentiate and find stationary point $\to$ determine type $\to$ answer original question | 5.8 |
 
 ---
 
 ## Answers to Practice Problems
 
-### Group A Answers
+### 7.1 Concept of Derivative and Notation
 
-1. $\displaystyle \frac{x^{10}}{10} + C$
-2. $\displaystyle -\frac{1}{4x^4} + C$
-   **Detailed**: $\int x^{-5} dx = \dfrac{x^{-4}}{-4} = -\dfrac{1}{4x^4}$
-3. $\displaystyle \frac{5}{6}x^{6/5} + C$
-   **Detailed**: $\sqrt[5]{x} = x^{1/5}$, $\int x^{1/5} dx = \dfrac{x^{6/5}}{6/5} = \dfrac{5}{6}x^{6/5}$
-4. $\displaystyle \frac{3}{2}x^{2/3} + C$
-   **Detailed**: $\dfrac{1}{\sqrt[3]{x}} = x^{-1/3}$, $\int x^{-1/3} dx = \dfrac{x^{2/3}}{2/3} = \dfrac{3}{2}x^{2/3}$
-5. $\displaystyle x^4 - x^3 + x^2 - x + C$
-6. $6\ln|x| + C$
-7. $\displaystyle \frac{1}{7}e^{7x} + C$
-8. $\displaystyle -3e^{-\frac{x}{3}} + C$
-   **Detailed**: $\int e^{-\frac{x}{3}} dx = \dfrac{1}{-1/3} e^{-\frac{x}{3}} = -3e^{-\frac{x}{3}}$
-9. $\displaystyle -\frac{1}{4}\cos(4x) + C$
-10. $\displaystyle 3\sin\left(\frac{x}{3}\right) + C$
-    **Detailed**: $\int \cos\left(\frac{x}{3}\right) dx = \dfrac{1}{1/3}\sin\left(\frac{x}{3}\right) = 3\sin\left(\frac{x}{3}\right)$
-11. $\displaystyle \frac{1}{6}\tan(6x) + C$
-12. $\displaystyle \frac{(5x-2)^4}{20} + C$
-    **Detailed**: $\int (5x-2)^3 dx = \dfrac{(5x-2)^4}{5 \cdot 4} = \dfrac{(5x-2)^4}{20}$
+1. $f'(1) = 4$
+   - $f(1+\delta x) = (1+\delta x)^2 + 2(1+\delta x) = 1 + 2\delta x + (\delta x)^2 + 2 + 2\delta x = 3 + 4\delta x + (\delta x)^2$
+   - $f(1) = 1^2 + 2(1) = 3$
+   - $\frac{f(1+\delta x) - f(1)}{\delta x} = \frac{4\delta x + (\delta x)^2}{\delta x} = 4 + \delta x \to 4$
 
----
+2. $s'(3) = 15$ m/s
+   - $s'(t) = 4t + 3$, $s'(3) = 4(3) + 3 = 15$
 
-### Group B Answers
+3. $8$
+   - $\lim_{x \to 4} \frac{x^2 - 16}{x - 4} = \lim_{x \to 4} \frac{(x-4)(x+4)}{x-4} = \lim_{x \to 4} (x+4) = 8$
 
-13. $\displaystyle \frac{2}{7}x^7 + \frac{5}{3x^3} - \frac{3}{x} + C$
-    **Detailed**: $\int 2x^6 dx = \frac{2}{7}x^7$, $\int -5x^{-4} dx = -5 \cdot \frac{x^{-3}}{-3} = \frac{5}{3}x^{-3} = \frac{5}{3x^3}$, $\int 3x^{-2} dx = 3 \cdot \frac{x^{-1}}{-1} = -\frac{3}{x}$
-14. $\displaystyle \frac{1}{3}\ln|x| + \frac{1}{4}e^{4x} + C$
-15. $\displaystyle -2\cos\frac{x}{2} + \frac{1}{2}\sin 2x + C$
-    **Detailed**: $\int \sin\frac{x}{2} dx = -\dfrac{1}{1/2}\cos\frac{x}{2} = -2\cos\frac{x}{2}$, $\int \cos 2x dx = \frac{1}{2}\sin 2x$
-16. $\displaystyle -\frac{1}{4(2x+3)^2} + C$
-    **Detailed**: $\int (2x+3)^{-3} dx = \dfrac{(2x+3)^{-2}}{2 \cdot (-2)} = -\dfrac{1}{4}(2x+3)^{-2} = -\dfrac{1}{4(2x+3)^2}$
-17. $\displaystyle \frac{2}{3}e^{3x-1} + \frac{5}{2}\cos\left(2x+\frac{\pi}{4}\right) - \frac{3}{2}\tan(1-2x) + C$
-    **Detailed**: $\int 2e^{3x-1} dx = 2 \cdot \frac{1}{3}e^{3x-1} = \frac{2}{3}e^{3x-1}$
-    $\int -5\sin(2x+\frac{\pi}{4}) dx = -5 \cdot (-\frac{1}{2})\cos(2x+\frac{\pi}{4}) = \frac{5}{2}\cos(2x+\frac{\pi}{4})$
-    $\int 3\sec^2(1-2x) dx = 3 \cdot \frac{1}{-2}\tan(1-2x) = -\frac{3}{2}\tan(1-2x)$
-18. $\displaystyle \frac{x^3}{3} + 2x + \frac{3}{x} + C$
-    **Detailed**: $\dfrac{x^4+2x^2-3}{x^2} = x^2 + 2 - 3x^{-2}$, integrating gives $\frac{x^3}{3} + 2x + \frac{3}{x} + C$
-19. $\displaystyle \frac{1}{2}e^{2x} - 2e^x + x + C$
-    **Detailed**: $(e^x-1)^2 = e^{2x} - 2e^x + 1$, $\int e^{2x} dx = \frac{1}{2}e^{2x}$, $\int -2e^x dx = -2e^x$, $\int 1 dx = x$
-20. $\displaystyle \frac{10}{3}\sqrt{3x+2} + C$
-    **Detailed**: $\int 5(3x+2)^{-1/2} dx = 5 \cdot \dfrac{(3x+2)^{1/2}}{3 \cdot (1/2)} = 5 \cdot \dfrac{2}{3}\sqrt{3x+2} = \frac{10}{3}\sqrt{3x+2}$
-21. $\displaystyle \frac{3}{2}\ln|2x-1| - \frac{1}{3(x+2)^3} + C$
-    **Detailed**: $\int \frac{3}{2x-1} dx = 3 \cdot \frac{1}{2}\ln|2x-1| = \frac{3}{2}\ln|2x-1|$
-    $\int (x+2)^{-4} dx = \dfrac{(x+2)^{-3}}{-3} = -\dfrac{1}{3(x+2)^3}$
-22. $\displaystyle x^2 + 3x + \ln|x| + C$
-    **Detailed**: $\dfrac{2x^2+3x+1}{x} = 2x + 3 + \frac{1}{x}$, integrating gives $x^2 + 3x + \ln|x| + C$
 
----
+### 7.2 Product Rule and Quotient Rule
 
-### Group C Answers
+1. $y' = 2xe^x + x^2e^x = xe^x(2 + x)$
+2. $y' = \frac{3(x-2) - 3x(1)}{(x-2)^2} = \frac{3x-6-3x}{(x-2)^2} = -\frac{6}{(x-2)^2}$
+3. $y' = \cos x - x\sin x$
+4. $y' = \frac{(1)(x^2+1) - (x+1)(2x)}{(x^2+1)^2} = \frac{x^2+1 - 2x^2 - 2x}{(x^2+1)^2} = \frac{-x^2 - 2x + 1}{(x^2+1)^2}$
+5. $y' = e^x\sin x + e^x\cos x = e^x(\sin x + \cos x)$
 
-23. $24$
-    **Detailed**: $\int_0^4 3x \, dx = \left[\frac{3x^2}{2}\right]_0^4 = \frac{48}{2} = 24$
-24. $6$
-    **Detailed**: $\int_1^3 (2x-1) dx = [x^2 - x]_1^3 = (9-3) - (1-1) = 6$
-25. $9$
-    **Detailed**: $\int_{-1}^2 (x^2+2) dx = \left[\frac{x^3}{3}+2x\right]_{-1}^2 = \left(\frac{8}{3}+4\right) - \left(-\frac{1}{3}-2\right) = \frac{20}{3} + \frac{7}{3} = \frac{27}{3} = 9$
-26. $1$
-    **Detailed**: $\int_0^{\pi/2} \cos x \, dx = [\sin x]_0^{\pi/2} = 1 - 0 = 1$
-27. $\displaystyle \frac{1}{3}(e^6 - 1)$
-    **Detailed**: $\int_0^2 e^{3x} dx = \left[\frac{1}{3}e^{3x}\right]_0^2 = \frac{1}{3}e^6 - \frac{1}{3}e^0 = \frac{1}{3}(e^6-1)$
-28. $6$
-    **Detailed**: $\int_1^4 3x^{-1/2} dx = [6\sqrt{x}]_1^4 = 6 \cdot 2 - 6 \cdot 1 = 12 - 6 = 6$
-29. $\sqrt{3}$
-    **Detailed**: $\int_0^{\pi/3} \sec^2 x \, dx = [\tan x]_0^{\pi/3} = \sqrt{3} - 0 = \sqrt{3}$
-30. $0$
-    **Detailed**: $x^5 - x^3$ is odd, integral over symmetric interval $[-1,1]$ is zero.
-31. $5$
-    **Detailed**: $\int_0^1 (4x-1)^3 dx = \left[\frac{(4x-1)^4}{4 \cdot 4}\right]_0^1 = \left[\frac{(4x-1)^4}{16}\right]_0^1 = \frac{3^4}{16} - \frac{(-1)^4}{16} = \frac{81}{16} - \frac{1}{16} = \frac{80}{16} = 5$
-32. $\displaystyle \frac{\sqrt{2}}{2}$
-    **Detailed**: $\int_0^{\pi/4} \sin(2x+\frac{\pi}{4}) dx = \left[-\frac{1}{2}\cos(2x+\frac{\pi}{4})\right]_0^{\pi/4}$
-    $= -\frac{1}{2}\left[\cos(\frac{\pi}{2}+\frac{\pi}{4}) - \cos\frac{\pi}{4}\right] = -\frac{1}{2}\left[-\frac{\sqrt{2}}{2} - \frac{\sqrt{2}}{2}\right] = -\frac{1}{2}(-\sqrt{2}) = \frac{\sqrt{2}}{2}$
-33. $2\ln 4 = 4\ln 2$
-    **Detailed**: $\int_2^5 \frac{2}{x-1} dx = [2\ln|x-1|]_2^5 = 2\ln 4 - 2\ln 1 = 2\ln 4 = 4\ln 2$
-34. $\displaystyle \frac{1}{2}(e^2 + 1) - \frac{1}{e}$
-    **Detailed**: $\int_0^1 (e^{2x} + e^{-x}) dx = \left[\frac{1}{2}e^{2x} - e^{-x}\right]_0^1 = \left(\frac{1}{2}e^2 - e^{-1}\right) - \left(\frac{1}{2} - 1\right) = \frac{1}{2}e^2 - \frac{1}{e} + \frac{1}{2} = \frac{1}{2}(e^2+1) - \frac{1}{e}$
 
----
+### 7.3 Basic Differentiation Formulas
 
-### Group D Answers
+1. $f'(x) = 12x^2 - 4x + 5$
 
-35. $\displaystyle \frac{20}{3}$
-    **Detailed**: $A = \int_0^2 (x^2+2) dx = \left[\frac{x^3}{3}+2x\right]_0^2 = \frac{8}{3} + 4 = \frac{20}{3}$
-36. $\displaystyle \frac{32}{3}$
-    **Detailed**: Intersects $x$-axis at $x=\pm2$. $A = \int_{-2}^2 (4-x^2) dx = \left[4x-\frac{x^3}{3}\right]_{-2}^2 = (8-\frac{8}{3}) - (-8+\frac{8}{3}) = \frac{16}{3} + \frac{16}{3} = \frac{32}{3}$
-37. $\displaystyle \frac{32}{3}$
-    **Detailed**: $x^2-2x-3 = (x-3)(x+1)=0$, zeros $x=-1,3$. On $[-1,3]$, $f(x)\leq0$.
-    $A = -\int_{-1}^3 (x^2-2x-3) dx = \int_{-1}^3 (-x^2+2x+3) dx = \left[-\frac{x^3}{3}+x^2+3x\right]_{-1}^3$
-    $= (-9+9+9) - (\frac{1}{3}+1-3) = 9 - (-\frac{5}{3}) = \frac{32}{3}$
-38. $\displaystyle 4$
-    **Detailed**: $x^2-2x = x(x-2)=0$, zeros $x=0,2$.
-    On $[-1,0]$ $f(x)\geq0$, on $[0,2]$ $f(x)\leq0$, on $[2,3]$ $f(x)\geq0$.
-    $A = \int_{-1}^0 (x^2-2x) dx + \int_0^2 -(x^2-2x) dx + \int_2^3 (x^2-2x) dx$
-    $= \left[\frac{x^3}{3}-x^2\right]_{-1}^0 + \left[-\frac{x^3}{3}+x^2\right]_0^2 + \left[\frac{x^3}{3}-x^2\right]_2^3$
-    $= \frac{4}{3} + \frac{4}{3} + \frac{4}{3} = 4$
-39. $\displaystyle \frac{32}{3}$
-    **Detailed**: Intersection: $x^2 = 2x+3 \Rightarrow x^2-2x-3=0 \Rightarrow (x-3)(x+1)=0$, $x=-1,3$.
-    On $[-1,3]$, $y=2x+3$ is above.
-    $A = \int_{-1}^3 [(2x+3)-x^2] dx = \left[x^2+3x-\frac{x^3}{3}\right]_{-1}^3$
-    $= (9+9-9) - (1-3+\frac{1}{3}) = 9 - (-\frac{5}{3}) = \frac{32}{3}$
-40. $\displaystyle \frac{9}{2}$
-    **Detailed**: Intersection: $x^2-4x+5 = x+1 \Rightarrow x^2-5x+4=0 \Rightarrow (x-1)(x-4)=0$, $x=1,4$.
-    On $[1,4]$, $y=x+1$ is above (test $x=2$: $f(2)=1$, $g(2)=3$).
-    $A = \int_1^4 [(x+1)-(x^2-4x+5)] dx = \int_1^4 (-x^2+5x-4) dx$
-    $= \left[-\frac{x^3}{3}+\frac{5x^2}{2}-4x\right]_1^4$
-    $= \left(-\frac{64}{3}+40-16\right) - \left(-\frac{1}{3}+\frac{5}{2}-4\right)$
-    $= \frac{8}{3} - \left(-\frac{11}{6}\right) = \frac{8}{3} + \frac{11}{6} = \frac{27}{6} = \frac{9}{2}$
-41. $\displaystyle \frac{1}{3}$
-    **Detailed**: Intersection: $x^2 = 2x-x^2 \Rightarrow 2x^2-2x=0 \Rightarrow 2x(x-1)=0$, $x=0,1$.
-    On $[0,1]$, $y=2x-x^2$ is above (test $x=0.5$: $0.25$ vs $0.75$).
-    $A = \int_0^1 [(2x-x^2)-x^2] dx = \int_0^1 (2x-2x^2) dx = \left[x^2-\frac{2x^3}{3}\right]_0^1 = 1 - \frac{2}{3} = \frac{1}{3}$
-42. $\displaystyle 8$
-    **Detailed**: $x^3-4x = x(x-2)(x+2)=0$, zeros $x=-2,0,2$.
-    On $[-2,0]$ $f(x)\geq0$, on $[0,2]$ $f(x)\leq0$.
-    $A = \int_{-2}^0 (x^3-4x)dx + \int_0^2 -(x^3-4x)dx$
-    $= \left[\frac{x^4}{4}-2x^2\right]_{-2}^0 + \left[-\frac{x^4}{4}+2x^2\right]_0^2$
-    $= (0-(4-8)) + ((-4+8)-0) = 4 + 4 = 8$
-43. $\displaystyle \frac{9}{2}$
-    **Detailed**: Intersection: $4x-x^2 = x \Rightarrow 3x-x^2=0 \Rightarrow x(3-x)=0$, $x=0,3$.
-    On $[0,3]$, $y=4x-x^2$ is above.
-    $A = \int_0^3 [(4x-x^2)-x] dx = \int_0^3 (3x-x^2) dx = \left[\frac{3x^2}{2}-\frac{x^3}{3}\right]_0^3 = \frac{27}{2} - 9 = \frac{9}{2}$
-44. $\displaystyle \frac{32}{3}$
-    **Detailed**: Intersection: $x^2 = 4 \Rightarrow x = \pm 2$.
-    On $[-2,2]$, $y=4$ is above.
-    $A = \int_{-2}^2 (4 - x^2) dx = \left[4x - \frac{x^3}{3}\right]_{-2}^2 = (8-\frac{8}{3}) - (-8+\frac{8}{3}) = \frac{16}{3} + \frac{16}{3} = \frac{32}{3}$
+2. $g'(x) = -\frac{6}{x^3} + \frac{1}{4x\sqrt{x}} + 2x^{-2/3}$
+   - Specifically: $\frac{3}{x^2} = 3x^{-2} \to -6x^{-3}$; $-\frac{1}{2}x^{-1/2} \to \frac{1}{4}x^{-3/2}$; $6x^{1/3} \to 2x^{-2/3}$
+
+3. $h'(x) = 5\cos x + 3\sin x + 2\sec^2 x$
+
+4. $p'(x) = 2e^x + 4^x\ln 4 - \frac{1}{3x}$
+
+
+### 7.4 Chain Rule
+
+1. $y' = 20(5x+2)^3$
+2. $y = (3x-1)^{-1/2}$, $y' = -\frac{3}{2}(3x-1)^{-3/2} = -\frac{3}{2\sqrt{(3x-1)^3}}$
+3. $y' = 2e^{2x-3}$
+4. $y' = \frac{2x}{x^2+4}$
+5. $y' = 3\cos^2(2x) \cdot (-\sin(2x)) \cdot 2 = -6\cos^2(2x)\sin(2x) = -3\cos(2x)\sin(4x)$
+
+
+### 7.5 Tangents and Normals
+
+1. $f(x) = x^3$, $f'(x) = 3x^2$, $f'(2) = 12$
+   - Tangent: $y - 8 = 12(x - 2)$, i.e., $y = 12x - 16$
+   - Normal: $y - 8 = -\frac{1}{12}(x - 2)$, i.e., $y = -\frac{1}{12}x + \frac{49}{6}$
+
+2. $f(x) = e^x$, $f'(x) = e^x$, $f'(0) = 1$
+   - Tangent: $y - 1 = 1(x - 0)$, i.e., $y = x + 1$
+
+3. $f(x) = \sqrt{x}$, $f'(x) = \frac{1}{2\sqrt{x}}$, $f'(4) = \frac{1}{4}$
+   - Tangent: $y - 2 = \frac{1}{4}(x - 4)$, i.e., $y = \frac{1}{4}x + 1$
+   - Normal: $y - 2 = -4(x - 4)$, i.e., $y = -4x + 18$
+
+4. Let the point of tangency be $(a, a^2 - 2a)$, $f'(a) = 2a - 2$.
+   Tangent equation: $y - (a^2 - 2a) = (2a - 2)(x - a)$
+   Substitute $(1, -4)$: $-4 - (a^2 - 2a) = (2a - 2)(1 - a)$
+   Simplify: $-4 - a^2 + 2a = (2a-2)(1-a) = 2a-2 - 2a^2 + 2a = -2a^2 + 4a - 2$
+   Rearranging: $-4 - a^2 + 2a = -2a^2 + 4a - 2$, bring terms: $a^2 - 2a - 2 = 0$
+   So $a = 1 \pm \sqrt{3}$
+   - $a = 1 + \sqrt{3}$: slope $m = 2\sqrt{3}$, tangent $y = 2\sqrt{3}x - 2\sqrt{3} - 4$
+   - $a = 1 - \sqrt{3}$: slope $m = -2\sqrt{3}$, tangent $y = -2\sqrt{3}x + 2\sqrt{3} - 4$
+
+
+### 7.6 Stationary Points
+
+1. $f'(x) = 3x^2 - 12x + 9 = 3(x-1)(x-3)$
+   $x = 1$: $f(1) = 5$, $f''(1) = 6-12 = -6 < 0$ → maximum
+   $x = 3$: $f(3) = 1$, $f''(3) = 18-12 = 6 > 0$ → minimum
+
+2. $f'(x) = 2xe^x + x^2e^x = xe^x(2 + x)$
+   $x = 0$: $f(0) = 0$, $f''(0) = 2 > 0$ → minimum
+   $x = -2$: $f(-2) = 4e^{-2}$, $f''(-2) = -2e^{-2} < 0$ → maximum
+
+3. $f'(x) = 3x^2 + a$, $f'(1) = 3 + a = 0$ → $a = -3$
+   $f(1) = 1 + (-3)(1) + b = 4$ → $b = 6$
+
+4. $f'(x) = 6x^2 - 6x - 12 = 6(x^2 - x - 2) = 6(x-2)(x+1)$
+   $x = -1$: $f(-1) = -2 - 3 + 12 + 5 = 12$, $f''(-1) = -12 - 6 = -18 < 0$ → maximum $12$
+   $x = 2$: $f(2) = 16 - 12 - 24 + 5 = -15$, $f''(2) = 24 - 6 = 18 > 0$ → minimum $-15$
+
+
+### 7.7 Connected Rates of Change and Small Increments Approximation
+
+1. $A = s^2$, $\frac{dA}{dt} = 2s\frac{ds}{dt} = 2(10)(3) = 60$ cm²/s
+
+2. $f(x) = x^{1/3}$, $f'(x) = \frac{1}{3}x^{-2/3}$, take $a = 8$, $\delta x = 0.03$
+   $f(8) = 2$, $f'(8) = \frac{1}{3}(8)^{-2/3} = \frac{1}{3}\cdot\frac{1}{4} = \frac{1}{12}$
+   $\sqrt[3]{8.03} \approx 2 + \frac{1}{12} \times 0.03 = 2 + 0.0025 = 2.0025$
+
+3. $V = \frac{4}{3}\pi r^3$, $\frac{dV}{dt} = 4\pi r^2\frac{dr}{dt}$
+   $16\pi = 4\pi(2)^2\frac{dr}{dt} = 16\pi\frac{dr}{dt}$ → $\frac{dr}{dt} = 1$ m/s
+
+
+### 7.8 Practical Maxima and Minima Problems
+
+1. Let length be $x$, width be $y$, $2x + 2y = 120$, $y = 60 - x$
+   $A = xy = x(60-x) = 60x - x^2$
+   $A'(x) = 60 - 2x = 0$ → $x = 30$, $y = 30$
+   $A''(x) = -2 < 0$ → maximum
+   Maximum area $= 30 \times 30 = 900$ m²
+
+2. $d^2 = x^2 + (x^2 - 4x + 5)^2$
+   Let $g(x) = d^2$, differentiate and find the minimum.
+   
+   Simpler approach: let $h(x) = x^2 + (x^2-4x+5)^2$
+   $h'(x) = 2x + 2(x^2-4x+5)(2x-4)$
+   $= 2x + 2(x^2-4x+5)(2)(x-2)$
+   $= 2x + 4(x^2-4x+5)(x-2)$
+   
+   Set $h'(x) = 0$, we can find $x = 2$.
+   $d^2 = 2^2 + (4-8+5)^2 = 4 + 1 = 5$, $d = \sqrt{5}$
+
+3. Surface area $S = \pi r^2 + 2\pi rh$, volume $V = \pi r^2 h$ (constant), $h = \frac{V}{\pi r^2}$
+   $S = \pi r^2 + 2\pi r\left(\frac{V}{\pi r^2}\right) = \pi r^2 + \frac{2V}{r}$
+   $S'(r) = 2\pi r - \frac{2V}{r^2} = 0$ → $2\pi r = \frac{2V}{r^2}$ → $\pi r^3 = V$ → $r^3 = \frac{V}{\pi}$
+   And $V = \pi r^2 h$, so $\pi r^3 = \pi r^2 h$ → $r = h$
+   **Answer**: $r : h = 1 : 1$, i.e., the base radius equals the height for minimum surface area.
 
 ---
-
-## Appendix: Common Mistakes and Pitfall Guide
-
-| # | Type of Mistake | ❌ Incorrect | ✅ Correct | Reason |
-|---|---------|-----------|-----------|------|
-| 1 | Forgetting $+C$ | $\int 2x \, dx = x^2$ | $\int 2x \, dx = x^2 + C$ | Indefinite integral is a family of functions, not a single function |
-| 2 | Misapplying power rule to $1/x$ | $\int x^{-1} dx = \frac{x^0}{0}$ | $\int \frac{1}{x} dx = \ln\|x\| + C$ | When $n=-1$, denominator is zero, formula fails |
-| 3 | Omitting $1/a$ in $(ax+b)^n$ | $\int (2x+1)^3 = \frac{(2x+1)^4}{4}$ | $\int (2x+1)^3 = \frac{(2x+1)^4}{8}$ | Reverse chain rule produces factor $1/a$ |
-| 4 | Wrong sign for $\sin$ integral | $\int \sin(2x) = \frac{1}{2}\cos(2x)$ | $\int \sin(2x) = -\frac{1}{2}\cos(2x)$ | Antiderivative of $\sin$ is $-\cos$, not $\cos$ |
-| 5 | Adding $C$ in definite integrals | $\int_1^2 2x = [x^2+C]_1^2$ | $\int_1^2 2x = [x^2]_1^2 = 4-1=3$ | $C$ cancels out in subtraction, no need to write |
-| 6 | Not splitting area for sign changes | Directly compute $\int_{-2}^2 (x^2-1) dx$ | Split at $x=\pm1$ and take absolute values | Definite integral gives signed area, not actual area |
-| 7 | Wrong identification of upper/lower function | Assume $f$ is above | Use a test point to confirm | Area must be positive; upper minus lower must not be reversed |
-| 8 | Integrating a product separately | $\int (x+1)(x-1)dx = \int(x+1)dx \cdot \int(x-1)dx$ | Expand first, then integrate | No product rule for integration |
-| 9 | Omitting absolute value in $\ln$ | $\int\frac{1}{x}dx = \ln x + C$ | $\int\frac{1}{x}dx = \ln\|x\| + C$ | $\ln x$ is undefined when $x<0$ |
-| 10 | Angle mode for trig functions | Calculator in degree mode | Must use radian mode | Integration formulas are derived using radians |
-
----
-
-### 🔧 Quick Self-Check List
-
-Ask yourself these questions before solving a problem:
-
-- [ ] Did I add the constant of integration $C$? (indefinite integrals)
-- [ ] Did I omit $C$ for definite integrals?
-- [ ] Did I check for the special case $n=-1$?
-- [ ] Did I divide by $a$ for $(ax+b)^n$?
-- [ ] Did I add a negative sign for $\sin$ integrals?
-- [ ] For area problems, did I check whether the curve is above or below the $x$-axis?
-- [ ] For area between two curves, did I confirm which one is above?
-- [ ] Do I need to split the interval for piecewise handling?
-
-> **Final advice**: After completing every integration, develop the habit of **verifying by differentiation**. This not only helps you find errors but also deepens your understanding of the core idea that "integration is the reverse operation of differentiation."
-
----
----
-
 ---
 
