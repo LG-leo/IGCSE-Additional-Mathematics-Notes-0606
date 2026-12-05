@@ -1,9 +1,11 @@
-pip3 install python-docx
-python3 md2docx.py input.md
+# macOS
+# 0) 脚本已在仓库里：Translate from md to word/md2docs.py（不需要自己手写）
 
+# 1) 装依赖（在仓库根目录执行）
+pip3 install -r requirements.txt
 
-# change the input.md to (real name of the markdown).md
+# 2) 运行：输出 .docx 会生成在"当前所在目录"
+python3 "Translate from md to word/md2docs.py" "IG0606 CompletelyNotes2_ch1.md"
 
-example:
-
-python3 md2docx.py AXompletely_note_2ed_CAIE_LATEX_en.md 
+# 英文版示例：
+python3 "Translate from md to word/md2docs.py" "IG0606 CompletelyNotes2_en1.md"

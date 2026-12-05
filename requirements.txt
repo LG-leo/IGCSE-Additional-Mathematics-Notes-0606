@@ -1,3 +1,8 @@
+# --- 文档站构建（CI 用：.github/workflows/render-math.yml）---
 mkdocs>=1.6,<2
 mkdocs-material>=9.6,<10
 pymdown-extensions>=10.7
+
+# --- MD → DOCX 转换（"Translate from md to word/md2docs.py" 用）---
+# 仅离线导出 Word 时需要，但放在同一份文件里，保证"一次安装、两条路都能跑"。
+python-docx>=1.1,<2

@@ -1,3 +1,9 @@
+# 1) 检查 Python（需要 3.9+）
 python3 --version
 
+# 2) 安装依赖（在仓库根目录执行，装的是 requirements.txt 里的全部依赖）
+pip3 install -r requirements.txt
+
+# 其中导出 Word 只用到一个包：python-docx
+# 如果你只想导出 Word、不想装 mkdocs 那一套，也可以单独装：
 pip3 install python-docx

@@ -1,1 +1,5 @@
-python3 md2docx.py file_name.md
+# 运行（在仓库根目录执行）
+# 用法: python3 md2docs.py <输入.md>
+# 生成的同名 .docx 落在"当前所在目录"，不在 md 文件旁边
+
+python3 "Translate from md to word/md2docs.py" "IG0606 CompletelyNotes2_ch1.md"

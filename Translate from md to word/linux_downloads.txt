@@ -1,16 +1,15 @@
-# 保存脚本
-# 用 vim/nano 把代码写入 md2docx.py
+# Ubuntu / Debian 示例
+# 0) 先拿到脚本：git clone 仓库，或直接下载本目录下的 md2docs.py
+#    （脚本已在本仓库里，不需要自己手写）
 
-# 安装依赖（Ubuntu/Debian 示例）
+# 1) 装 pip（系统可能没带）
 sudo apt install python3-pip
-pip3 install python-docx
 
-# Run
-python3 md2docx.py input.md
+# 2) 装依赖（在仓库根目录执行）
+pip3 install -r requirements.txt
 
+# 3) 运行：输出 .docx 会生成在"当前所在目录"
+python3 "Translate from md to word/md2docs.py" "IG0606 CompletelyNotes2_ch1.md"
 
-# change the input.md to (real name of the markdown).md
-
-example:
-
-python3 md2docx.py AXompletely_note_2ed_CAIE_LATEX_en.md 
+# 换成你要转的文件名，例如英文版：
+python3 "Translate from md to word/md2docs.py" "IG0606 CompletelyNotes2_en1.md"

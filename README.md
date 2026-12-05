@@ -69,6 +69,24 @@ I'm also a student. I couldn't understand the coursebook either — so I used AI
 
 ---
 
+## 🖨️ Export a chapter to Word / 导出 Word
+
+Need a printable `.docx` (offline reading, handout, or pasting into your own doc)? There is a converter in this repo — no manual copy-paste needed.
+
+```bash
+# 1) install deps (from the repository root)
+pip3 install -r requirements.txt
+
+# 2) convert any chapter; the .docx lands in your CURRENT directory
+python3 "Translate from md to word/md2docs.py" "IG0606 CompletelyNotes2_ch1.md"
+```
+
+- Script: `Translate from md to word/md2docs.py` (LaTeX → Unicode symbols, tables and heading structure preserved).
+- Platform-specific walkthroughs: see the `.txt` files in the same folder (`windows_downloads.txt`, `mac_os.txt`, `linux_downloads.txt`).
+- Requirement: Python 3.9+ and `python-docx` (already listed in `requirements.txt`).
+
+---
+
 ## ⚠️ Important: Viewing LaTeX formulas
 
 **GitHub does NOT render LaTeX formulas correctly in its web interface.**
@@ -81,7 +99,7 @@ To view the formulas properly:
 2. Install the extension **Markdown All in One**
 3. Open the note folder in VS Code — formulas will render correctly
 
-> 💡 **Teachers**: You can copy-paste the rendered content into Word documents.
+> 💡 **Teachers**: see [Export a chapter to Word](#-export-a-chapter-to-word--导出-word) — the converter handles the formulas for you; no manual copy-paste required.
 
 ---
 
