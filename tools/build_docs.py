@@ -108,8 +108,15 @@ def write_page(target: Path, title: str, description: str, body: str) -> None:
 
 def stage(language: str, pattern: str, label_cn: str, label_en: str) -> list[tuple[int, str]]:
     pages: list[tuple[int, str]] = []
+    seen: dict[int, str] = {}
     for source in sorted(ROOT.glob(pattern)):
         number, title, description, body = parse_chapter(source)
+        if number in seen:
+            raise SystemExit(
+                f"ERROR: chapter number collision - '{source.name}' and '{seen[number]}' both "
+                f"declare chapter {number}; one page would silently overwrite the other."
+            )
+        seen[number] = source.name
         if not description:
             description = (
                 f"IGCSE Additional Mathematics (0606) notes — {title}"
