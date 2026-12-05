@@ -24,6 +24,12 @@
 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).  
 You are free to **share** and **adapt** for **non-commercial purposes**, with attribution and same license for derivatives.
 
+**In plain words / 一句话边界：**
+
+- ✅ 个人自学、老师备课上课、翻译转载 —— **免费，随便用**（翻译请注明出处并沿用本协议）。
+- ❌ 任何**收费**场景 —— 付费题库/付费平台收录、付费辅导讲义、代印代售、付费社群分发 —— **需事先书面授权**。
+- 标注出处**不能**替代授权：署名了也不等于可以收费。
+
 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">
   <img src="https://mirrors.creativecommons.org/presskit/buttons/88x31/svg/by-nc-sa.svg" alt="CC BY-NC-SA 4.0" height="40">
 </a>
