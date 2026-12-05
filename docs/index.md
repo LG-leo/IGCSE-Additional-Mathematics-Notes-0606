@@ -48,7 +48,7 @@ step-by-step worked solutions and the traps that cost marks in the exam.
 |:---:|---|
 | [第 1 章](cn/ch01.md) | 数列、排列、组合与二项式定理 |
 | [第 2 章](cn/ch02.md) | 向量与变化率 |
-| [第 3 章](cn/ch03.md) | 二次函数 |
+| [第 3 章](cn/ch03.md) | 二次函数（含多项式因式分解） |
 | [第 4 章](cn/ch04.md) | 方程与不等式（图形法） |
 | [第 5 章](cn/ch05.md) | 函数（线性、三次、指数、对数） |
 | [第 6 章](cn/ch06.md) | 三角学（含弧度法） |
