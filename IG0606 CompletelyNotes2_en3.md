@@ -36,7 +36,7 @@ Each chapter follows the structure: **Concept Definition → Formula Derivation 
 
 Quadratic functions are a core tool that runs throughout IGCSE Additional Mathematics (0606). From solving equations to finding extreme values, from inequalities to curve analysis, knowledge of quadratic functions is ubiquitous. This chapter organically integrates the conceptual system of quadratic functions with polynomial factorisation, forming a complete logical chain from "factors" to "functions" to "graphs."
 
-**Syllabus Mapping**:
+## Syllabus Mapping
 
 | Syllabus Ref | Content | Corresponding Section |
 |:---:|:---|:---:|

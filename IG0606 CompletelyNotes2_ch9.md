@@ -32,7 +32,7 @@
 
 # 第 9 章：几何（直线与圆）
 
-## 大纲对照
+## 考纲对照
 
 本章覆盖 Cambridge IGCSE Additional Mathematics 0606（2028–2030 考纲）以下内容：
 
