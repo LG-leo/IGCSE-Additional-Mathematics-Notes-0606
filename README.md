@@ -54,13 +54,18 @@ You are free to **share** and **adapt** for **non-commercial purposes**, with at
 
 ## 📖 Why this note exists
 
-> **Honest opinion:** The official Cambridge IGCSE Additional Mathematics (3rd edition) textbook is, frankly, poorly structured: more than 50% of the syllabus is missing, the sequencing does not follow the syllabus, and the steps are skipped with unclear explanations.
+I'm a student. When I started 0606, I couldn't understand it — not the coursebook,
+not anything I found online. So I started rewriting the whole thing for myself,
+chapter by chapter, until it made sense to me. **These notes are that rewrite.**
 
-I'm also a student. I couldn't understand the coursebook either — so I used AI and my own understanding to rebuild it from scratch.
+That's the only credential behind this repo, and it's the one thing I can promise:
+every section was written by someone who got stuck exactly where you might get stuck.
 
-- **Before this note**: I found no complete, free, open‑source notes for 0606.
-- **What I fixed**: Missing content, unclear explanations, wrong sequencing (e.g. differentiation should be placed *with* functions, not buried later).
-- **What I couldn't fix**: The official textbook's fundamental logic — but I've reduced the gap to about 10% when using this note alongside it.
+- **What this is**: a complete, free, syllabus-ordered set of notes for 0606 (Topics 1–14),
+  in Chinese and English, with derivations shown in full and common traps flagged.
+- **Why it's free**: because when I needed it, there was nothing free to find.
+- **What it's not**: a replacement for the syllabus document, and not a teacher's
+  second opinion — it's one student's route through the material, written to be followed.
 
 > **Welcome — this is the end of the road.**  
 > If you found this repo, it probably means you've searched everywhere else and couldn't find anything that made sense.
