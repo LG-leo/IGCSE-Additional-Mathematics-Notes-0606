@@ -125,6 +125,20 @@
 .md-nav--secondary .md-nav__item { border-color: var(--ral-7035); }
 .md-nav__title { background-color: var(--ral-9016); color: var(--ral-8022); }
 
+/* 侧边栏：纯白底（比页面 RAL 9016 更亮），用 RAL 7035 与正文区隔开 */
+.md-sidebar,
+.md-sidebar__scrollwrap,
+.md-sidebar .md-nav,
+.md-nav--primary,
+.md-nav--secondary,
+.md-nav--lifted,
+.md-nav__title {
+  background-color: #ffffff;
+}
+.md-sidebar { box-shadow: 0 0 0 1px var(--ral-7035); }
+.md-sidebar .md-nav__link--active,
+.md-nav__item .md-nav__link--active { background-color: var(--ral-5012); color: var(--ral-8022); }
+
 /* 搜索命中：5012 底 + 8022 字 */
 .md-search-result mark { background-color: var(--ral-5012); color: var(--ral-8022); }
 
