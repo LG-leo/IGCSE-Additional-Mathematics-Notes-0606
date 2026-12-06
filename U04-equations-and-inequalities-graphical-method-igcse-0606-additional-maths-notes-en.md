@@ -1,32 +1,16 @@
-# IGCSE 0606 Additional Mathematics Comprehensive Notes — Second Edition
-
-These notes are strictly written in accordance with the **Cambridge IGCSE Additional Mathematics (0606) 2028–2030 syllabus**. The Additional Mathematics course builds upon IGCSE Ordinary Mathematics, aiming to deepen understanding in algebra, functions, geometry, trigonometry, and calculus, laying a solid foundation for AS/A Level Further Mathematics, AP Calculus BC, and IB AA HL Mathematics.
-
-Each chapter follows the structure: **Concept Definition → Formula Derivation → Worked Examples**. The examples are drawn from the style of past exam papers, with difficulty aligned to examination requirements.
-
-> **Note**: Some formulas (e.g., sum formulas for arithmetic/geometric progressions, binomial expansion formula) are provided in the exam formula sheet, but these notes still present complete derivations to aid understanding rather than rote memorisation. In the exam, **understanding when to use which formula** is more important than memorising formulas.
-
----
-> These notes are based on the Cambridge IGCSE Additional Mathematics (0606) 2025–2027 syllabus, arranged in a logical cognitive order, covering all topics. They include derivations, worked examples, and common pitfalls. Suitable for self-study.
-- These notes are compiled and maintained by **LG-leo**. If you find them helpful, feel free to follow me or leave a ⭐ on GitHub — it helps me continue producing more free learning resources.
-- My other course notes: https://github.com/LG-leo?tab=repositories
-
-- This note is maintained by LG-leo. If you find it helpful, feel free to follow me or leave a ⭐ on GitHub. It helps me keep producing more free study resources. Check out my other notes: https://github.com/LG-leo?tab=repositories
-
----
-
 ## Table of Contents
 
-- [Chapter 1: Sequences, Permutations, Combinations, and the Binomial Theorem](#chapter-1-sequences-permutations-combinations-and-the-binomial-theorem)
-- [Chapter 2: Vectors and Rates of Change](#chapter-2-vectors-and-rates-of-change)
-- [Chapter 3: Quadratic Functions (Including Polynomial Factors)](#chapter-3-quadratic-functions-including-polynomial-factors)
-- [Chapter 4: Equations and Inequalities (Graphical Methods)](#chapter-4-equations-and-inequalities-graphical-methods)
-- [Chapter 5: Functions (Linear, Cubic, Exponential, Logarithmic)](#chapter-5-functions-linear-cubic-exponential-logarithmic)
-- [Chapter 6: Trigonometry (Including Radians)](#chapter-6-trigonometry-including-radians)
-- [Chapter 7: Differentiation (Derivatives)](#chapter-7-differentiation-derivatives)
-- [Chapter 8: Integration (Indefinite and Definite Integrals)](#chapter-8-integration-indefinite-and-definite-integrals)
-- [Chapter 9: Geometry (Straight Lines and Circles)](#chapter-9-geometry-straight-lines-and-circles)
-- [Chapter 10: Comprehensive Applications](#chapter-10-comprehensive-applications)
+- [Introduction](#introduction)
+- [Syllabus Mapping (Cambridge IGCSE Additional Mathematics 0606, 2028–2030)](#syllabus-mapping-cambridge-igcse-additional-mathematics-0606-20282030)
+- [Prerequisite Knowledge: Sets and Interval Notation](#prerequisite-knowledge-sets-and-interval-notation)
+- [4.1 Absolute Value Equations](#41-absolute-value-equations)
+- [4.2 Absolute Value Inequalities](#42-absolute-value-inequalities)
+- [4.3 Substitution to Reduce to a Quadratic Equation](#43-substitution-to-reduce-to-a-quadratic-equation)
+- [4.4 Cubic Polynomial Graphs and Inequalities](#44-cubic-polynomial-graphs-and-inequalities)
+- [4.5 Simultaneous Equations](#45-simultaneous-equations)
+- [Practice Problems](#practice-problems)
+- [Answers to Practice Problems](#answers-to-practice-problems)
+- [Chapter Summary](#chapter-summary)
 
 ---
 

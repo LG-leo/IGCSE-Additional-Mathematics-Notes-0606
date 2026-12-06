@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
 """Stage the root chapter Markdown files into ``docs/`` for the MkDocs build.
 
-The repository keeps its notes at the repository root (``IG0606 CompletelyNotes2_*.md``)
+The repository keeps its notes at the repository root (``U*-igcse-0606-additional-maths-notes-{cn,en}.md``)
 so that GitHub renders them directly.  MkDocs needs a single ``docs_dir``; this script
-copies each chapter into ``docs/cn/chNN.md`` / ``docs/en/chNN.md``, removes the repeated
-boilerplate header (title + duplicated table of contents) and adds unique front matter
+copies each chapter into ``docs/cn/chNN.md`` / ``docs/en/chNN.md``, drops the per-chapter table of contents that sits above the chapter heading, and adds unique front matter
 (``title`` + ``description``) so that every page has a distinct <title> and meta
 description for search engines.
+
+Naming convention: ``U{NN}-{topic}-igcse-0606-additional-maths-notes-{cn|en}.md``.
+``NN`` is the chapter number and must match the ``# 第 N 章`` / ``# Chapter N`` heading;
+the ``U`` prefix with two-digit padding keeps 01..10 in alphabetical order.
 
 Run from the repository root:
 
@@ -30,8 +33,8 @@ CHAPTER_RE = re.compile(
 )
 HEADING_RE = re.compile(r"^(?P<hashes>#{1,6})\s+(?P<text>.*)$")
 
-CN_SOURCES = "IG0606 CompletelyNotes2_ch*.md"
-EN_SOURCES = "IG0606 CompletelyNotes2_en*.md"
+CN_SOURCES = "U*-igcse-0606-additional-maths-notes-cn.md"
+EN_SOURCES = "U*-igcse-0606-additional-maths-notes-en.md"
 
 MAX_DESCRIPTION = 160
 

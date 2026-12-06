@@ -89,7 +89,7 @@ Need a printable `.docx` (offline reading, handout, or pasting into your own doc
 pip3 install -r requirements.txt
 
 # 2) convert any chapter; the .docx lands in your CURRENT directory
-python3 "Translate from md to word/md2docs.py" "IG0606 CompletelyNotes2_ch1.md"
+python3 "Translate from md to word/md2docs.py" "U01-sequences-permutations-combinations-binomial-igcse-0606-additional-maths-notes-cn.md"
 ```
 
 - Script: `Translate from md to word/md2docs.py` (LaTeX → Unicode symbols, tables and heading structure preserved).
