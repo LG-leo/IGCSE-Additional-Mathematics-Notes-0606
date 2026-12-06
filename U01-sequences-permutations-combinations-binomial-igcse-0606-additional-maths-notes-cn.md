@@ -47,10 +47,13 @@ $$
 **法则 1——常数因子提取**：
 
 展开求和：
+
 $$
 \sum_{k=1}^{n} (c \cdot a_k) = c \cdot a_1 + c \cdot a_2 + \cdots + c \cdot a_n
 $$
+
 从每一项提取公因子 $c$：
+
 $$
 = c\,(a_1 + a_2 + \cdots + a_n) = c \cdot \sum_{k=1}^{n} a_k
 $$
@@ -61,12 +64,14 @@ $$
 **法则 2——和的拆分**：
 
 展开求和并重新分组：
+
 $$
 \begin{aligned}
 \sum_{k=1}^{n} (a_k \pm b_k) &= (a_1 \pm b_1) + (a_2 \pm b_2) + \cdots + (a_n \pm b_n) \\
 &= (a_1 + a_2 + \cdots + a_n) \pm (b_1 + b_2 + \cdots + b_n)
 \end{aligned}
 $$
+
 $$
 \boxed{\sum_{k=1}^{n} (a_k \pm b_k) = \sum_{k=1}^{n} a_k \pm \sum_{k=1}^{n} b_k}
 $$
@@ -74,9 +79,11 @@ $$
 **法则 3——常数的和**：
 
 当每一项都等于常数 $c$ 时，求和即为 $c$ 累加 $n$ 次：
+
 $$
 \sum_{k=1}^{n} c = \underbrace{c + c + \cdots + c}_{n \text{ 次}} = n c
 $$
+
 $$
 \boxed{\sum_{k=1}^{n} c = n c}
 $$
