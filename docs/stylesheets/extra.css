@@ -1,0 +1,113 @@
+/* ── 配色：白 + 浅蓝 + 黑 + 灰 ───────────────────────────────
+   规则：浅蓝只作为“底色”，且永远配黑字或白字，不与灰色相邻；
+        灰只用于边线、次要文字、分隔，不承载浅蓝。
+   浅蓝 = #e8f4fd（底） / #cfe8fa（边线、下划线）
+   黑   = #111111（正文、标题、链接）   白 = #ffffff（背景）
+   灰   = #e3e3e3（边线） / #555555（次要文字）
+   ──────────────────────────────────────────────────────── */
+
+:root,
+[data-md-color-scheme="default"] {
+  --md-default-bg-color: #ffffff;
+  --md-default-fg-color: #111111;
+  --md-default-fg-color--light: #555555;
+  --md-default-fg-color--lighter: #8e8e8e;
+  --md-default-fg-color--lightest: #e3e3e3;
+
+  --md-primary-fg-color: #ffffff;
+  --md-primary-fg-color--light: #ffffff;
+  --md-primary-fg-color--dark: #f7f7f7;
+  --md-primary-bg-color: #111111;
+  --md-primary-bg-color--light: #555555;
+
+  --md-accent-fg-color: #111111;
+  --md-accent-fg-color--transparent: #e8f4fd;
+  --md-typeset-a-color: #111111;
+
+  --md-code-bg-color: #e8f4fd;
+  --md-code-fg-color: #111111;
+  --md-typeset-mark-color: #cfe8fa;
+}
+
+/* 顶栏：白底 + 黑色字 + 灰色细线 */
+.md-header {
+  background-color: #ffffff;
+  color: #111111;
+  box-shadow: 0 0 0 1px #e3e3e3;
+}
+.md-header__title,
+.md-header__topic,
+.md-header .md-icon,
+.md-search__input { color: #111111; }
+.md-search__input::placeholder { color: #555555; }
+.md-search__input { background-color: #ffffff; box-shadow: 0 0 0 1px #e3e3e3; }
+
+/* 链接：黑字 + 浅蓝下划线；hover 浅蓝底 + 黑字 */
+.md-typeset a {
+  color: #111111;
+  text-decoration: underline;
+  text-decoration-color: #cfe8fa;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 2px;
+}
+.md-typeset a:hover,
+.md-typeset a:focus {
+  background-color: #e8f4fd;
+  color: #111111;
+}
+
+/* 表格：浅蓝表头 + 黑字；灰细线 */
+.md-typeset table:not([class]) th {
+  background-color: #e8f4fd;
+  color: #111111;
+}
+.md-typeset table:not([class]) th,
+.md-typeset table:not([class]) td { border-color: #e3e3e3; }
+
+/* 引用、提示块：浅蓝边线 + 浅蓝底 + 黑字 */
+.md-typeset blockquote {
+  border-left: 4px solid #cfe8fa;
+  background-color: #e8f4fd;
+  color: #111111;
+}
+.md-typeset .admonition,
+.md-typeset details {
+  border-color: #cfe8fa;
+  background-color: #ffffff;
+}
+.md-typeset .admonition-title,
+.md-typeset summary { background-color: #e8f4fd; color: #111111; }
+
+/* 代码：浅蓝底 + 黑字 */
+.md-typeset code {
+  background-color: #e8f4fd;
+  color: #111111;
+}
+.md-typeset pre > code { background-color: #f7fbfe; color: #111111; }
+
+/* 导航：选中项浅蓝底 + 黑字；其余黑字，分隔用灰 */
+.md-nav__link { color: #111111; }
+.md-nav__link--active,
+.md-nav__item .md-nav__link--active {
+  background-color: #e8f4fd;
+  color: #111111;
+  font-weight: 600;
+}
+.md-nav--primary .md-nav__item { border-color: #e3e3e3; }
+.md-nav__title { color: #111111; background-color: #ffffff; }
+
+/* 搜索命中高亮：浅蓝底 + 黑字 */
+.md-search-result mark { background-color: #cfe8fa; color: #111111; }
+
+/* 页脚、版权：灰字，不加蓝 */
+.md-footer-meta { background-color: #ffffff; }
+.md-copyright,
+.md-copyright__highlight { color: #555555; }
+
+/* 回到顶部等按钮：白底黑字 */
+.md-top { background-color: #ffffff; color: #111111; box-shadow: 0 0 0 1px #e3e3e3; }
+
+/* 深色模式仍然保持“浅蓝只配黑/白”的原则，仅压暗暗色面 */
+[data-md-color-scheme="slate"] .md-header { background-color: #111111; color: #ffffff; }
+[data-md-color-scheme="slate"] .md-typeset a { color: #ffffff; }
+[data-md-color-scheme="slate"] .md-typeset a:hover { background-color: #e8f4fd; color: #111111; }
