@@ -96,6 +96,57 @@ An interval is a subset of the real numbers, represented by a continuous segment
 
 ---
 
+---
+
+## Final-Note Preview: Exam Frequency, Real AO2 and Examined Knowledge
+
+> **Revision marker**: this block is the only addition of ORIGIN NOTE → FINAL NOTE (PREVIEW) (R04-1 to R04-5) and sits at the head of the chapter. No original heading, syllabus number, Core/Supplement label or body text is changed or deleted. Source codes: **F** = exam-frequency table (`docs/ao2-exam-frequency-0606.md`); **A** = real AO2 (sections 3–4 of the same document: syllabus p.10 wording and 2025 paper evidence); **K** = examined-knowledge list (`docs/data/0606-ao2-frequency-evidence.csv`). Item-by-item mapping: `docs/final-note-preview-trace.md`.
+>
+> **Counting rule (F)**: 2025 main sample = six May–June 2025 papers, 70 questions (question-by-question review; one question may carry several topics and AO2 codes); old papers = 47 readable 2020–2024 papers, 519 questions (keyword screening, one main label per question). Frequencies describe this sample only and are not a promise about future papers; the six Oct–Nov 2024 papers and the 4 undetermined questions (U) are excluded.
+
+### Exam-frequency position (F | R04-1)
+
+| Syllabus topic | 2025 questions | Share of 70 | 2025 rank | Old-paper questions | Share of 519 | Old rank |
+|---|---:|---:|---:|---:|---:|---:|
+| 4 Equations, inequalities and graphs | 9 | 12.9% | tied 3rd | 26 | 5.0% | 8th |
+| 5 Simultaneous equations | 2 | 2.9% | 14th | 14 | 2.7% | 12th |
+| **Chapter total (deduplicated)** | **9** | **12.9%** | — | 40 | 7.7% | — |
+
+**Revision order by frequency (F/K)**: §4.3 Substitution (4 questions) → §4.4 Cubic Graphs and Inequalities (3) → §4.5 Simultaneous Equations (2) → §4.1 Absolute Value Equations and §4.2 Absolute Value Inequalities (1 each).
+
+### Section frequency and where the papers land (K | R04-2)
+
+| Existing section | 2025 direct landing (paper Q) | 2025 hits | Final-note mark |
+|---|---|---:|---|
+| §4.1 Absolute Value Equations | 11 Q5(a) | 1 | Solve a linear modulus equation |
+| §4.2 Absolute Value Inequalities | 22 Q1 | 1 | Solve linear modulus inequalities and state the solution intervals |
+| §4.3 Substitution to Reduce to a Quadratic Equation | 11 Q4(a); 12 Q2; 13 Q6; 23 Q13 | 4 | High: four substitutions (fractional power, cube root, $\ln x$, whole exponential); in some questions (11 Q4(a), 23 Q13) roots must be rejected by the substituted variable's range (D) |
+| §4.4 Cubic Polynomial Graphs and Inequalities | 12 Q1; 13 Q1; 23 Q4 | 3 | Read roots, intercepts and intervals from cubic/modulus graphs and recover parameters (shared with Chapters 3, 5 and 9) |
+| §4.5 Simultaneous Equations | 11 Q4(b); 13 Q6 | 2 | Turn a log condition into a linear equation then solve simultaneously; eliminate two curves into a quadratic in $\ln x$ (shared with topic 6) |
+
+> Entries are distinct: 11 Q4 counts in §4.3 and §4.5, 13 Q6 in §4.3, §4.5 and Chapter 5, 23 Q4 in §4.4 and Chapters 5, 9; hence section counts exceed the deduplicated 9.
+
+### Real AO2 and examination wording (A/K | R04-3, R04-4)
+
+| Code | Syllabus wording (p.10) | 2025 hits in this chapter | Paper evidence (K) |
+|---|---|---:|---|
+| A | analyse a problem and identify a suitable strategy… | 3 | 13 Q6 treat $\ln x$ as one variable and solve a quadratic; 23 Q4(c) recover a line's gradient and intercept from a composite modulus graph and given interval endpoints; 23 Q13 substitute the whole exponential |
+| B | make connections between different areas… | 4 | 11 Q4 (log condition → linear equation → simultaneous); 13 Q6 (simultaneous → quadratic in a log); 23 Q4 (composite functions, modulus graph, straight line); 23 Q13 (exponential substitution → logs) |
+| D | make logical inferences and draw conclusions… | 5 | 11 Q4(a) discard the negative sixth root; 12 Q1 write the $\pm$ two possible factors; 13 Q1 infer the inequality interval from the horizontal-line intersection; 23 Q4(a) compare domain and range; 23 Q13 reject non-positive exponentials |
+| E | communicate methods and results in a clear and logical form | 1 | 23 Q4(a) explain in words why the composite is defined (comparing domain and range) |
+| F | interpret information in different forms… | 3 | 12 Q1, 13 Q1 read roots and intercepts from cubic/modulus graphs; 23 Q4(b,c) recover a line from a composite modulus graph |
+| C | recognise patterns… make and justify generalisations | 0 | 0/70 in the whole sample |
+
+**Answer wording (A)**: a substitution answer must state “let $u=\ldots$” with the range of $u$; where a root falls outside that range, give the reason for rejecting it in the conclusion (D); for graphs read the points/intervals first (F) and restore algebraically; “explain” questions need a short justification (E), not a full essay.
+
+### Not examined / not detected in the sample (F/K | R04-5)
+
+- **Not detected in the 2025 main sample (≠ not examinable)**: modulus equations/inequalities of the quadratic type $\lvert ax^2+bx+c\rvert$ (the quadratic forms of 4.1–4.2) have no direct question; of the two §4.5 questions, 11 Q4(b) is a line obtained from a log condition meeting a quadratic curve and 13 Q6 is two logarithmic curves, so no pure “line and parabola” simultaneous question was set; AO2 C is 0 for this chapter.
+- **Syllabus boundary**: the cubic graphs and inequalities of 4.4–4.5 did appear in 2025 as reading roots/intervals from cubic/modulus graphs (12 Q1, 13 Q1); the frequency table tags them topic 4 (this chapter), so they are already counted in §4.4 and the chapter total; Chapter 3's §3.6 only lists them and excludes them from its own deduplicated total.
+- **Old-paper comparison**: topic 4 has 26 questions, topic 5 has 14; old papers were not re-tagged for AO2.
+
+---
+
 ## 4.1 Absolute Value Equations
 
 ### 4.1.1 Definition and Geometric Meaning of Absolute Value

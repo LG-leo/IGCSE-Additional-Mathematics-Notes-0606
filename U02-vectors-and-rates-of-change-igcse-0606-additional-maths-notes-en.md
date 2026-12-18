@@ -35,6 +35,54 @@ This chapter builds a complete knowledge system for two-dimensional vectors from
 
 ---
 
+---
+
+## Final-Note Preview: Exam Frequency, Real AO2 and Examined Knowledge
+
+> **Revision marker**: this block is the only addition of ORIGIN NOTE → FINAL NOTE (PREVIEW) (R02-1 to R02-5) and sits at the head of the chapter. No original heading, syllabus number, Core/Supplement label or body text is changed or deleted. Source codes: **F** = exam-frequency table (`docs/ao2-exam-frequency-0606.md`); **A** = real AO2 (sections 3–4 of the same document: syllabus p.10 wording and 2025 paper evidence); **K** = examined-knowledge list (`docs/data/0606-ao2-frequency-evidence.csv`). Item-by-item mapping: `docs/final-note-preview-trace.md`.
+>
+> **Counting rule (F)**: 2025 main sample = six May–June 2025 papers, 70 questions (question-by-question review; one question may carry several topics and AO2 codes); old papers = 47 readable 2020–2024 papers, 519 questions (keyword screening, one main label per question). Frequencies describe this sample only and are not a promise about future papers; the six Oct–Nov 2024 papers and the 4 undetermined questions (U) are excluded.
+
+### Exam-frequency position (F | R02-1)
+
+| Syllabus topic | 2025 questions | Share of 70 | 2025 rank | Old-paper questions | Share of 519 | Old rank |
+|---|---:|---:|---:|---:|---:|---:|
+| 13 Vectors in two dimensions | 4 | 5.7% | 10th | 27 | 5.2% | tied 6th |
+| 14 Calculus (only 14.1 in §2.1 here) | 19 | 27.1% | 1st | 166 | 32.0% | 1st |
+| **Chapter total for vectors (deduplicated)** | **4** | **5.7%** | — | 27 | 5.2% | — |
+
+**Revision order by frequency (F)**: §2.2 Fundamentals of Two-Dimensional Vectors → §2.3 Practical Applications of Vectors → §2.1 Introduction to Rates of Change. The 19 questions of topic 14 land in Chapters 7, 8 and 10 and are not counted as vector practice; §2.1 is the chapter's introduction to rates of change and has no direct 2025 question; the 14.7 connected-rates questions (21 Q9, 22 Q6, etc.) land in Chapter 7.
+
+### Section frequency and where the papers land (K | R02-2)
+
+| Existing section | 2025 direct landing (paper Q) | 2025 hits | Final-note mark |
+|---|---|---:|---|
+| §2.1 Introduction to Rates of Change | — | 0 | 14.1 introduction and calculus groundwork; no direct 2025 question; 14.7 connected rates (21 Q9, 22 Q6, etc.) belong to Chapter 7 |
+| §2.2 Fundamentals of Two-Dimensional Vectors | 11 Q1; 12 Q11; 13 Q10 | 3 | High-frequency landing: column-vector arithmetic, division-ratio/extension points, one position vector written along two paths and comparing components |
+| §2.3 Practical Applications of Vectors | 23 Q10 | 1 | Velocity magnitude and direction become position vectors; components must match at the same time, so incompatible components mean no collision |
+| §2.4 Practice Problems | — | 0 | Not an examined section (retained) |
+
+### Real AO2 and examination wording (A/K | R02-3, R02-4)
+
+| Code | Syllabus wording (p.10) | 2025 hits in this chapter | Paper evidence (K) |
+|---|---|---:|---|
+| A | analyse a problem and identify a suitable strategy… | 2 | 12 Q11(a) choose between two paths from a division ratio to write one position vector; 13 Q10(b) obtain the ratio from the extension and equate components |
+| B | make connections between different areas… | 0 | No B tag in this chapter in 2025 |
+| D | make logical inferences and draw conclusions… | 1 | 23 Q10(c) both components must match at the same time; incompatibility implies no collision |
+| E | communicate methods and results in a clear and logical form | 0 | No E tag in this chapter in 2025 |
+| F | interpret information in different forms… | 3 | 12 Q11, 13 Q10 translate a diagram/extension into vector equations; 23 Q10(a,b) turn speed, direction, start point and time into position vectors |
+| C | recognise patterns… make and justify generalisations | 0 | 0/70 in the whole sample |
+
+**Answer wording (A)**: the stem supplies geometry or motion via “position vector”, “such that …” or “are such that …”; translate it into a vector equation first (F), then compare the two components. A conclusion (D) must state that the two components cannot hold at the same time, hence no collision — not merely compute one component.
+
+### Not examined / not detected in the sample (F/K | R02-5)
+
+- **Not detected in the 2025 main sample (≠ not examinable)**: a standalone unit-vector calculation or a pure vector-geometry proof (2025 shows diagram paths, division/extension ratios and kinematic position vectors in 4 questions); the definition/limit intuition of §2.1 has no standalone question; AO2 B, E and C are all 0 for this chapter.
+- **Old-paper comparison**: topic 13 has 27 questions (25/47 papers, 5.2%); old papers use one keyword label per question and were not re-tagged for AO2.
+- **Boundary**: 11 Q1 tests only column-vector arithmetic and comparing components (no AO2 tag); 23 Q10 is the 13.4 velocity–position–collision setting and part (c) uses incompatible components to conclude no collision.
+
+---
+
 ## 2.1 Introduction to Rates of Change (Calculus Foundation)
 
 ### 2.1.1 Why Study Rates of Change?

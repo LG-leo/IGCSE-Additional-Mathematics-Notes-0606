@@ -40,6 +40,57 @@ Each subsection includes complete derivations of formulas and worked examples in
 
 ---
 
+---
+
+## Final-Note Preview: Exam Frequency, Real AO2 and Examined Knowledge
+
+> **Revision marker**: this block is the only addition of ORIGIN NOTE → FINAL NOTE (PREVIEW) (R09-1 to R09-5) and sits at the head of the chapter. No original heading, syllabus number, Core/Supplement label or body text is changed or deleted. Source codes: **F** = exam-frequency table (`docs/ao2-exam-frequency-0606.md`); **A** = real AO2 (sections 3–4 of the same document: syllabus p.10 wording and 2025 paper evidence); **K** = examined-knowledge list (`docs/data/0606-ao2-frequency-evidence.csv`). Item-by-item mapping: `docs/final-note-preview-trace.md`.
+>
+> **Counting rule (F)**: 2025 main sample = six May–June 2025 papers, 70 questions (question-by-question review; one question may carry several topics and AO2 codes); old papers = 47 readable 2020–2024 papers, 519 questions (keyword screening, one main label per question). Frequencies describe this sample only and are not a promise about future papers; the six Oct–Nov 2024 papers and the 4 undetermined questions (U) are excluded.
+
+### Exam-frequency position (F | R09-1)
+
+| Syllabus topic | 2025 questions | Share of 70 | 2025 rank | Old-paper questions | Share of 519 | Old rank |
+|---|---:|---:|---:|---:|---:|---:|
+| 7 Straight-line graphs | 5 | 7.1% | tied 7th | 36 | 6.9% | 4th |
+| 8 Coordinate geometry of the circle | 3 | 4.3% | tied 11th | 2 | 0.4% | 14th |
+| **Chapter total (deduplicated)** | **8** | **11.4%** | — | 38 | 7.3% | — |
+
+**Revision order by frequency (F/K)**: §9.4 Lines and Circles (tangents, 3 questions) → §9.1 Equations of Straight Lines, §9.2 Linearisation and §9.3 Equation of a Circle (2 each) → §9.5 Positional Relationships Between Two Circles (1). Topic 8 has only 3 questions in 2025 and 2 in the old papers, a low-frequency topic in this sample, yet all three 2025 questions test tangency/positional relationships directly — **do not treat topic 8 as negligible on that basis**.
+
+### Section frequency and where the papers land (K | R09-2)
+
+| Existing section | 2025 direct landing (paper Q) | 2025 hits | Final-note mark |
+|---|---|---:|---|
+| §9.1 Equations of Straight Lines | 21 Q4; 23 Q4(b,c) | 2 | Intersect a perpendicular bisector with another line to build an area; recover a line from modulus-graph endpoints |
+| §9.2 Linearisation of Non-Linear Relationships | 12 Q6(a); 23 Q3 | 2 | Gradient and intercept of the $\ln y$ against $x^3$ line recover the exponential function; from $\sqrt{y}=mx^3+c$ through two points find $m,c$ and recover $y=(2x^3+1)^2$ |
+| §9.3 Equation of a Circle | 11 Q3(a,b); 12 Q3(b,c) | 2 | Verify a point lies on a circle; midpoint of a diameter is the centre; circle with the contact point as centre through the origin |
+| §9.4 Lines and Circles | 11 Q3(c); 12 Q3(a); 13 Q5(a) | 3 | Tangent from the radius gradient; repeated-root unique intersection proves tangency; 13 Q5(a) tangent from the radius through the centre and contact point |
+| §9.5 Positional Relationships Between Two Circles | 13 Q5(b) | 1 | Compare centre distance with the sum of radii and prove the circles do not intersect |
+| §9.6–§9.8 Examples / Solutions / Summary | — | 0 | Not examined sections (retained) |
+
+> The 7 questions in the table plus 11 Q9 (tangent intercept and integral area; tagged topics 7 and 14, placed in Chapter 7) give the deduplicated 8; 23 Q4 is also tagged topics 1, 4 and 7, so section entries include cross-chapter questions.
+
+### Real AO2 and examination wording (A/K | R09-3, R09-4)
+
+| Code | Syllabus wording (p.10) | 2025 hits in this chapter | Paper evidence (K) |
+|---|---|---:|---|
+| A | analyse a problem and identify a suitable strategy… | 3 | 11 Q9 find the tangent intercept and choose the area strategy from the shaded diagram; 21 Q4 intersect a perpendicular bisector with another line; 23 Q4(c) recover a line's parameters from a composite modulus graph |
+| B | make connections between different areas… | 3 | 11 Q9 (line↔integral); 12 Q6 (exponential↔line); 23 Q4 (functions↔modulus graph↔line) |
+| D | make logical inferences and draw conclusions… | 3 | 12 Q3(a) prove tangency by the repeated-root evidence; 13 Q5(b) compare centre distance with the sum of radii to prove separation; 23 Q4(a) compare domain and range |
+| E | communicate methods and results in a clear and logical form | 3 | 12 Q3(a) tangency proof; 13 Q5(b) proof of no intersection; 23 Q4(a) explain why the composite exists |
+| F | interpret information in different forms… | 5 | 11 Q9 shaded diagram → area model; 12 Q6 line parameters → exponential; 21 Q4 geometric perpendicular bisector → equation; 23 Q3 recover the original relation from a line; 23 Q4 modulus graph → line |
+| C | recognise patterns… make and justify generalisations | 0 | 0/70 in the whole sample |
+
+**Answer wording (A)**: for a tangent, first write the radius gradient $m_r=\dfrac{y_1-b}{x_1-a}$, then the tangent gradient $-\dfrac{1}{m_r}$, or use $(x_1-a)(x-a)+(y_1-b)(y-b)=r^2$ (centre $(a,b)$; simplifies to $xx_1+yy_1=r^2$ only when the centre is the origin); for positional relationships explicitly compare centre distance $d$ with $r_1+r_2$ (or $\lvert r_1-r_2\rvert$) before concluding (E); “show that … is a tangent” needs the repeated-root (discriminant $=0$) evidence written out (D/E).
+
+### Not examined / not detected in the sample (F/K | R09-5)
+
+- **Not detected in the 2025 main sample (≠ not examinable)**: numerical “common chord of intersecting circles” or “two circles touching” questions (13 Q5(b) only proves separation with centre distance and radii); a standalone completing-the-square conversion from $x^2+y^2+Dx+Ey+F=0$ to centre and radius; AO2 C is 0 for this chapter.
+- **Old-paper comparison**: topic 7 has 36 questions (27/47 papers, 6.9%), topic 8 has 2 (2/47, 0.4%); old papers were not re-tagged for AO2. Low old frequency does not mean untested: all three 2025 questions land on the core operations of 8.1–8.4 (circle equations, tangents, positional relationships).
+
+---
+
 ## 9.1 Equations of Straight Lines
 
 ### 9.1.1 Gradient — The Direction of a Line

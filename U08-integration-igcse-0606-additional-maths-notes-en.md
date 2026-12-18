@@ -58,6 +58,55 @@ But the significance of integration goes far beyond being just a reverse operati
 
 ---
 
+---
+
+## Final-Note Preview: Exam Frequency, Real AO2 and Examined Knowledge
+
+> **Revision marker**: this block is the only addition of ORIGIN NOTE → FINAL NOTE (PREVIEW) (R08-1 to R08-5) and sits at the head of the chapter. No original heading, syllabus number, Core/Supplement label or body text is changed or deleted. Source codes: **F** = exam-frequency table (`docs/ao2-exam-frequency-0606.md`); **A** = real AO2 (sections 3–4 of the same document: syllabus p.10 wording and 2025 paper evidence); **K** = examined-knowledge list (`docs/data/0606-ao2-frequency-evidence.csv`). Item-by-item mapping: `docs/final-note-preview-trace.md`.
+>
+> **Counting rule (F)**: 2025 main sample = six May–June 2025 papers, 70 questions (question-by-question review; one question may carry several topics and AO2 codes); old papers = 47 readable 2020–2024 papers, 519 questions (keyword screening, one main label per question). Frequencies describe this sample only and are not a promise about future papers; the six Oct–Nov 2024 papers and the 4 undetermined questions (U) are excluded.
+
+### Exam-frequency position (F | R08-1)
+
+| Syllabus topic | 2025 questions | Share of 70 | 2025 rank | Old-paper questions | Share of 519 | Old rank |
+|---|---:|---:|---:|---:|---:|---:|
+| 14 Calculus (differentiation and integration together) | 19 | 27.1% | 1st | 166 | 32.0% | 1st (47/47 papers) |
+
+**Revision order by frequency (F/K)**: §8.2 Basic Integration Formulas (3 questions) ≈ §8.4 Plane Area (3) → §8.1 Indefinite Integrals, §8.3 Definite Integrals and §8.5 Application to Kinematics (2 each). **Note**: the frequency table stops at topic 14 and does not split differentiation from integration; the 19 questions are shared by Chapters 7, 8 and 10.
+
+### Section frequency and where the papers land (K | R08-2)
+
+| Existing section | 2025 direct landing (paper Q) | 2025 hits | Final-note mark |
+|---|---|---:|---|
+| §8.1 Indefinite Integrals (Antiderivatives) | 12 Q12; 23 Q8(b) | 2 | Integrate then fix the constant from a given point; standard power $(5x-2)^{1/3}$ and trigonometric integrals |
+| §8.2 Basic Integration Formulas | 12 Q4(a); 13 Q8(b); 23 Q8(b) | 3 | Standard sine integral; combine integral results into a stated log form; $\tfrac{1}{x}$ and $\tfrac{1}{x+1}$ forms |
+| §8.3 Definite Integrals | 11 Q9; 13 Q11(b) | 2 | Tangent triangle minus a definite integral; area under a velocity–time graph and the “distance = displacement” condition |
+| §8.4 Plane Area | 11 Q9; 13 Q8(b); 22 Q8 | 3 | Trapezium/tangent triangle minus the area under a curve; write the area in a required form |
+| §8.5 Application of Definite Integrals to Kinematics | 13 Q11; 21 Q10 | 2 | Integrate piecewise velocity/displacement and fix constants at junctions; area under velocity–time graph and distance condition (22 Q2 is differentiation only, Chapter 7) |
+
+> One question may span sections (11 Q9 counts in §8.3 and §8.4; 13 Q11 in §8.3 and §8.5), so section counts exceed the number of distinct questions.
+
+### Real AO2 and examination wording (A/K | R08-3, R08-4)
+
+| Code | Syllabus wording (p.10) | 2025 hits (all of topic 14) | Paper evidence (K) |
+|---|---|---:|---|
+| A | analyse a problem and identify a suitable strategy… | 12 | 11 Q9 choose triangle minus integral from the shaded diagram; 13 Q8(b) choose the area model and merge logs; 21 Q10(b) fix the integration constant at a piecewise junction; 22 Q8 build the area model from intercepts and a maximum point |
+| B | make connections between different areas… | 6 | 11 Q9 (tangent↔integral); 13 Q8 (integral↔log laws); 21 Q9 (sector↔rate); 12 Q5 (cubic↔exponential); 23 Q12 (derivative↔trigonometry) |
+| D | make logical inferences and draw conclusions… | 3 | 11 Q6(b)(ii) sign-change argument; 12 Q5(c) reject negative exponential values; 13 Q11(b) reject the root violating “does not reverse” |
+| E | communicate methods and results in a clear and logical form | 3 | 13 Q8(b) prove the stated log form; 11 Q6(a), 12 Q4(b) reach the stated forms |
+| F | interpret information in different forms… | 6 | 13 Q8 area diagram → integral; 13 Q11 differentiate piecewise displacement → velocity–time graph; 22 Q2 draw displacement/velocity/acceleration graphs from factors; 22 Q8 line and curve define the area |
+| C | recognise patterns… make and justify generalisations | 0 | 0/70 in the whole sample |
+
+**Answer wording (A)**: begin a definite-integral answer with “$\displaystyle\int_a^b \ldots\,dx$” and a sketch fixing the upper/lower curves and intersection points; write the full equality chain when “show that” asks for a stated log or identity form (E); in kinematics state $v=\dfrac{ds}{dt}$, $a=\dfrac{dv}{dt}$ or $s=\int v\,dt$ first, then fix constants from the given initial or junction conditions.
+
+### Not examined / not detected in the sample (F/K | R08-5)
+
+- **Syllabus boundary**: no calculus formulas are supplied, so every integral must be remembered; trigonometric angles must be radians; 0606 requires only the integrals listed in 14.10–14.14 ($x^n$, $\tfrac{1}{x}$, $\tfrac{1}{ax+b}$, $(ax+b)^n$, $\sin(ax+b)$, $\cos(ax+b)$, $\sec^2(ax+b)$, $e^{ax+b}$ with definite integrals, plane area and kinematics) — integration by parts and integration by substitution are not listed in 14.10–14.14 (14.12 $(ax+b)^n$ already covers the linear inner function).
+- **Not detected in the 2025 main sample (≠ not examinable)**: a standalone numerical “area between two curves” question (2025 areas are trapezium/triangle/line minus a curve: 11 Q9, 13 Q8, 22 Q8); AO2 C is 0.
+- **Old-paper comparison**: topic 14 has 166 questions (47/47 papers, 32.0%); old papers were not re-tagged for AO2.
+
+---
+
 ## 8.1 Indefinite Integrals (Antiderivatives)
 
 ### 8.1.1 From Differentiation to Integration — The Essence of the Inverse Operation

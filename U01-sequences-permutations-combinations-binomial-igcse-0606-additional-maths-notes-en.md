@@ -30,6 +30,56 @@ This chapter brings together three topics that may seem different but share a co
 
 ---
 
+---
+
+## Final-Note Preview: Exam Frequency, Real AO2 and Examined Knowledge
+
+> **Revision marker**: this block is the only addition of ORIGIN NOTE → FINAL NOTE (PREVIEW) (R01-1 to R01-5) and sits at the head of the chapter. No original heading, syllabus number, Core/Supplement label or body text is changed or deleted. Source codes: **F** = exam-frequency table (`docs/ao2-exam-frequency-0606.md`); **A** = real AO2 (sections 3–4 of the same document: syllabus p.10 wording and 2025 paper evidence); **K** = examined-knowledge list (`docs/data/0606-ao2-frequency-evidence.csv`). Item-by-item mapping: `docs/final-note-preview-trace.md`.
+>
+> **Counting rule (F)**: 2025 main sample = six May–June 2025 papers, 70 questions (question-by-question review; one question may carry several topics and AO2 codes); old papers = 47 readable 2020–2024 papers, 519 questions (keyword screening, one main label per question). Frequencies describe this sample only and are not a promise about future papers; the six Oct–Nov 2024 papers and the 4 undetermined questions (U) are excluded.
+
+### Exam-frequency position (F | R01-1)
+
+| Syllabus topic | 2025 questions | Share of 70 | 2025 rank | Old-paper questions | Share of 519 | Old rank |
+|---|---:|---:|---:|---:|---:|---:|
+| 11 Permutations and combinations | 5 | 7.1% | tied 7th | 24 | 4.6% | 9th |
+| 12 Series (incl. binomial theorem) | 8 | 11.4% | 5th | 48 | 9.2% | tied 2nd |
+| **Chapter total (deduplicated)** | **13** | **18.6%** | — | 72 question-slots | 13.9% | — |
+
+**Revision order by frequency (F)**: §1.1 Sequences (5 direct 2025 questions) ≈ §1.2 Permutations and Combinations (5) → §1.3 Binomial Theorem (3). Topic 12 as a whole (8 questions, 5th) outranks topic 11 (5 questions).
+
+### Section frequency and where the papers land (K | R01-2)
+
+| Existing section | 2025 direct landing (paper Q) | 2025 hits | Final-note mark |
+|---|---|---:|---|
+| §1.1 Sequences (Arithmetic and Geometric) | 11 Q11; 12 Q7; 21 Q11; 22 Q7; 23 Q9 | 5 | High: AP/GP parameters, sum to infinity, filtering roots by the given conditions (positive ratio, $x>1$, smaller $d$, etc.) |
+| §1.2 Permutations and Combinations | 11 Q12; 21 Q3; 22 Q5; 23 Q6; 23 Q11 | 5 | High: adjacent-as-one-block, gaps for non-adjacent, complement, leading-zero and divisibility restrictions, algebraic simplification |
+| §1.3 Binomial Theorem | 21 Q6; 22 Q10; 23 Q7 | 3 | Medium: expansion, general term for a constant term, equating like powers to recover parameters |
+| The Final Step / Formula Reference Table | — | 0 | Not an examined section (revision aid, retained) |
+
+> A question spanning sections is counted once; 22 Q7 is also tagged topic 6 and 23 Q9 topic 10 (both are B connections). The overlap with Chapters 5 and 6 comes from the frequency table's “one question, several topics” rule, not from duplicated questions.
+
+### Real AO2 and examination wording (A/K | R01-3, R01-4)
+
+| Code | Syllabus wording (p.10) | 2025 hits in this chapter | Paper evidence (K) |
+|---|---|---:|---|
+| A | analyse a problem and identify a suitable strategy… | 9 | 21 Q3(a) treat each group as one block; 21 Q3(b) select four with 2–1–1 cases; 22 Q5(a) avoid leading zero and divisibility limits; 11 Q11(b) build a parameter constraint from a sum of squares then take the smaller $d$ as required |
+| B | make connections between different areas… | 3 | 21 Q6(a) recognise a perfect-square quadratic before the binomial expansion; 22 Q7(a) use log laws to obtain a common base; 23 Q9(b)(i–ii) link a GP and trigonometry through the range of $\cos\theta$ and trig identities (10↔12) |
+| D | make logical inferences and draw conclusions… | 7 | 12 Q7(a) select the root by the positive common ratio; 23 Q7(b) exclude the zero branch by the positive-parameter condition; 23 Q11 filter roots by counting-parameter constraints |
+| E | communicate methods and results in a clear and logical form | 2 | 11 Q12 prove a given combination identity with factorial algebra; 23 Q9(b)(i–ii) prove convergence and derive $\csc\theta+\cot\theta$ |
+| F | interpret information in different forms… | 0 | No F tag in this chapter in 2025 |
+| C | recognise patterns… make and justify generalisations | 0 | 0/70 in the whole sample |
+
+**Answer wording (A)**: proof questions earn E only with a complete chain (both 2025 cases use “show that”: 11 Q12, 23 Q9(b)); rejecting roots or zero/negative branches is recorded as a D conclusion; the papers never ask to “recognise a pattern and generalise” (C = 0).
+
+### Not examined / not detected in the sample (F/K | R01-5)
+
+- **Explicitly outside the syllabus**: arrangements with repetition, circular arrangements and mixed permutation–combination problems (11.3); greatest term and properties of the binomial coefficients (12.2, “not required”).
+- **Not detected in the 2025 main sample (≠ not examinable)**: AO2 C (0/70) and F for this chapter (0); binomial questions test expansion, general term and like-power matching only (21 Q6, 22 Q10, 23 Q7), never greatest term or coefficient properties; no circular, repetition or mixed counting question (consistent with the syllabus).
+- **Old-paper comparison**: topic 11 has 24 questions, topic 12 has 48; old papers use one keyword label per question and were not re-tagged for AO2, so they cannot support an AO2 comparison.
+
+---
+
 ## 1.1 Sequences (Arithmetic and Geometric)
 
 A sequence is an ordered list of numbers. In Additional Mathematics, we focus on two fundamental types: **arithmetic sequences** (where the difference between consecutive terms is constant) and **geometric sequences** (where the ratio between consecutive terms is constant).

@@ -53,6 +53,59 @@ This chapter starts from the basic concept of the derivative, then covers the pr
 
 ---
 
+---
+
+## Final-Note Preview: Exam Frequency, Real AO2 and Examined Knowledge
+
+> **Revision marker**: this block is the only addition of ORIGIN NOTE → FINAL NOTE (PREVIEW) (R07-1 to R07-5) and sits at the head of the chapter. No original heading, syllabus number, Core/Supplement label or body text is changed or deleted. Source codes: **F** = exam-frequency table (`docs/ao2-exam-frequency-0606.md`); **A** = real AO2 (sections 3–4 of the same document: syllabus p.10 wording and 2025 paper evidence); **K** = examined-knowledge list (`docs/data/0606-ao2-frequency-evidence.csv`). Item-by-item mapping: `docs/final-note-preview-trace.md`.
+>
+> **Counting rule (F)**: 2025 main sample = six May–June 2025 papers, 70 questions (question-by-question review; one question may carry several topics and AO2 codes); old papers = 47 readable 2020–2024 papers, 519 questions (keyword screening, one main label per question). Frequencies describe this sample only and are not a promise about future papers; the six Oct–Nov 2024 papers and the 4 undetermined questions (U) are excluded.
+
+### Exam-frequency position (F | R07-1)
+
+| Syllabus topic | 2025 questions | Share of 70 | 2025 rank | Old-paper questions | Share of 519 | Old rank |
+|---|---:|---:|---:|---:|---:|---:|
+| 14 Calculus (differentiation and integration together) | 19 | 27.1% | 1st | 166 | 32.0% | 1st (47/47 papers) |
+
+**Revision order by frequency (F/K)**: §7.7 Connected Rates of Change and Small Increments (5 questions) → §7.3 Basic Differentiation Formulas and §7.6 Stationary Points (4 each) → §7.2 Product/Quotient Rule, §7.4 Chain Rule and §7.5 Tangents and Normals (3 each) → kinematics (2) → §7.1 Concepts and §7.8 Practical Maxima and Minima (0 each). **Note**: the frequency table counts at topic 14 only and does not split differentiation from integration; 19 is the whole of topic 14 shared by this chapter, Chapter 8 and Chapter 10, so it is not all differentiation practice.
+
+### Section frequency and where the papers land (K | R07-2)
+
+| Existing section | 2025 direct landing (paper Q) | 2025 hits | Final-note mark |
+|---|---|---:|---|
+| §7.1 The Concept of the Derivative and Notation | — | 0 | No standalone concept/notation question in 2025 (the three formerly listed are quotient/chain differentiation and kinematics, now under §7.2 and the kinematics row) |
+| §7.2 Product Rule and Quotient Rule | 11 Q6(a); 12 Q8(a); 22 Q4(a) | 3 | Quotient rule plus chain rule to $Ax(x^2-1)^3/(x^2+1)^5$; quotient rule then a single log; product rule at a point |
+| §7.3 Basic Differentiation Formulas | 21 Q5; 23 Q8(a); 12 Q5(a); 23 Q2 | 4 | Standard derivatives of tan, exponential, trigonometric and power functions; small-increment estimate; derivative conditions fixing a cubic; rearrange to $2(2x^3+5)/x^3$ |
+| §7.4 Chain Rule | 21 Q9; 22 Q6; 23 Q12(b) | 3 | Chain relations in connected rates and derivative equations: folded sector–cone, sphere volume→surface area, trigonometric stationary points |
+| §7.5 Tangents and Normals | 11 Q9; 13 Q12; 22 Q4(b) | 3 | Tangent intercepts build an area model; normal gradient and intersection recover parameters |
+| §7.6 Stationary Points | 11 Q6(b)(ii); 12 Q12; 22 Q8; 23 Q12(b) | 4 | Sign change of the first derivative; integrate, fix the constant through the given point, then set $dy/dx=0$; area model from the maximum point; turn derivative factors into trig equations |
+| §7.7 Connected Rates of Change and Small Increments | 12 Q8(b); 21 Q5; 21 Q9; 22 Q6; 23 Q8(a) | 5 | Small-increment approximation (given increment $h$); sphere volume→surface area; similar cones from a folded sector and water-depth rate |
+| §7.8 Practical Maxima and Minima Problems | — | 0 | No standalone 14.8 practical maximum/minimum question in 2025 (22 Q8 is an area model, placed in §7.6 and §8.4) |
+| Kinematics (14.14–14.15, no separate section here) | 13 Q11; 22 Q2 | 2 | Differentiate piecewise displacement → velocity–time graph; draw displacement/velocity/acceleration graphs from factors, derivatives and signs (shared with Chapter 10) |
+
+> Landings can span sections (11 Q6(a) uses both quotient and chain rules; 11 Q9 uses tangents and area integration), so section counts exceed the 19 topic-14 questions; those 19 include integration-side and kinematics questions, shown in Chapters 8 and 10.
+
+### Real AO2 and examination wording (A/K | R07-3, R07-4)
+
+| Code | Syllabus wording (p.10) | 2025 hits (all of topic 14) | Paper evidence (K) |
+|---|---|---:|---|
+| A | analyse a problem and identify a suitable strategy… | 12 | 12 Q12 integrate first, fix the constant through the given point, then set $dy/dx=0$; 13 Q12 recover parameters from simultaneous normal conditions; 22 Q6 use the radius as intermediate to find $\tfrac{dS}{dt}$ from $\tfrac{dV}{dt}$; 21 Q9 similar-cone water-depth rate |
+| B | make connections between different areas… | 6 | 11 Q9 (tangent↔area); 12 Q5 (cubic↔exponential); 12 Q8 (derivative↔log laws); 13 Q8 (integral↔log laws); 21 Q9 (sector↔rate); 23 Q12 (derivative↔trigonometry) |
+| D | make logical inferences and draw conclusions… | 3 | 11 Q6(b)(ii) sign change of the first derivative; 12 Q5(c) reject negative exponential values; 13 Q11(b) reject a root by the “does not reverse” condition |
+| E | communicate methods and results in a clear and logical form | 3 | 11 Q6(a) reach the stated derivative form; 12 Q4(b) reach the stated trig form; 13 Q8(b) prove the stated log result |
+| F | interpret information in different forms… | 6 | 11 Q9 shaded region → tangent triangle minus integral; 13 Q11 differentiate piecewise displacement → velocity–time graph; 22 Q2 draw motion graphs from factors, derivatives and signs; 22 Q8 area model from line and curve |
+| C | recognise patterns… make and justify generalisations | 0 | 0/70 in the whole sample |
+
+**Answer wording (A)**: start differentiation with “$\dfrac{dy}{dx}=\ldots$” and stop only in the stated form (e.g. 11 Q6(a): $Ax(x^2-1)^3/(x^2+1)^5$; 23 Q2: $\dfrac{2(2x^3+5)}{x^3}$); “show that” earns E only with a substantial argument/simplification chain (11 Q6(a), 12 Q4(b), 13 Q8(b)), while 23 Q2 is also “show that” but routine and untagged for E; “small increment / approximate change” uses $\delta y\approx f'(x)\,h$ (the given increment $h$); connected rates start from the chain relation before substituting.
+
+### Not examined / not detected in the sample (F/K | R07-5)
+
+- **Explicitly not required by the syllabus**: differentiation from first principles (14.1, “not required”); points of inflexion (14.6, “not included”); no calculus formulas are given on the formula sheet, so derivatives must be known; trigonometric angles must be in radians.
+- **Not detected in the 2025 main sample (≠ not examinable)**: a standalone second-derivative-test proof (2025 justifies stationary points by the sign change of the first derivative in 11 Q6(b)(ii); 12 Q12, 22 Q8 and 23 Q12(b) only locate/use stationary points without asking for the second-derivative test); AO2 C is 0 for this chapter.
+- **Old-paper comparison**: topic 14 has 166 questions (47/47 papers, 32.0%); old papers were not re-tagged for AO2.
+
+---
+
 ## 7.1 The Concept of the Derivative and Notation
 
 ### 7.1.1 From Average Rate of Change to Instantaneous Rate of Change

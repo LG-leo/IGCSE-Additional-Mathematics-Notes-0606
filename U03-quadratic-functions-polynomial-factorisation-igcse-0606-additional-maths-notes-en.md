@@ -37,6 +37,59 @@ Quadratic functions are a core tool that runs throughout IGCSE Additional Mathem
 
 ---
 
+---
+
+## Final-Note Preview: Exam Frequency, Real AO2 and Examined Knowledge
+
+> **Revision marker**: this block is the only addition of ORIGIN NOTE → FINAL NOTE (PREVIEW) (R03-1 to R03-5) and sits at the head of the chapter. No original heading, syllabus number, Core/Supplement label or body text is changed or deleted. Source codes: **F** = exam-frequency table (`docs/ao2-exam-frequency-0606.md`); **A** = real AO2 (sections 3–4 of the same document: syllabus p.10 wording and 2025 paper evidence); **K** = examined-knowledge list (`docs/data/0606-ao2-frequency-evidence.csv`). Item-by-item mapping: `docs/final-note-preview-trace.md`.
+>
+> **Counting rule (F)**: 2025 main sample = six May–June 2025 papers, 70 questions (question-by-question review; one question may carry several topics and AO2 codes); old papers = 47 readable 2020–2024 papers, 519 questions (keyword screening, one main label per question). Frequencies describe this sample only and are not a promise about future papers; the six Oct–Nov 2024 papers and the 4 undetermined questions (U) are excluded.
+
+### Exam-frequency position (F | R03-1)
+
+| Syllabus topic | 2025 questions | Share of 70 | 2025 rank | Old-paper questions | Share of 519 | Old rank |
+|---|---:|---:|---:|---:|---:|---:|
+| 2 Quadratic functions | 7 | 10.0% | 6th | 27 | 5.2% | tied 6th |
+| 3 Factors of polynomials | 3 | 4.3% | tied 11th | 21 | 4.0% | 11th |
+| **Chapter total (deduplicated)** | **10** | **14.3%** | — | 48 | 9.2% | — |
+
+**Revision order by frequency (F/K)**: §3.1 Factorisation of Polynomials (3 questions) → §3.2 The Discriminant (2) → §3.4 Completing the Square and Extreme Values, §3.5 Quadratic Inequalities and §3.6 Cubic Graphs (2 each, §3.6 shared with Chapter 4) → §3.3 (1); §3.7 has no standalone question.
+
+### Section frequency and where the papers land (K | R03-2)
+
+| Existing section | 2025 direct landing (paper Q) | 2025 hits | Final-note mark |
+|---|---|---:|---|
+| §3.1 Factorisation of Polynomials | 11 Q7; 12 Q5; 13 Q3 | 3 | High: cubic factorisation, remainder/factor theorem, coefficients fixed by derivative or polynomial conditions |
+| §3.2 The Discriminant | 13 Q2; 21 Q2 | 2 | Build $\Delta=0$ or $\Delta>0$ from “two equal roots” / “real and distinct roots” to find a parameter |
+| §3.3 Solving Quadratic Equations | 21 Q6 (recognising a perfect-square quadratic, shared with topic 12) | 1 | No standalone solving question; appears as structure recognition and as a tool |
+| §3.4 Completing the Square and Extreme Values | 21 Q1; 13 Q9(a) | 2 | Complete the square for the vertex (21 Q1 also sketches); 13 Q9 then uses the vertex and domain to decide the inverse does not exist (shared with topics 1, 6) |
+| §3.5 Quadratic Inequalities | 11 Q2; 23 Q1 | 2 | Direct quadratic inequality (23 Q1 solves $(x+2)(4x-5)\le 0$) |
+| §3.6 Graphs of Cubic Polynomials and Inequalities | 12 Q1; 13 Q1 (tagged topic 4 in the frequency table; shared with Chapter 4) | 2 | Read roots, intercepts and intervals from cubic/modulus graphs and recover factors/parameters |
+| §3.7 Using Differentiation for Quadratic Extrema | — | 0 | Not detected as a standalone question; syllabus 2.1 allows completing the square OR differentiation |
+
+> The 12 listed question entries are all distinct: chapter deduplicated total 10 (7 from topic 2 + 3 from topic 3) plus 12 Q1 and 13 Q1 under §3.6 (tagged topic 4 in the frequency table and also counted in Chapter 4).
+
+### Real AO2 and examination wording (A/K | R03-3, R03-4)
+
+| Code | Syllabus wording (p.10) | 2025 hits in this chapter | Paper evidence (K) |
+|---|---|---:|---|
+| A | analyse a problem and identify a suitable strategy… | 1 | 12 Q5(a) combine a derivative condition at a given point with a known linear factor to fix parameters |
+| B | make connections between different areas… | 3 | 12 Q5 (factorisation → exponential equation); 13 Q9 (quadratic vertex → existence of inverse); 21 Q6 (perfect square → binomial expansion) |
+| D | make logical inferences and draw conclusions… | 4 | 13 Q2, 21 Q2 write discriminant conditions from root types; 12 Q5(c) reject negative exponential values; 13 Q9(a)(ii) the vertex $x=9/4$ lies inside the given domain $0\le x\le 3$, so the function is not one-one and no inverse exists |
+| E | communicate methods and results in a clear and logical form | 0 | No E tag in this chapter in 2025 |
+| F | interpret information in different forms… | 1 | 13 Q9(b)(ii–iii) find the inverse expression and give its domain and range from the restricted log graph/range |
+| C | recognise patterns… make and justify generalisations | 0 | 0/70 in the whole sample |
+
+**Answer wording (A)**: for parameters write the discriminant condition first (“two equal roots” → $\Delta=0$; “real and distinct” → $\Delta>0$), then solve and check the parameter range against the question (D); for cubics translate “factor”, “remainder” and “derivative at a point” into $f(a)=0$, $f(a)=r$ and $f'(x)$ conditions before solving simultaneously.
+
+### Not examined / not detected in the sample (F/K | R03-5)
+
+- **Not detected in the 2025 main sample (≠ not examinable)**: §3.3 pure quadratic solving has no standalone question (it appears only as a tool), and no §3.7 differentiation-based quadratic extremum question was seen; AO2 E and C are 0 for this chapter.
+- **Syllabus boundary**: 2.1 allows completing the square **or** differentiation for stationary values of a quadratic; both routes are examinable, so neither is marked “not examined”.
+- **Old-paper comparison**: topic 2 has 27 questions (21/47 papers), topic 3 has 21 (20/47); old papers were not re-tagged for AO2.
+
+---
+
 ## 3.1 Factorisation of Polynomials
 
 ### 3.1.1 The Remainder Theorem

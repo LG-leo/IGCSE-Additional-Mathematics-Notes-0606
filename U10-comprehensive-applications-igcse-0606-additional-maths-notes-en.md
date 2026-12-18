@@ -18,6 +18,55 @@ The syllabus emphasises "integration," requiring students to flexibly apply tool
 
 ---
 
+---
+
+## Final-Note Preview: Exam Frequency, Real AO2 and Examined Knowledge
+
+> **Revision marker**: this block is the only addition of ORIGIN NOTE → FINAL NOTE (PREVIEW) (R10-1 to R10-5) and sits at the head of the chapter. No original heading, syllabus number, Core/Supplement label or body text is changed or deleted. Source codes: **F** = exam-frequency table (`docs/ao2-exam-frequency-0606.md`); **A** = real AO2 (sections 3–4 of the same document: syllabus p.10 wording and 2025 paper evidence); **K** = examined-knowledge list (`docs/data/0606-ao2-frequency-evidence.csv`). Item-by-item mapping: `docs/final-note-preview-trace.md`.
+>
+> **Counting rule (F)**: 2025 main sample = six May–June 2025 papers, 70 questions (question-by-question review; one question may carry several topics and AO2 codes); old papers = 47 readable 2020–2024 papers, 519 questions (keyword screening, one main label per question). Frequencies describe this sample only and are not a promise about future papers; the six Oct–Nov 2024 papers and the 4 undetermined questions (U) are excluded.
+
+### Exam-frequency position (F | R10-1)
+
+| Dimension | 2025 questions | Share of 70 | 2025 rank | Old-paper questions | Share of 519 | Old rank |
+|---|---:|---:|---:|---:|---:|---:|
+| 14 Calculus (whole topic, shared with Chapters 7 and 8; only kinematics falls in §10.1) | 19 | 27.1% | 1st | 166 | 32.0% | 1st |
+| Cross-topic connections (AO2 B, landing in §10.2) | 18 | 25.7% | 4th among AO2 codes | not re-tagged | — | — |
+| **Whole-sample AO2 reference** | A 34 / D 29 / F 20 / B 18 / E 9 / C 0 | — | — | — | — | — |
+
+**Revision order by frequency (F/K)**: §10.1 Kinematics (3 direct 2025 questions: 13 Q11, 21 Q10, 22 Q2; 21 Q9 and 22 Q6 are 14.7 connected rates, landing in Chapter 7 §7.7) → §10.2 Cross-Chapter Problems. Cross-topic questions total 18 in 2025 (6/6 papers), strongest for 1↔6 (3 questions), then 4↔6, 5↔6 and 6↔14 (2 each); old papers were not re-tagged for cross-topic links.
+
+### Section frequency and where the papers land (K | R10-2)
+
+| Existing section | 2025 direct landing (paper Q) | 2025 hits | Final-note mark |
+|---|---|---:|---|
+| §10.1 Kinematics (displacement, velocity, acceleration, differentiation/integration, motion graphs) | 13 Q11; 21 Q10; 22 Q2 | 3 | Differentiate/integrate piecewise displacement with given conditions and filter roots; draw/read motion graphs (21 Q9, 22 Q6 are 14.7, see §7.7) |
+| §10.2 Cross-Chapter Comprehensive Problems | the 18 deduplicated questions carrying a B tag (table below) | 18 | Cross-topic links: functions↔log-exp, equations/simultaneous↔log-exp, log-exp↔calculus dominate |
+| **Whole-sample AO2 frequency** | A strategy 34 (48.6%); D inference 29 (41.4%); F representation 20 (28.6%); B connections 18 (25.7%); E communication 9 (12.9%); C pattern/generalisation 0 (0.0%) | — | one question may carry several codes, so they do not sum to 70 |
+
+**2025 cross-topic pairs (F, by pair occurrences)**: 1↔6 Functions and Log/exp (3 questions: 12 Q9, 13 Q9, 21 Q7); 4↔6 Equations and Log/exp (2: 13 Q6, 23 Q13); 5↔6 Simultaneous and Log/exp (2: 11 Q4, 13 Q6); 6↔14 Log/exp and Calculus (2: 12 Q8, 13 Q8); every other listed pair occurs once (1↔2, 1↔4, 1↔7, 2↔12, 3↔6, 3↔14, 4↔5, 4↔7, 6↔7, 6↔12, 7↔14, 9↔10, 9↔14, 10↔12, 10↔14). A question can contribute several pairs, so pair occurrences are not a question count.
+
+### Real AO2 and examination wording (A/K | R10-3, R10-4)
+
+| Code | Syllabus wording (p.10) | Whole-sample 2025 hits | Paper evidence (K) |
+|---|---|---:|---|
+| A | analyse a problem and identify a suitable strategy… | 34 | 13 Q11 differentiate piecewise displacement to the velocity graph, then use its area and the distance condition to filter $k$; 21 Q9 arc → base circumference → similar-cone water-depth rate; 22 Q6 use radius as intermediate to find $\tfrac{dS}{dt}$ from $\tfrac{dV}{dt}$ |
+| B | make connections between different areas… | 18 | 12 Q5 (factorise a cubic → exponential equation); 13 Q8 (integral → log laws); 12 Q6 (linearisation → exponential); 23 Q9 (trigonometry ↔ series) |
+| D | make logical inferences and draw conclusions… | 29 | 11 Q4(a) discard the negative sixth root; 11 Q8(a) log-argument domain; 23 Q10(c) incompatible components → no collision; 13 Q11(b) filter roots by “does not reverse” |
+| E | communicate methods and results in a clear and logical form | 9 | 13 Q8(b) prove the stated log form; 11 Q12 prove a factorial identity; 13 Q5(b) prove two circles do not meet |
+| F | interpret information in different forms… | 20 | 12 Q1 recover factors from a cubic modulus graph; 13 Q11 piecewise displacement → velocity graph; 21 Q9 sector-to-cone geometry becomes a rate |
+| C | recognise patterns… make and justify generalisations | 0 | 0/70 in the whole sample (routine binomial general terms and GP sums are not counted as C) |
+
+**Answer wording (A; suggested structure, not a marking requirement)**: answer a cross-topic question in four steps — identify the model, write the relation, state the constraints (domain, range, integer conditions, time ≥ 0), then conclude; in kinematics fix units and the positive direction first, write $v=\dfrac{ds}{dt}$, $a=\dfrac{dv}{dt}$ and displacement $=\int v\,dt$, and integrate piecewise (with absolute values where needed) whenever the question says “distance travelled”.
+
+### Not examined / not detected in the sample (F/K | R10-5)
+
+- **Not detected in the 2025 main sample**: AO2 C (0/70, under this note's strict criteria) — neither this chapter nor the book treats “recognise a pattern and justify a generalisation” as a tested form; the 18 cross-topic questions are only 25.7% of 70, old papers were not re-tagged for cross-topic links, and neither figure is a general proportion or a future probability.
+- **Syllabus boundary**: kinematics 14.14–14.15 stays inside topic 14; §10.2 is cross-chapter practice, not a new syllabus topic, and introduces no out-of-syllabus tool.
+- **Statement of scope (F)**: frequencies describe only the six 2025 papers and 47 old papers; they come from an observational count, not a controlled or causal design, so they cannot show that “a more frequent topic yields higher marks”, and cannot be extrapolated to the w24 papers, future 2026–2027 papers or official AO2 weightings.
+
+---
+
 ## 10.1 Kinematics (Displacement, Velocity, Acceleration, Differentiation and Integration, Motion Graphs)
 
 ### 10.1.1 Basic Concepts and Relationships

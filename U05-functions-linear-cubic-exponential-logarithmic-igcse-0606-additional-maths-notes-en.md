@@ -35,6 +35,57 @@ This chapter covers all content from **Topic 1: Functions** and **Topic 6: Logar
 
 ---
 
+---
+
+## Final-Note Preview: Exam Frequency, Real AO2 and Examined Knowledge
+
+> **Revision marker**: this block is the only addition of ORIGIN NOTE → FINAL NOTE (PREVIEW) (R05-1 to R05-5) and sits at the head of the chapter. No original heading, syllabus number, Core/Supplement label or body text is changed or deleted. Source codes: **F** = exam-frequency table (`docs/ao2-exam-frequency-0606.md`); **A** = real AO2 (sections 3–4 of the same document: syllabus p.10 wording and 2025 paper evidence); **K** = examined-knowledge list (`docs/data/0606-ao2-frequency-evidence.csv`). Item-by-item mapping: `docs/final-note-preview-trace.md`.
+>
+> **Counting rule (F)**: 2025 main sample = six May–June 2025 papers, 70 questions (question-by-question review; one question may carry several topics and AO2 codes); old papers = 47 readable 2020–2024 papers, 519 questions (keyword screening, one main label per question). Frequencies describe this sample only and are not a promise about future papers; the six Oct–Nov 2024 papers and the 4 undetermined questions (U) are excluded.
+
+### Exam-frequency position (F | R05-1)
+
+| Syllabus topic | 2025 questions | Share of 70 | 2025 rank | Old-paper questions | Share of 519 | Old rank |
+|---|---:|---:|---:|---:|---:|---:|
+| 1 Functions | 5 | 7.1% | tied 7th | 23 | 4.4% | 10th |
+| 6 Logarithmic and exponential functions | 13 | 18.6% | 2nd | 31 | 6.0% | 5th |
+| **Chapter total (deduplicated)** | **15** | **21.4%** | — | 54 | 10.4% | — |
+
+**Revision order by frequency (F/K)**: §5.3 Exponential Functions and Logarithmic Functions (10 questions) → §5.4 Inverse Functions and Composite Functions (5) → §5.1 Fundamental Concepts of Functions (2) → §5.5 Graphs of $y=\lvert f(x)\rvert$ (1); §5.2 has no standalone question. Topic 6 is the second most frequent topic in the 2025 sample.
+
+### Section frequency and where the papers land (K | R05-2)
+
+| Existing section | 2025 direct landing (paper Q) | 2025 hits | Final-note mark |
+|---|---|---:|---|
+| §5.1 Fundamental Concepts of Functions | 22 Q3; 23 Q4(a) | 2 | Order of composition and solving $fg(x)=1$; explaining why $f^2$ can be formed (range equals domain) |
+| §5.2 Linear Functions and Cubic Functions | — | 0 | No standalone question (appears as graph/composition background) |
+| §5.3 Exponential Functions and Logarithmic Functions | 11 Q4; 11 Q8; 12 Q5; 12 Q6; 12 Q8; 13 Q4; 13 Q6; 13 Q8; 22 Q7; 23 Q13 | 10 | High: change of base and log laws, argument domain, linearisation to recover an exponential, exponential quadratics and log equations, integrals producing log forms |
+| §5.4 Inverse Functions and Composite Functions | 12 Q9; 13 Q9; 21 Q7; 22 Q3; 23 Q4 | 5 | Widest restriction from argument/monotonic branch, find the inverse, sketch a pair of inverse graphs; range → domain |
+| §5.5 Graphs of Absolute Value Functions $y=\lvert f(x)\rvert$ | 23 Q4(b,c) | 1 | Recover a line's gradient and intercept from a composite modulus graph and interval endpoints |
+
+> All 15 question references are listed; 13 Q9 also uses the quadratic vertex (§5.4 with Chapter 3), a log graph and an inverse, and 23 Q4 counts in §5.1, §5.4 and §5.5, so section counts exceed the deduplicated 15.
+
+### Real AO2 and examination wording (A/K | R05-3, R05-4)
+
+| Code | Syllabus wording (p.10) | 2025 hits in this chapter | Paper evidence (K) |
+|---|---|---:|---|
+| A | analyse a problem and identify a suitable strategy… | 8 | 11 Q8(b) change to base 5 and solve the single equation; 13 Q4 choose the base change and log laws; 21 Q7(b) take logs to find the inverse; 23 Q13 recognise the whole exponential |
+| B | make connections between different areas… | 12 | Highest of any single chapter (whole-sample maximum is Chapter 10, B=18): 12 Q9, 13 Q9, 21 Q7 (1↔6); 13 Q6, 23 Q13 (4↔6); 11 Q4 (5↔6); 12 Q8, 13 Q8 (6↔14); 12 Q6 (6↔7); 22 Q7 (6↔12); 12 Q5 (3↔6) |
+| D | make logical inferences and draw conclusions… | 10 | 11 Q4(a) discard the negative sixth root; 11 Q8(a) argument condition fixes the domain; 12 Q9 widest restriction for an inverse; 13 Q4 reject the negative root by the given domain; 23 Q13 reject non-positive exponential values |
+| E | communicate methods and results in a clear and logical form | 2 | 13 Q8(b) prove a required log form; 23 Q4(a) explain why the composite exists |
+| F | interpret information in different forms… | 6 | 12 Q6(a) recover an exponential from a line; 12 Q9, 13 Q9, 21 Q7 inverse graphs, intercepts and asymptotes; 13 Q8(b) area diagram → integral form; 23 Q4 modulus graph → line |
+| C | recognise patterns… make and justify generalisations | 0 | 0/70 in the whole sample |
+
+**Answer wording (A)**: log work starts with the domain/argument condition, then a base change or log law; for a quadratic in an exponential suggest $u=\ldots>0$ and state why non-positive roots are rejected; answer inverse questions in the actual 2025 wording: 12 Q9 “Find the least possible value of $a$ …”, 13 Q9(a)(ii) “Hence determine whether or not $f^{-1}$ exists”, 21 Q7(b) “Given that $g^{-1}$ exists, find an expression for $g^{-1}(x)$ and state its domain”, pairing the domain with the range (D/F).
+
+### Not examined / not detected in the sample (F/K | R05-5)
+
+- **Syllabus boundary**: the $f^2(x)$ notation is not used for trigonometric functions (1.3); the change-of-base formula is inside 6.2 and 2025 13 Q4 tests choosing it (A).
+- **Not detected in the 2025 main sample (≠ not examinable)**: standalone §5.2 linear/cubic questions; no standalone function-notation exercise — $f^2$ appears in 23 Q4 (carries AO2) and $fg$ in 22 Q3 (routine evaluation, no AO2 tag); AO2 C is 0 for this chapter.
+- **Old-paper comparison**: topic 1 has 23 questions, topic 6 has 31; old papers were not re-tagged for AO2.
+
+---
+
 ## 5.1 Fundamental Concepts of Functions
 
 ### 5.1.1 What is a Function?

@@ -36,6 +36,58 @@ Trigonometry is one of the most instrumental and widely applicable chapters in A
 
 ---
 
+---
+
+## Final-Note Preview: Exam Frequency, Real AO2 and Examined Knowledge
+
+> **Revision marker**: this block is the only addition of ORIGIN NOTE → FINAL NOTE (PREVIEW) (R06-1 to R06-5) and sits at the head of the chapter. No original heading, syllabus number, Core/Supplement label or body text is changed or deleted. Source codes: **F** = exam-frequency table (`docs/ao2-exam-frequency-0606.md`); **A** = real AO2 (sections 3–4 of the same document: syllabus p.10 wording and 2025 paper evidence); **K** = examined-knowledge list (`docs/data/0606-ao2-frequency-evidence.csv`). Item-by-item mapping: `docs/final-note-preview-trace.md`.
+>
+> **Counting rule (F)**: 2025 main sample = six May–June 2025 papers, 70 questions (question-by-question review; one question may carry several topics and AO2 codes); old papers = 47 readable 2020–2024 papers, 519 questions (keyword screening, one main label per question). Frequencies describe this sample only and are not a promise about future papers; the six Oct–Nov 2024 papers and the 4 undetermined questions (U) are excluded.
+
+### Exam-frequency position (F | R06-1)
+
+| Syllabus topic | 2025 questions | Share of 70 | 2025 rank | Old-paper questions | Share of 519 | Old rank |
+|---|---:|---:|---:|---:|---:|---:|
+| 9 Circular measure | 3 | 4.3% | tied 11th | 13 | 2.5% | 13th |
+| 10 Trigonometry | 9 | 12.9% | 4th | 48 | 9.2% | tied 2nd |
+| **Chapter total (deduplicated)** | **11** | **15.7%** | — | 61 | 11.7% | — |
+
+**Revision order by frequency (F)**: §6.4 Trigonometric Identities (5 questions) ≈ §6.2 The Six Trigonometric Functions (3), §6.5 Solving Trigonometric Equations (3), §6.1 Radians (3) → §6.3 Graphs (2), §6.6 Proving Identities (2).
+
+### Section frequency and where the papers land (K | R06-2)
+
+| Existing section | 2025 direct landing (paper Q) | 2025 hits | Final-note mark |
+|---|---|---:|---|
+| §6.1 Radians (Arc Length, Sector Area, Composite Figures) | 12 Q10; 13 Q7; 21 Q9 | 3 | Choose sector/triangle/arc pieces from a composite figure; segment area and angle selection; sector folded into a cone with a rate of change |
+| §6.2 The Six Trigonometric Functions (Any Angle) | 11 Q10(b); 21 Q8; 22 Q9 | 3 | Sign from the angle range; reciprocal/Pythagorean identities unify to one ratio; keep the branches removed by division such as $\cos x=0$ and $\sin(y+\tfrac{\pi}{3})=0$ |
+| §6.3 Graphs of Trigonometric Functions | 11 Q5(b); 23 Q5 | 2 | Sketch a sine graph from a given rule; state the period and sketch a tangent graph with asymptotes (no AO2 tag) |
+| §6.4 Trigonometric Identities | 11 Q10(a); 12 Q4(b); 21 Q8; 22 Q9; 23 Q12(a) | 5 | Choose identities to reach $\sec$, a single ratio or a required same-angle form |
+| §6.5 Solving Trigonometric Equations | 21 Q8; 22 Q9; 23 Q12(b) | 3 | Do not cancel a common factor and lose solutions; turn derivative factors into trig equations for stationary points |
+| §6.6 Proving Trigonometric Identities | 11 Q10(a); 23 Q9(b)(i–ii) | 2 | Prove the convergence condition and the sum-to-infinity identity (E) |
+
+> 13 Q7 spans §6.1 and §6.2; 23 Q9 is also tagged topics 10 and 12; 23 Q12 is also tagged topics 10 and 14; section counts exceed the deduplicated 11.
+
+### Real AO2 and examination wording (A/K | R06-3, R06-4)
+
+| Code | Syllabus wording (p.10) | 2025 hits in this chapter | Paper evidence (K) |
+|---|---|---:|---|
+| A | analyse a problem and identify a suitable strategy… | 9 | 11 Q10(a) choose identities to reach a $\sec$ form; 12 Q4(b) reach the required form; 13 Q7(b) choose the valid angle of two; 21 Q8(b), 22 Q9(a,b), 23 Q12(a,b) reduce to one ratio or a quadratic; 23 Q9(b)(ii) derive the sum to infinity |
+| B | make connections between different areas… | 4 | 13 Q7 (9↔10); 21 Q9 (9↔14); 23 Q9 (10↔12); 23 Q12 (10↔14) |
+| D | make logical inferences and draw conclusions… | 5 | 11 Q10(b) sign of $\sin$ from the angle range; 13 Q7(b) reject the invalid angle; 21 Q8(a) keep the $\cos x=0$ branch; 22 Q9(b) keep the $\sin(y+\tfrac{\pi}{3})=0$ branch lost by division; 23 Q9(b)(i) range of $\cos\theta$ |
+| E | communicate methods and results in a clear and logical form | 3 | 11 Q10(a) write the identity argument; 12 Q4(b) convert to the stated form; 23 Q9(b)(i–ii) prove convergence and the sum |
+| F | interpret information in different forms… | 3 | 12 Q10 choose sector/triangle/arc pieces from a figure; 13 Q7 segment = sector − triangle; 21 Q9 sector arc becomes the cone base circumference |
+| C | recognise patterns… make and justify generalisations | 0 | 0/70 in the whole sample |
+
+**Answer wording (A)**: start a trig equation with the domain (tangent undefined at $\tfrac{\pi}{2}+n\pi$, i.e. $90^\circ+180^\circ n$) and angle interval, then enumerate every solution in the required quadrants; when both sides share a factor, keep the removed factor branches such as $\cos x=0$ or $\sin(y+\tfrac{\pi}{3})=0$ as well (D); in proofs work backwards from the given target identity (A/E) instead of listing unrelated identities.
+
+### Not examined / not detected in the sample (F/K | R06-5)
+
+- **Syllabus boundary**: trigonometric angles must be in radians in calculus; the formula sheet gives only $\sin^2 A+\cos^2 A=1$, $\sec^2 A=1+\tan^2 A$ and $\csc^2 A=1+\cot^2 A$; arc-length and sector-area formulas must be memorised; syllabus 10.4 lists only these three identities and 10.5–10.6 are limited to using them, so the auxiliary angle $a\sin x+b\cos x=R\sin(x+\alpha)$, product-to-sum and sum-to-product are not in the syllabus text.
+- **Not detected in the 2025 main sample (≠ not examinable)**: §6.3 only asks to sketch or state a period, never to recover $a,b,c$ from a graph; AO2 C is 0.
+- **Old-paper comparison**: topic 9 has 13 questions, topic 10 has 48; old papers were not re-tagged for AO2.
+
+---
+
 ## 6.1 Radians (Arc Length, Sector Area, Composite Figures)
 
 ### 6.1.1 Why Use Radians?
