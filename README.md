@@ -20,6 +20,10 @@
 
 ---
 
+***Dynamic showing will come in 2027 Jan!动态显示会在2027年1月出现***
+
+---
+
 ## 📜 License
 
 © 2026 Leo Yang. This work is licensed under  
