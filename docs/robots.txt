@@ -8,4 +8,42 @@ Allow: /
 User-agent: Bingbot
 Allow: /
 
+# ---------------------------------------------------------------------------
+# Anthropic / Claude: no crawling, no fetching, no indexing, no AI use.
+# Each group is self-contained (no Allow: / line) so the block cannot be
+# overridden by the wildcard group above.
+# ---------------------------------------------------------------------------
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: Claude-SearchBot
+Disallow: /
+
+User-agent: Claude-User
+Disallow: /
+
+User-agent: Claude-Agent
+Disallow: /
+
+User-agent: Claude-Web
+Disallow: /
+
+User-agent: anthropic-ai
+Disallow: /
+
+User-agent: anthropicbot
+Disallow: /
+
+User-agent: claude-code
+Disallow: /
+
+User-agent: claude-cli
+Disallow: /
+
+User-agent: claude-desktop
+Disallow: /
+
+User-agent: claude-mcp
+Disallow: /
+
 Sitemap: https://lg-leo.github.io/IGCSE-Additional-Mathematics-Notes-0606/sitemap.xml
