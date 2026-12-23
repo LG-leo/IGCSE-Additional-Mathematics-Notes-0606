@@ -1,0 +1,39 @@
+{
+  "workflow": "flow-ea3eb092-8608-4729-83b5-1122e2e0f63c",
+  "deliverable": "FINAL NOTE (PREVIEW)",
+  "pass": true,
+  "checks": {
+    "1_numbering_and_labels_unchanged": true,
+    "2_headings_preserved_and_drops_marked": true,
+    "3_every_revision_traceable": true,
+    "4_no_claim_contradicts_syllabus": true
+  },
+  "failed_check": null,
+  "evidence": {
+    "1": "stripped blocks: syllabus bold refs identical to baseline db80617 (=80226f2 for chapter files) in all 20 files; origin has no Core/Supplement tier labels; none introduced",
+    "2": "stripped blocks: heading lists identical to baseline in all 20 files; git diff --numstat chapter files: pure additions, 0 deletions",
+    "3": "50 revision items R01-1..R10-5 mapped to F/A/K in docs/final-note-preview-trace.md section 3; 36 audit fixes listed in docs/final-note-preview-verification-findings.md",
+    "4": "not-examined claims limited to explicit syllabus wording (11.3, 12.2, 14.1, 14.6 'not included', 10.4-10.6); sample zeros phrased as not detected in the 2025 sample; CSV/F corrected for 2025/23 Q1 (2.5 quadratic inequality)"
+  },
+  "metric": {
+    "name": "revision coverage of high-frequency items",
+    "covered": "5/5 top-5 topics; 14/14 all topics",
+    "loss": 0.0,
+    "target": 0.0
+  },
+  "stability": {
+    "evaluations": [
+      "pass",
+      "pass"
+    ],
+    "same_revision": true
+  },
+  "evaluated_at": "2026-12-18",
+  "audit": {
+    "subagents": 5,
+    "issues_reported": 36,
+    "issues_fixed": 36,
+    "ignored_by_author": "syllabus-order/section-placement remarks",
+    "findings": "docs/final-note-preview-verification-findings.md"
+  }
+}
